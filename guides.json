@@ -1,0 +1,91 @@
+[
+  {
+    "id": "001",
+    "title": "The Explorer's Guide",
+    "subtitle": "Prepare, explore, and return safely.",
+    "sections": [
+      {
+        "heading": "Prepare before leaving",
+        "items": [
+          "Food and armor",
+          "A weapon and pickaxe",
+          "Torches and building blocks",
+          "A water bucket, when useful"
+        ]
+      },
+      {
+        "heading": "Explore carefully",
+        "items": [
+          "Organize your inventory",
+          "Track routes and landmarks",
+          "Stay aware of your surroundings",
+          "Avoid getting surrounded; retreat if needed"
+        ]
+      },
+      {
+        "heading": "Make the trip count",
+        "items": [
+          "Collect useful resources",
+          "Record discoveries",
+          "Return to base and organize your supplies"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "title": "The Exploration Checklist",
+    "subtitle": "A practical checklist for your next Minecraft adventure.",
+    "sections": [
+      {
+        "heading": "Before leaving base",
+        "items": [
+          "Food",
+          "Armor",
+          "Weapon",
+          "Pickaxe",
+          "Torches",
+          "Building blocks",
+          "Water bucket, if useful",
+          "Empty inventory space"
+        ]
+      },
+      {
+        "heading": "Plan your journey",
+        "items": [
+          "Choose a destination",
+          "Know how you will find your way home",
+          "Decide what resources you want",
+          "Check your equipment"
+        ]
+      },
+      {
+        "heading": "While exploring",
+        "items": [
+          "Watch for landmarks",
+          "Keep track of your route",
+          "Collect useful resources",
+          "Do not rush into danger",
+          "Plan a safe return"
+        ]
+      },
+      {
+        "heading": "If danger appears",
+        "items": [
+          "Check your equipment",
+          "Avoid getting surrounded",
+          "Retreat or regroup when needed"
+        ]
+      },
+      {
+        "heading": "Back at base",
+        "items": [
+          "Store your resources",
+          "Organize your inventory",
+          "Repair or replace equipment",
+          "Record discoveries"
+        ]
+      }
+    ]
+  }
+]

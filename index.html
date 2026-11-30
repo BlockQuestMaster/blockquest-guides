@@ -1,48 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlockQuest Guides</title>
-<meta name="description" content="Practical Minecraft exploration, survival and combat guides.">
 <style>
-:root{--bg:#101710;--panel:#1c291e;--green:#86d27a;--muted:#bac7b9;--line:#334638;--text:#f3f6f1}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#18251a,#101710 420px);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
-header{padding:24px 6vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.brand{font-weight:900;letter-spacing:2px;color:var(--green);font-size:1.2rem}nav a{color:var(--muted);text-decoration:none;margin-left:18px}nav a:hover{color:var(--green)}
-main{max-width:1050px;margin:auto;padding:40px 22px}.hero{padding:50px 0 30px}.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:700}
-h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.08;margin:12px 0}h2{margin-top:40px}p{color:var(--muted)}.panel,.guide,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.button{display:inline-block;background:var(--green);color:#132014;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;border:0;cursor:pointer}.button.secondary{background:transparent;color:var(--green);border:1px solid var(--green)}.tag{display:inline-block;border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--green);font-size:.85rem}.guide h3{margin:6px 0}.guide ul{padding-left:22px}.guide li{margin:8px 0}details{margin-top:20px}summary{cursor:pointer;color:var(--green);font-weight:bold}.feedback{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.feedback button{margin:8px 8px 0 0}.feedback .button{background:#2b3e30;color:var(--text);border:1px solid #48614d}.feedback .button.selected{background:var(--green);color:#142016}.foot{border-top:1px solid var(--line);padding:28px;text-align:center;color:var(--muted);font-size:.9rem}section{scroll-margin-top:20px}
+:root{--bg:#0b1511;--panel:#14231b;--green:#79d49b;--text:#e8f1eb;--muted:#a9b9ae;--border:#2a4837}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:40px 20px;background:linear-gradient(130deg,#10291d,#0b1511);border-bottom:1px solid var(--border)}
+header,main{max-width:1000px;margin:auto}header h1{margin:0;color:var(--green)}header p{color:var(--muted);margin:8px 0 0}
+main{padding:24px 20px}.guide{background:var(--panel);border:1px solid var(--border);border-radius:14px;margin:20px 0;padding:22px}
+.guide h2{margin:0;color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+a.button,button{background:#24583c;color:#fff;border:1px solid #457c59;padding:9px 14px;border-radius:9px;text-decoration:none;cursor:pointer;font:inherit}
+a.button.secondary,button.secondary{background:transparent;color:var(--text)}.section{margin-top:20px}.section h3{color:#b7e8c8;margin-bottom:8px}
+ul{list-style:none;padding:0}li{margin:8px 0}li:before{content:"☐ ";color:var(--green)}.feedback{margin-top:20px;border-top:1px solid var(--border);padding-top:14px;color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem}.empty{color:var(--muted)}footer{text-align:center;padding:30px;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div class="brand">▰ BLOCKQUEST</div><nav><a href="#guides">Guides</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">Exploration · Survival · Discovery</div><h1>Explore smarter.<br>Be ready for anything.</h1><p>Simple, practical Minecraft guides for adventurers, explorers and survival players.</p><a class="button" href="#guides">Browse guides</a></section>
-<section id="about"><div class="panel"><h2>Welcome to BlockQuest</h2><p>Find useful checklists and tips to prepare for your adventures, stay organized and explore with confidence. Guides are written for players who want to get out there and discover new places.</p></div></section>
-<section id="guides"><h2>Featured guide</h2><div class="guide"><span class="tag">FREE · EXPLORATION</span><h3>The Explorer's Guide #001</h3><p>Prepare for your next Minecraft adventure with a simple plan.</p>
-<details open><summary>Read the guide</summary>
-<h4>1. Prepare before leaving</h4><p>Check that you have the essentials before heading away from your base:</p><ul><li>Food</li><li>Armor and a weapon</li><li>Pickaxe and other useful tools</li><li>Torches</li><li>Blocks for climbing or crossing gaps</li><li>A water bucket, when useful</li></ul>
-<h4>2. Keep your inventory organized</h4><p>Put frequently used items in predictable slots. Keep food and important equipment easy to reach, and leave room for discoveries.</p>
-<h4>3. Explore carefully</h4><p>Pay attention to landmarks, keep track of your route, and mark paths where practical. Avoid rushing into unfamiliar areas without checking your surroundings.</p>
-<h4>4. Be ready for encounters</h4><p>Keep your equipment ready, watch for hazards, and consider retreating or regrouping if a situation becomes overwhelming.</p>
-<h4>5. Make every trip count</h4><p>After returning, jot down what you found, what worked well, and what you'd change next time.</p>
-<p><strong>Explore smart. Stay prepared. Discover more.</strong></p>
-</details>
-<div class="feedback"><strong>Did you like this guide?</strong><p>Choose one answer. This demo records your choice only in this browser on this device.</p><button class="button" data-vote="yes">☑ Yes, I liked it</button><button class="button" data-vote="no">☑ No, not really</button><p id="voteStatus" aria-live="polite"></p></div>
-</div>
-
-<div class="guide" style="margin-top:18px"><span class="tag">FREE · EXPLORATION</span><h3>The Exploration Checklist #002</h3><p>A simple checklist to help make every Minecraft journey easier to plan and finish.</p><details><summary>Read the guide</summary><h4>1. Before leaving base</h4><ul><li>Food ready</li><li>Armor equipped</li><li>Weapon prepared</li><li>Pickaxe and useful tools packed</li><li>Torches packed</li><li>Blocks for bridges or climbing</li><li>Water bucket, if useful</li><li>Inventory space available</li></ul><h4>2. Plan your journey</h4><ul><li>Choose where you want to explore</li><li>Think about how you will get home</li><li>Bring supplies for the trip</li><li>Choose a goal, such as gathering resources or finding a new biome</li></ul><h4>3. While exploring</h4><ul><li>Watch for landmarks</li><li>Keep track of your route</li><li>Collect useful resources</li><li>Pay attention to your surroundings</li><li>Take your time</li><li>Keep a safe way back in mind</li></ul><h4>4. If danger appears</h4><ul><li>Make sure your equipment is ready</li><li>Pay attention to nearby threats</li><li>Avoid getting surrounded</li><li>Retreat or regroup when needed</li><li>Don't rush if the situation feels risky</li></ul><h4>5. When you return</h4><ul><li>Store the resources you collected</li><li>Organize your inventory</li><li>Repair or replace equipment if needed</li><li>Write down interesting discoveries</li><li>Prepare for your next journey</li></ul><h4>Adventure notes</h4><p><strong>Where did I go?</strong> ____________________</p><p><strong>What did I discover?</strong> ____________________</p><p><strong>What should I bring next time?</strong> ____________________</p><p><strong>What went well?</strong> ____________________</p><p><strong>BlockQuest Guides — Exploration. Survival. Discovery.</strong></p></details><div class="feedback"><strong>Did you like this guide?</strong><p>Choose one answer. This demo records your choice only in this browser on this device.</p><button class="button" data-vote="yes" data-guide="002">☑ Yes, I liked it</button><button class="button" data-vote="no" data-guide="002">☑ No, not really</button><p id="voteStatus002" aria-live="polite"></p></div></div>
-<div class="grid" style="margin-top:18px"><div class="card"><span class="tag">COMING SOON</span><h3>Survival Prep Checklist</h3><p>A quick checklist for preparing to leave your base.</p></div><div class="card"><span class="tag">COMING SOON</span><h3>Exploration Tracker</h3><p>Keep track of places you want to discover.</p></div></div>
-</section>
-</main><footer class="foot">BlockQuest Guides · Unofficial fan-made Minecraft content. Not affiliated with Mojang or Microsoft.</footer>
+<header><h1>BLOCKQUEST GUIDES</h1><p>Exploration. Survival. Discovery.</p></header>
+<main id="library"><p class="empty">Loading guides…</p></main>
+<footer>Unofficial fan-made Minecraft content. Not affiliated with Mojang or Microsoft.</footer>
 <script>
-const status=document.getElementById('voteStatus');
-const buttons=[...document.querySelectorAll('[data-vote]')];
-let saved=localStorage.getItem('blockquest-vote-001');
-const buttons002=[...document.querySelectorAll('[data-guide="002"]')];
-const status002=document.getElementById('voteStatus002');
-let saved002=localStorage.getItem('blockquest-vote-002');
-function update002(){buttons002.forEach(b=>b.classList.toggle('selected',b.dataset.vote===saved002));status002.textContent=saved002?`Your vote saved in this browser: ${saved002==='yes'?'Yes':'No'}.`:'No vote yet.'}
-buttons002.forEach(b=>b.addEventListener('click',()=>{saved002=b.dataset.vote;localStorage.setItem('blockquest-vote-002',saved002);update002()}));update002();
-function update(){buttons.forEach(b=>b.classList.toggle('selected',b.dataset.vote===saved));status.textContent=saved?`Your vote saved in this browser: ${saved==='yes'?'Yes':'No'}.`:'No vote yet.'}
-buttons.forEach(b=>b.addEventListener('click',()=>{saved=b.dataset.vote;localStorage.setItem('blockquest-vote-001',saved);update()}));update();
-</script></body></html>
+async function loadGuides(){
+ const host=document.getElementById('library');
+ try{
+  const response=await fetch('./guides.json');
+  if(!response.ok) throw new Error('Catalog could not be loaded');
+  const guides=await response.json();
+  host.innerHTML='';
+  guides.slice().reverse().forEach(g=>{
+   const card=document.createElement('article'); card.className='guide';
+   const title=document.createElement('h2');title.textContent=`Guide #${g.id} — ${g.title}`;card.append(title);
+   const sub=document.createElement('p');sub.textContent=g.subtitle||'';card.append(sub);
+   const actions=document.createElement('div');actions.className='actions';
+   const pdf=document.createElement('a');pdf.className='button';pdf.href=`./pdfs/guide-${g.id}.pdf`;pdf.download=`BlockQuest-Guide-${g.id}.pdf`;pdf.textContent='Download PDF';actions.append(pdf);
+   const read=document.createElement('button');read.className='secondary';read.textContent='Read on website';read.onclick=()=>{const body=card.querySelector('.content');body.hidden=!body.hidden;read.textContent=body.hidden?'Read on website':'Hide guide';};actions.append(read);
+   card.append(actions);
+   const content=document.createElement('div');content.className='content';content.hidden=true;
+   (g.sections||[]).forEach(s=>{
+    const section=document.createElement('section');section.className='section';
+    const h=document.createElement('h3');h.textContent=s.heading;section.append(h);
+    const ul=document.createElement('ul');(s.items||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;ul.append(li);});section.append(ul);content.append(section);
+   });
+   card.append(content);
+   const fb=document.createElement('div');fb.className='feedback';fb.textContent='Did you like this guide? ';
+   ['Yes','No'].forEach(v=>{const b=document.createElement('button');b.className='secondary';b.textContent=v;b.style.marginLeft='8px';b.onclick=()=>{localStorage.setItem(`blockquest-feedback-${g.id}`,v);fb.querySelectorAll('button').forEach(x=>x.disabled=true);const msg=document.createElement('span');msg.textContent=' Thanks for your feedback (saved on this browser).';fb.append(msg);};fb.append(b);});
+   card.append(fb);host.append(card);
+  });
+ }catch(e){host.innerHTML='<p class="empty">The guide catalog could not load. Make sure guides.json is uploaded alongside index.html.</p>';}
+}
+loadGuides();
+</script>
+</body></html>
