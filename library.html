@@ -4,254 +4,522 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BlockQuest Guides - Library</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101b16;
-  color: #f1f5f2;
-  line-height: 1.6;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101810;
+    color: #e8f5e9;
 }
+
 header {
-  background: #182820;
-  padding: 20px;
-  border-bottom: 2px solid #355c43;
+    background: #1b3321;
+    padding: 20px;
+    border-bottom: 2px solid #4caf50;
 }
-.header-inner {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
-header h1 { margin: 0; color: #83d68e; font-size: 25px; }
-nav { display: flex; gap: 18px; flex-wrap: wrap; }
-nav a { color: white; text-decoration: none; font-weight: bold; }
-nav a:hover { color: #83d68e; }
-main { max-width: 1100px; margin: auto; padding: 30px 20px; }
-h2, h3 { color: #83d68e; }
-.search-area { margin: 25px 0; }
-input {
-  width: 100%;
-  padding: 13px;
-  border-radius: 7px;
-  border: 1px solid #52745c;
-  background: #182820;
-  color: white;
-  font-size: 16px;
+
+.logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
 }
+
+header h1 {
+    margin: 0;
+    color: #76ff03;
+    letter-spacing: 2px;
+}
+
+nav {
+    background: #263d29;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #e8f5e9;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #76ff03;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 50px;
+}
+
+h2 {
+    color: #76ff03;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 1px solid #4caf50;
+    background: #1b2b1d;
+    color: white;
+    font-size: 16px;
+}
+
 .category {
-  margin: 22px 0;
-  background: #182820;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #355c43;
+    margin-top: 25px;
+    background: #1b2b1d;
+    border: 1px solid #355a39;
+    border-radius: 10px;
+    overflow: hidden;
 }
+
 .category summary {
-  cursor: pointer;
-  padding: 18px;
-  color: #83d68e;
-  font-size: 20px;
-  font-weight: bold;
+    padding: 20px;
+    cursor: pointer;
+    font-size: 21px;
+    font-weight: bold;
+    color: #a5d6a7;
+    background: #263d29;
 }
-.guide-card {
-  margin: 15px;
-  padding: 18px;
-  background: #21372a;
-  border-radius: 8px;
+
+.category-content {
+    padding: 20px;
 }
-.guide-card h3 { margin-top: 0; }
+
+.guide {
+    background: #101810;
+    border: 1px solid #355a39;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.guide h3 {
+    color: #76ff03;
+    margin-top: 0;
+}
+
+.guide p {
+    line-height: 1.6;
+}
+
+.guide-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
 .button {
-  display: inline-block;
-  background: #3d9854;
-  color: white;
-  padding: 9px 15px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 5px 5px 5px 0;
-  border: none;
-  cursor: pointer;
+    display: inline-block;
+    padding: 11px 18px;
+    background: #4caf50;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
 }
-.button:hover { background: #50b56a; }
-.feedback { margin-top: 12px; }
-.feedback button { background: #355c43; }
+
+.button:hover {
+    background: #66bb6a;
+}
+
+.feedback {
+    margin-top: 18px;
+    border-top: 1px solid #355a39;
+    padding-top: 15px;
+}
+
+.feedback button {
+    margin: 8px 8px 0 0;
+}
+
+.feedback-result {
+    color: #a5d6a7;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #ffcc80;
+    display: none;
+}
+
 footer {
-  text-align: center;
-  padding: 25px;
-  margin-top: 40px;
-  background: #182820;
-  color: #b8c8bc;
-  font-size: 13px;
+    background: #0b120b;
+    border-top: 2px solid #4caf50;
+    text-align: center;
+    padding: 30px 20px;
+    color: #b7c9b7;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #76ff03;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .category summary {
+        font-size: 18px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="header-inner">
-    <h1>BLOCKQUEST GUIDES</h1>
-    <nav>
-      <a href="./index.html">Home</a>
-      <a href="./library.html">Library</a>
-      <a href="./about.html">About Us</a>
-    </nav>
-  </div>
+    <div class="header-content">
+        <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
+             alt="BlockQuest Guides Logo"
+             class="logo">
+
+        <h1>BLOCKQUEST GUIDES</h1>
+    </div>
 </header>
 
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./library.html">Library</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
 <main>
-  <h2>Guide Library</h2>
-  <p>Explore our collection of Minecraft guides.</p>
 
-  <div class="search-area">
-    <input type="text" id="search"
-      placeholder="Search guides..." oninput="filterGuides()">
-  </div>
+<h2>Guide Library</h2>
 
-  <div id="guide-container">
-    <p>Loading guides...</p>
-  </div>
+<p class="intro">
+Explore our collection of Minecraft guides.
+Search for a guide or open a category to discover helpful tips,
+ideas, and techniques.
+</p>
+
+<input
+    type="text"
+    id="search"
+    class="search-box"
+    placeholder="Search guides..."
+    oninput="filterGuides()">
+
+<div id="guideCatalog">
+    <p style="text-align:center;">Loading guides...</p>
+</div>
+
+<div class="no-results" id="noResults">
+    No guides found. Try a different search.
+</div>
+
 </main>
 
 <footer>
-  <p>BlockQuest Guides is an unofficial fan-made project and is not affiliated with, endorsed, or sponsored by Mojang or Microsoft.</p>
-  <p>Minecraft is a trademark of Mojang AB.</p>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+
+    <p>Exploration. Survival. Discovery.</p>
+
+    <p>
+        <a href="./index.html">Home</a> |
+        <a href="./library.html">Library</a> |
+        <a href="./about.html">About Us</a>
+    </p>
+
+    <p>
+        BlockQuest Guides is an unofficial fan-made Minecraft
+        project and is not affiliated with, endorsed by, or
+        sponsored by Mojang or Microsoft.
+    </p>
+
+    <p>Minecraft is a trademark of Mojang AB.</p>
+
+    <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
 
 <script>
+
 let allGuides = [];
 
-const categories = [
-  "Exploration",
-  "Building",
-  "Inventory Organization"
-];
-
 async function loadGuides() {
-  const container = document.getElementById("guide-container");
+    const catalog = document.getElementById("guideCatalog");
 
-  try {
-    const response = await fetch("./guides.json");
-    if (!response.ok) throw new Error("Could not load guides.json");
+    try {
+        const response = await fetch("./guides.json");
 
-    allGuides = await response.json();
-    displayGuides(allGuides);
-  } catch (error) {
-    container.innerHTML =
-      "<p>The guide catalog could not load. Make sure guides.json is uploaded correctly.</p>";
-  }
+        if (!response.ok) {
+            throw new Error("Could not load guides.");
+        }
+
+        allGuides = await response.json();
+
+        renderGuides(allGuides);
+
+    } catch (error) {
+        catalog.innerHTML = `
+            <p style="text-align:center;color:#ffcc80;">
+                The guide catalog could not load.
+                Make sure guides.json is uploaded correctly.
+            </p>
+        `;
+    }
 }
 
-function displayGuides(guides) {
-  const container = document.getElementById("guide-container");
-  container.innerHTML = "";
+function renderGuides(guides) {
+    const catalog = document.getElementById("guideCatalog");
+    catalog.innerHTML = "";
 
-  categories.forEach(category => {
-    const categoryGuides = guides.filter(
-      guide => guide.category === category
-    );
+    const categories = [
+        "Exploration",
+        "Building",
+        "Inventory Organization"
+    ];
 
-    if (categoryGuides.length === 0) return;
+    categories.forEach(category => {
+        const categoryGuides = guides.filter(
+            guide => guide.category === category
+        );
 
-    const details = document.createElement("details");
-    details.className = "category";
-    details.open = true;
+        if (categoryGuides.length === 0) return;
 
-    const summary = document.createElement("summary");
-    summary.textContent = category;
-    details.appendChild(summary);
+        const details = document.createElement("details");
+        details.className = "category";
 
-    categoryGuides.forEach((guide, index) => {
-      const card = document.createElement("div");
-      card.className = "guide-card";
+        const summary = document.createElement("summary");
+        summary.textContent = category + " (" + categoryGuides.length + ")";
+        details.appendChild(summary);
 
-      const title = document.createElement("h3");
-      title.textContent =
-        String(index + 1).padStart(3, "0") + " - " + guide.title;
+        const content = document.createElement("div");
+        content.className = "category-content";
 
-      const subtitle = document.createElement("p");
-      subtitle.textContent = guide.subtitle || "";
+        categoryGuides.forEach((guide, index) => {
+            const guideDiv = document.createElement("div");
+            guideDiv.className = "guide";
 
-      const download = document.createElement("a");
-      download.className = "button";
-      download.href = "./pdfs/guide-" + guide.id + ".pdf";
-      download.download = "";
-      download.textContent = "Download PDF";
+            const categoryNumber = String(index + 1).padStart(3, "0");
 
-      const read = document.createElement("a");
-      read.className = "button";
-      read.href = "./read.html?id=" + encodeURIComponent(guide.id);
-      read.textContent = "Read on Website";
+            guideDiv.innerHTML = `
+                <h3>${categoryNumber} - ${escapeHTML(guide.title)}</h3>
 
-      const feedback = document.createElement("div");
-      feedback.className = "feedback";
+                <p>${escapeHTML(guide.subtitle || "")}</p>
 
-      const feedbackText = document.createElement("p");
-      feedbackText.textContent = "Did you like this guide?";
+                <div class="guide-buttons">
+                    <a class="button"
+                       href="./pdfs/guide-${guide.id}.pdf"
+                       target="_blank">
+                       Download PDF
+                    </a>
 
-      const yes = document.createElement("button");
-      yes.className = "button";
-      yes.textContent = "Yes";
+                    <a class="button"
+                       href="./read.html?id=${encodeURIComponent(guide.id)}">
+                       Read on Website
+                    </a>
+                </div>
 
-      const no = document.createElement("button");
-      no.className = "button";
-      no.textContent = "No";
+                <div class="feedback">
+                    <strong>Did you like this guide?</strong>
 
-      const feedbackKey = "blockquest-feedback-" + guide.id;
-      const savedFeedback = localStorage.getItem(feedbackKey);
+                    <div>
+                        <button class="button"
+                            onclick="giveFeedback('${guide.id}','yes')">
+                            Yes
+                        </button>
 
-      const result = document.createElement("p");
-      result.textContent = savedFeedback
-        ? "Your feedback: " + savedFeedback
-        : "";
+                        <button class="button"
+                            onclick="giveFeedback('${guide.id}','no')">
+                            No
+                        </button>
+                    </div>
 
-      yes.onclick = () => {
-        localStorage.setItem(feedbackKey, "Yes");
-        result.textContent = "Your feedback: Yes";
-      };
+                    <div class="feedback-result"
+                         id="feedback-${guide.id}">
+                    </div>
+                </div>
+            `;
 
-      no.onclick = () => {
-        localStorage.setItem(feedbackKey, "No");
-        result.textContent = "Your feedback: No";
-      };
+            content.appendChild(guideDiv);
+        });
 
-      feedback.appendChild(feedbackText);
-      feedback.appendChild(yes);
-      feedback.appendChild(no);
-      feedback.appendChild(result);
-
-      card.appendChild(title);
-      card.appendChild(subtitle);
-      card.appendChild(download);
-      card.appendChild(read);
-      card.appendChild(feedback);
-
-      details.appendChild(card);
+        details.appendChild(content);
+        catalog.appendChild(details);
     });
 
-    container.appendChild(details);
-  });
+    filterGuides();
+}
+
+function escapeHTML(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function giveFeedback(id, choice) {
+    localStorage.setItem("feedback-" + id, choice);
+
+    const result = document.getElementById("feedback-" + id);
+
+    if (result) {
+        result.textContent = "Thank you for your feedback!";
+    }
 }
 
 function filterGuides() {
-  const search = document.getElementById("search").value.toLowerCase();
+    const search = document.getElementById("search")
+        .value.toLowerCase();
 
-  const filtered = allGuides.filter(guide =>
-    (
-      guide.title + " " +
-      (guide.subtitle || "") + " " +
-      guide.category + " " +
-      JSON.stringify(guide.sections || [])
-    ).toLowerCase().includes(search)
-  );
+    const filtered = allGuides.filter(guide => {
+        const searchable = [
+            guide.title,
+            guide.subtitle,
+            guide.category,
+            ...(guide.sections || []).map(section =>
+                section.heading + " " +
+                (section.items || []).join(" ")
+            )
+        ].join(" ").toLowerCase();
 
-  displayGuides(filtered);
+        return searchable.includes(search);
+    });
+
+    renderFilteredGuides(filtered);
+}
+
+function renderFilteredGuides(filtered) {
+    const catalog = document.getElementById("guideCatalog");
+    const noResults = document.getElementById("noResults");
+
+    catalog.innerHTML = "";
+
+    const categories = [
+        "Exploration",
+        "Building",
+        "Inventory Organization"
+    ];
+
+    let found = 0;
+
+    categories.forEach(category => {
+        const categoryGuides = filtered.filter(
+            guide => guide.category === category
+        );
+
+        if (categoryGuides.length === 0) return;
+
+        found += categoryGuides.length;
+
+        const details = document.createElement("details");
+        details.className = "category";
+        details.open = document.getElementById("search").value.length > 0;
+
+        const summary = document.createElement("summary");
+        summary.textContent = category + " (" + categoryGuides.length + ")";
+        details.appendChild(summary);
+
+        const content = document.createElement("div");
+        content.className = "category-content";
+
+        categoryGuides.forEach((guide, index) => {
+            const guideDiv = document.createElement("div");
+            guideDiv.className = "guide";
+
+            const categoryNumber = String(index + 1).padStart(3, "0");
+
+            guideDiv.innerHTML = `
+                <h3>${categoryNumber} - ${escapeHTML(guide.title)}</h3>
+
+                <p>${escapeHTML(guide.subtitle || "")}</p>
+
+                <div class="guide-buttons">
+                    <a class="button"
+                       href="./pdfs/guide-${guide.id}.pdf"
+                       target="_blank">
+                       Download PDF
+                    </a>
+
+                    <a class="button"
+                       href="./read.html?id=${encodeURIComponent(guide.id)}">
+                       Read on Website
+                    </a>
+                </div>
+
+                <div class="feedback">
+                    <strong>Did you like this guide?</strong>
+
+                    <div>
+                        <button class="button"
+                            onclick="giveFeedback('${guide.id}','yes')">
+                            Yes
+                        </button>
+
+                        <button class="button"
+                            onclick="giveFeedback('${guide.id}','no')">
+                            No
+                        </button>
+                    </div>
+
+                    <div class="feedback-result"
+                         id="feedback-${guide.id}">
+                    </div>
+                </div>
+            `;
+
+            content.appendChild(guideDiv);
+        });
+
+        details.appendChild(content);
+        catalog.appendChild(details);
+    });
+
+    noResults.style.display = found === 0 ? "block" : "none";
 }
 
 loadGuides();
+
 </script>
 
 </body>
