@@ -158,6 +158,16 @@ footer{
 </section>
 
 <h2 id="library">Our Guide Library</h2>
+
+<input
+  type="search"
+  id="guideSearch"
+  placeholder="Search guides..."
+  aria-label="Search guides"
+  style="width:100%;padding:14px;border-radius:9px;
+  border:1px solid #2a4837;background:#14231b;
+  color:#e8f1eb;font-size:16px;margin:12px 0;"
+>
 <p class="note">Choose a guide to read online or download as a PDF.</p>
 
 <div id="guides">
@@ -182,7 +192,7 @@ async function loadGuides(){
   const guides=await response.json();
   host.innerHTML='';
 
-  guides.slice().reverse().forEach(g=>{
+ guides.slice().reverse().forEach(g=>{
    const card=document.createElement('article');
    card.className='guide';
 
@@ -265,7 +275,14 @@ async function loadGuides(){
     fb.append(b);
    });
 
-   host.append(card);
+  card.dataset.search = (
+ g.title + ' ' + (g.subtitle || '') + ' ' +
+ (g.sections || []).map(s =>
+  s.heading + ' ' + (s.items || []).join(' ')
+ ).join(' ')
+).toLowerCase();
+
+host.append(card);
   });
 
  }catch(e){
@@ -274,6 +291,31 @@ async function loadGuides(){
 }
 
 loadGuides();
+ const searchInput = document.getElementById('guideSearch');
+
+searchInput.addEventListener('input', () => {
+ const search = searchInput.value.toLowerCase().trim();
+ const cards = document.querySelectorAll('.guide');
+ let visible = 0;
+
+ cards.forEach(card => {
+  const matches = card.dataset.search.includes(search);
+  card.hidden = !matches;
+  if (matches) visible++;
+ });
+
+ let message = document.getElementById('noResults');
+
+ if (!message) {
+  message = document.createElement('p');
+  message.id = 'noResults';
+  message.className = 'empty';
+  message.textContent = 'No guides found. Try another search.';
+  document.getElementById('guides').append(message);
+ }
+
+ message.hidden = visible !== 0;
+});
 </script>
 
 </body>
