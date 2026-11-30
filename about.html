@@ -2,112 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Us — BlockQuest Guides</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlockQuest Guides - About Us</title>
 
 <style>
-:root {
-  --bg: #0b1511;
-  --panel: #14231b;
-  --green: #79d49b;
-  --text: #e8f1eb;
-  --muted: #a9b9ae;
-  --border: #2a4837;
-}
-
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.7 system-ui, Segoe UI, Arial, sans-serif;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101810;
+    color: #e8f5e9;
 }
 
 header {
-  padding: 22px 20px;
-  background: #10291d;
-  border-bottom: 1px solid var(--border);
+    background: #1b3321;
+    padding: 20px;
+    border-bottom: 2px solid #4caf50;
 }
 
-.header-inner {
-  max-width: 1000px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
 }
 
 header h1 {
-  margin: 0;
-  color: var(--green);
-  letter-spacing: 2px;
+    margin: 0;
+    color: #76ff03;
+    letter-spacing: 2px;
 }
 
 nav {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+    background: #263d29;
+    padding: 15px;
+    text-align: center;
 }
 
 nav a {
-  color: var(--text);
-  text-decoration: none;
-  padding: 8px 13px;
-  border-radius: 8px;
+    color: #e8f5e9;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
 }
 
 nav a:hover {
-  background: #24583c;
+    color: #76ff03;
 }
 
 main {
-  max-width: 900px;
-  margin: auto;
-  padding: 45px 20px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
 }
 
 .hero {
-  text-align: center;
-  padding: 35px 20px;
+    text-align: center;
+    padding: 30px 15px;
 }
 
 .hero h2 {
-  color: var(--green);
-  font-size: clamp(2rem, 5vw, 3rem);
+    color: #76ff03;
+    font-size: 34px;
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
 }
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 25px;
-  margin: 25px 0;
+.card {
+    background: #1b2b1d;
+    border: 1px solid #355a39;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 25px 0;
 }
 
-.panel h3 {
-  color: var(--green);
-  margin-top: 0;
+.card h2 {
+    color: #76ff03;
 }
 
-.panel p {
-  color: var(--muted);
+.card p {
+    line-height: 1.8;
 }
 
 footer {
-  text-align: center;
-  padding: 30px 20px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
+    background: #0b120b;
+    border-top: 2px solid #4caf50;
+    text-align: center;
+    padding: 30px 20px;
+    color: #b7c9b7;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #76ff03;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
@@ -115,88 +141,100 @@ footer {
 <body>
 
 <header>
-  <div class="header-inner">
-    <h1>BLOCKQUEST GUIDES</h1>
+    <div class="header-content">
+        <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
+             alt="BlockQuest Guides Logo"
+             class="logo">
 
-    <nav>
-      <a href="./index.html">Home</a>
-      <a href="./library.html">Library</a>
-      <a href="./about.html">About Us</a>
-    </nav>
-  </div>
+        <h1>BLOCKQUEST GUIDES</h1>
+    </div>
 </header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./library.html">Library</a>
+    <a href="./about.html">About Us</a>
+</nav>
 
 <main>
 
-<section class="hero">
-  <h2>About BlockQuest Guides</h2>
+<div class="hero">
+    <h2>About BlockQuest Guides</h2>
 
-  <p>
-    Exploration. Survival. Discovery.
-  </p>
-</section>
+    <p>
+        Welcome to BlockQuest Guides, a fan-made project dedicated
+        to helping Minecraft players explore, build, organize,
+        and discover new possibilities in their worlds.
+    </p>
+</div>
 
-<section class="panel">
-  <h3>Who We Are</h3>
+<div class="card">
+    <h2>Who We Are</h2>
 
-  <p>
-    Welcome to BlockQuest Guides! This website was created
-    to help Minecraft players learn new skills, discover
-    useful ideas, and enjoy their adventures.
-  </p>
+    <p>
+        BlockQuest Guides was created to provide helpful,
+        easy-to-follow Minecraft guides for players of all
+        experience levels. We believe every player can improve
+        their world through creativity, exploration, and learning.
+    </p>
+</div>
 
-  <p>
-    We believe that every great adventure starts with
-    curiosity, creativity, and preparation.
-  </p>
-</section>
+<div class="card">
+    <h2>What We Offer</h2>
 
-<section class="panel">
-  <h3>What We Offer</h3>
+    <p>
+        Our guide library includes information about exploration,
+        building, inventory organization, and more. Our goal is to
+        make Minecraft knowledge easier to find and use.
+    </p>
+</div>
 
-  <p>
-    BlockQuest Guides provides beginner-friendly guides
-    covering topics such as:
-  </p>
+<div class="card">
+    <h2>Our Goal</h2>
 
-  <ul>
-    <li>Exploration and survival</li>
-    <li>Building ideas and techniques</li>
-    <li>Inventory organization</li>
-    <li>Helpful Minecraft tips and checklists</li>
-  </ul>
-</section>
+    <p>
+        We want to help players make their Minecraft adventures
+        more enjoyable by providing ideas, tips, strategies,
+        and practical guides that can be used in their own worlds.
+    </p>
+</div>
 
-<section class="panel">
-  <h3>Our Goal</h3>
+<div class="card">
+    <h2>Our Minecraft Disclaimer</h2>
 
-  <p>
-    Our goal is to make learning Minecraft easier and
-    more enjoyable. We want players to feel prepared
-    for their next adventure and inspired to try
-    something new.
-  </p>
-</section>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project.
+        We are not affiliated with, endorsed by, or sponsored
+        by Mojang or Microsoft.
+    </p>
 
-<section class="panel">
-  <h3>Our Minecraft Disclaimer</h3>
-
-  <p>
-    BlockQuest Guides is an unofficial fan-made project.
-    We are not affiliated with, endorsed by, or sponsored
-    by Mojang or Microsoft.
-  </p>
-
-  <p>
-    Minecraft is a trademark of Mojang AB.
-  </p>
-</section>
+    <p>
+        Minecraft is a trademark of Mojang AB.
+    </p>
+</div>
 
 </main>
 
 <footer>
-  <p>BlockQuest Guides — Exploration. Survival. Discovery.</p>
-  <p>Unofficial fan-made Minecraft content.</p>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+
+    <p>Exploration. Survival. Discovery.</p>
+
+    <p>
+        <a href="./index.html">Home</a> |
+        <a href="./library.html">Library</a> |
+        <a href="./about.html">About Us</a>
+    </p>
+
+    <p>
+        BlockQuest Guides is an unofficial fan-made Minecraft
+        project and is not affiliated with, endorsed by, or
+        sponsored by Mojang or Microsoft.
+    </p>
+
+    <p>Minecraft is a trademark of Mojang AB.</p>
+
+    <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
 
 </body>
