@@ -6,137 +6,168 @@
 <title>BlockQuest Guides</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101b16;
-  color: #f1f5f2;
-  line-height: 1.6;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101810;
+    color: #e8f5e9;
 }
 
 header {
-  background: #182820;
-  padding: 20px;
-  border-bottom: 2px solid #355c43;
+    background: #1b3321;
+    padding: 20px;
+    border-bottom: 2px solid #4caf50;
 }
 
-.header-inner {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.logo img {
-  width: 85px;
-  height: 85px;
-  object-fit: contain;
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
 }
 
 header h1 {
-  margin: 0;
-  color: #83d68e;
-  font-size: 25px;
+    margin: 0;
+    color: #76ff03;
+    letter-spacing: 2px;
 }
 
 nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+    background: #263d29;
+    padding: 15px;
+    text-align: center;
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+    color: #e8f5e9;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
 }
 
 nav a:hover {
-  color: #83d68e;
-}
-
-main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 35px 20px;
+    color: #76ff03;
 }
 
 .hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: #1b3024;
-  border-radius: 12px;
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #172719, #28452c);
 }
 
 .hero h2 {
-  font-size: 36px;
-  color: #83d68e;
+    font-size: 38px;
+    color: #76ff03;
 }
 
 .hero p {
-  font-size: 18px;
+    font-size: 18px;
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.7;
 }
 
 .button {
-  display: inline-block;
-  background: #3d9854;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
+    display: inline-block;
+    padding: 14px 25px;
+    background: #4caf50;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    margin-top: 15px;
 }
 
 .button:hover {
-  background: #50b56a;
+    background: #66bb6a;
 }
 
 section {
-  margin-top: 45px;
-  padding: 25px;
-  background: #182820;
-  border-radius: 10px;
+    padding: 45px 20px;
+    max-width: 1100px;
+    margin: auto;
 }
 
 section h2 {
-  color: #83d68e;
+    color: #76ff03;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.offer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-.offer-card {
-  background: #21372a;
-  padding: 20px;
-  border-radius: 9px;
+.card {
+    background: #1b2b1d;
+    padding: 25px;
+    border: 1px solid #355a39;
+    border-radius: 10px;
+    text-align: center;
 }
 
-.offer-card h3 {
-  color: #83d68e;
+.card h3 {
+    color: #a5d6a7;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.featured {
+    background: #172719;
+    border-radius: 10px;
 }
 
 footer {
-  text-align: center;
-  padding: 25px;
-  margin-top: 40px;
-  background: #182820;
-  color: #b8c8bc;
-  font-size: 13px;
+    background: #0b120b;
+    border-top: 2px solid #4caf50;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    color: #b7c9b7;
+}
+
+footer a {
+    color: #76ff03;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
@@ -144,92 +175,144 @@ footer {
 <body>
 
 <header>
-  <div class="header-inner">
+    <div class="header-content">
+        <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
+             alt="BlockQuest Guides Logo"
+             class="logo">
 
-    <div class="logo">
-      <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png" alt="BlockQuest Guides logo">
-      <h1>BLOCKQUEST GUIDES</h1>
+        <h1>BLOCKQUEST GUIDES</h1>
     </div>
-
-    <nav>
-      <a href="./index.html">Home</a>
-      <a href="./library.html">Library</a>
-      <a href="./about.html">About Us</a>
-    </nav>
-
-  </div>
 </header>
 
-<main>
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./library.html">Library</a>
+    <a href="./about.html">About Us</a>
+</nav>
 
-  <div class="hero">
+<div class="hero">
     <h2>Welcome to BlockQuest Guides</h2>
-    <p>Exploration. Survival. Discovery.</p>
-    <p>
-      Discover helpful Minecraft guides designed to help you
-      explore, build, and organize your world.
-    </p>
-    <a class="button" href="./library.html">Browse Guides</a>
-  </div>
 
-  <section>
+    <p>
+        Your ultimate destination for Minecraft exploration,
+        building inspiration, survival knowledge, and organization.
+        Whether you're a beginner or an experienced player,
+        there's always something new to discover.
+    </p>
+
+    <a href="./library.html" class="button">
+        Browse Our Guides
+    </a>
+</div>
+
+<section>
     <h2>What We Offer</h2>
 
-    <div class="offer-grid">
+    <div class="grid">
 
-      <div class="offer-card">
-        <h3>Exploration</h3>
-        <p>
-          Learn how to prepare for adventures, discover new places,
-          and make your journeys easier.
-        </p>
-      </div>
+        <div class="card">
+            <h3>Exploration</h3>
+            <p>
+                Discover tips for exploring the Minecraft world,
+                preparing for adventures, and finding new places.
+            </p>
+        </div>
 
-      <div class="offer-card">
-        <h3>Building</h3>
-        <p>
-          Find ideas, helpful techniques, and tips for creating
-          amazing Minecraft structures.
-        </p>
-      </div>
+        <div class="card">
+            <h3>Building</h3>
+            <p>
+                Find inspiration, techniques, and ideas to help
+                bring your Minecraft builds to life.
+            </p>
+        </div>
 
-      <div class="offer-card">
-        <h3>Organization</h3>
-        <p>
-          Keep your storage, inventory, and supplies organized
-          so you can spend more time playing.
-        </p>
-      </div>
+        <div class="card">
+            <h3>Organization</h3>
+            <p>
+                Learn how to organize your items, storage systems,
+                and resources more efficiently.
+            </p>
+        </div>
 
     </div>
-  </section>
+</section>
 
-  <section>
+<section class="featured">
     <h2>Featured Guides</h2>
-    <p>
-      Explore our growing collection of guides covering exploration,
-      building, and inventory organization.
-    </p>
-    <a class="button" href="./library.html">Explore Our Guides</a>
-  </section>
 
-  <section>
+    <div class="grid">
+
+        <div class="card">
+            <h3>The Explorer's Guide</h3>
+            <p>
+                Prepare for your next adventure and make
+                exploration more organized.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>The Builder's Guide</h3>
+            <p>
+                Learn helpful building techniques and ways
+                to improve your Minecraft creations.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>The Storage Guide</h3>
+            <p>
+                Create a more organized inventory and storage
+                system for your world.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;">
+        <a href="./library.html" class="button">
+            Explore All Guides
+        </a>
+    </div>
+</section>
+
+<section style="text-align:center;">
     <h2>Start Your Next Adventure</h2>
-    <p>
-      Whether you're exploring new lands, designing a build,
-      or organizing your base, BlockQuest Guides is here to help.
-    </p>
-    <a class="button" href="./library.html">Explore the Library</a>
-  </section>
 
-</main>
+    <p>
+        Every great Minecraft world starts with an idea.
+        Explore our guide library and make your next world
+        even better.
+    </p>
+
+    <a href="./library.html" class="button">
+        Enter the Guide Library
+    </a>
+</section>
 
 <footer>
-  <p>
-    BlockQuest Guides is an unofficial fan-made project and is not
-    affiliated with, endorsed, or sponsored by Mojang or Microsoft.
-  </p>
-  <p>Minecraft is a trademark of Mojang AB.</p>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+
+    <p>Exploration. Survival. Discovery.</p>
+
+    <p>
+        <a href="./index.html">Home</a> |
+        <a href="./library.html">Library</a> |
+        <a href="./about.html">About Us</a>
+    </p>
+
+    <p>
+        BlockQuest Guides is an unofficial fan-made Minecraft
+        project and is not affiliated with, endorsed by, or
+        sponsored by Mojang or Microsoft.
+    </p>
+
+    <p>
+        Minecraft is a trademark of Mojang AB.
+    </p>
+
+    <p>
+        &copy; 2026 BlockQuest Guides. All rights reserved.
+    </p>
 </footer>
 
 </body>
