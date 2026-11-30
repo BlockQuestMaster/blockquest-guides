@@ -1,89 +1,429 @@
 [
   {
     "id": "001",
+    "category": "Exploration",
     "title": "The Explorer's Guide",
     "subtitle": "Prepare, explore, and return safely.",
     "sections": [
       {
         "heading": "Prepare before leaving",
         "items": [
-          "Food and armor",
-          "A weapon and pickaxe",
-          "Torches and building blocks",
-          "A water bucket, when useful"
+          "Bring food for the length of your trip.",
+          "Wear suitable armor and bring a weapon and pickaxe.",
+          "Pack torches and a few building blocks.",
+          "Leave inventory space for discoveries.",
+          "A water bucket can be useful in many Overworld situations."
         ]
       },
       {
         "heading": "Explore carefully",
         "items": [
-          "Organize your inventory",
-          "Track routes and landmarks",
-          "Stay aware of your surroundings",
-          "Avoid getting surrounded; retreat if needed"
+          "Organize your hotbar so common tools are easy to reach.",
+          "Use distinctive hills, rivers, trees, or structures as landmarks.",
+          "Place markers consistently if they help you navigate.",
+          "Pay attention to your surroundings and avoid rushing into unfamiliar areas.",
+          "If the trip becomes difficult, turn back and return another time."
         ]
       },
       {
         "heading": "Make the trip count",
         "items": [
-          "Collect useful resources",
-          "Record discoveries",
-          "Return to base and organize your supplies"
+          "Collect resources that have a clear use back at base.",
+          "Note interesting locations so you can revisit them.",
+          "Bring what the trip requires rather than every item you own.",
+          "When you return, store supplies and repair or replace used equipment."
         ]
       }
     ]
   },
   {
     "id": "002",
+    "category": "Exploration",
     "title": "The Exploration Checklist",
     "subtitle": "A practical checklist for your next Minecraft adventure.",
     "sections": [
       {
         "heading": "Before leaving base",
         "items": [
-          "Food",
-          "Armor",
-          "Weapon",
-          "Pickaxe",
-          "Torches",
-          "Building blocks",
-          "Water bucket, if useful",
-          "Empty inventory space"
+          "Pack food and suitable armor.",
+          "Bring a weapon and the tools you expect to need.",
+          "Take torches and a small stack of building blocks.",
+          "Leave room in your inventory.",
+          "Bring a water bucket if it fits your plan."
         ]
       },
       {
         "heading": "Plan your journey",
         "items": [
-          "Choose a destination",
-          "Know how you will find your way home",
-          "Decide what resources you want",
-          "Check your equipment"
+          "Choose a destination or general direction.",
+          "Decide how you will recognize the way home.",
+          "Pick one or two resources or discoveries to look for.",
+          "Check that your equipment is in good condition."
         ]
       },
       {
         "heading": "While exploring",
         "items": [
-          "Watch for landmarks",
-          "Keep track of your route",
-          "Collect useful resources",
-          "Do not rush into danger",
-          "Plan a safe return"
-        ]
-      },
-      {
-        "heading": "If danger appears",
-        "items": [
-          "Check your equipment",
-          "Avoid getting surrounded",
-          "Retreat or regroup when needed"
+          "Notice distinctive landmarks.",
+          "Keep your route simple enough to remember.",
+          "Collect useful resources without filling every slot.",
+          "Pause to check your surroundings.",
+          "Head home when supplies run low."
         ]
       },
       {
         "heading": "Back at base",
         "items": [
-          "Store your resources",
-          "Organize your inventory",
-          "Repair or replace equipment",
-          "Record discoveries"
+          "Put collected items into storage categories.",
+          "Refill food and supplies.",
+          "Repair or replace equipment as needed.",
+          "Write down coordinates or descriptions of interesting places."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "003",
+    "category": "Exploration",
+    "title": "Preparing for Your First Adventure",
+    "subtitle": "A beginner-friendly plan for a short trip away from base.",
+    "sections": [
+      {
+        "heading": "Choose a simple goal",
+        "items": [
+          "Start with a nearby destination.",
+          "Choose one goal, such as collecting wood, finding animals, or scouting.",
+          "Bring only supplies that match that goal."
+        ]
+      },
+      {
+        "heading": "Pack a basic kit",
+        "items": [
+          "Carry food, a pickaxe, and a few torches.",
+          "Bring a weapon and armor appropriate for your world.",
+          "Keep empty inventory slots available.",
+          "Understand that sleeping in a bed changes your respawn point."
+        ]
+      },
+      {
+        "heading": "During the trip",
+        "items": [
+          "Travel in daylight when that makes the journey easier.",
+          "Use obvious landmarks to remember your route.",
+          "Collect what you can carry comfortably.",
+          "Return before you run out of food or useful supplies."
+        ]
+      },
+      {
+        "heading": "After returning",
+        "items": [
+          "Store your finds.",
+          "Note anything you want to investigate later.",
+          "Restock your kit."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "004",
+    "category": "Exploration",
+    "title": "Finding Villages and Interesting Locations",
+    "subtitle": "Learn what to notice while exploring the Overworld.",
+    "sections": [
+      {
+        "heading": "Know what to look for",
+        "items": [
+          "Villages can generate in several Overworld biomes, including plains, deserts, savannas, taigas, and snowy plains.",
+          "Look for groups of buildings, paths, farms, and lights.",
+          "Distinctive terrain, rivers, coastlines, and biome changes help you recognize places."
+        ]
+      },
+      {
+        "heading": "Explore with a plan",
+        "items": [
+          "Travel from a familiar starting point and note your direction.",
+          "Use maps, coordinates, or landmarks to record discoveries.",
+          "Avoid wandering so far that the return route becomes confusing.",
+          "Keep supplies for an unexpectedly long journey."
+        ]
+      },
+      {
+        "heading": "When you find a village",
+        "items": [
+          "Take note of its location.",
+          "Trade with villagers when you have suitable items.",
+          "Keep paths and work areas organized if you build nearby.",
+          "Make a clear route back to your base."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "005",
+    "category": "Exploration",
+    "title": "Navigating Without Getting Lost",
+    "subtitle": "Simple ways to keep track of where you are going.",
+    "sections": [
+      {
+        "heading": "Use reliable reference points",
+        "items": [
+          "Notice mountains, rivers, coastlines, and unusual structures.",
+          "Choose landmarks easy to recognize from a distance.",
+          "Avoid relying on a single small feature."
+        ]
+      },
+      {
+        "heading": "Make a route system",
+        "items": [
+          "Travel in a clear direction when possible.",
+          "Place occasional markers in a consistent pattern.",
+          "Keep a written note of coordinates for important locations.",
+          "Maps can help you understand explored terrain."
+        ]
+      },
+      {
+        "heading": "Plan the return",
+        "items": [
+          "Before leaving, decide which landmark or route will guide you home.",
+          "Check your position periodically.",
+          "If unsure, pause and use notes, maps, or known landmarks to reorient.",
+          "Improve your route notes after each trip."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "006",
+    "category": "Building",
+    "title": "Simple Starter Houses",
+    "subtitle": "Build a practical first home with a clear layout.",
+    "sections": [
+      {
+        "heading": "Pick a useful location",
+        "items": [
+          "Choose a spot with room to expand and nearby resources.",
+          "A fairly level area makes a first build easier.",
+          "Consider nearby water, trees, and paths."
+        ]
+      },
+      {
+        "heading": "Plan the shape",
+        "items": [
+          "Start with a simple rectangle or square footprint.",
+          "Leave room for a bed, crafting table, furnace, and storage.",
+          "Build walls high enough for a comfortable interior.",
+          "Add a roof that covers the full footprint."
+        ]
+      },
+      {
+        "heading": "Make it practical",
+        "items": [
+          "Add a door and enough light inside.",
+          "Place storage near your crafting area.",
+          "Use windows so you can see outside.",
+          "Leave space around the house for future improvements."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "007",
+    "category": "Building",
+    "title": "Choosing Blocks That Match",
+    "subtitle": "Use a small, consistent palette to make builds look coordinated.",
+    "sections": [
+      {
+        "heading": "Start with a small palette",
+        "items": [
+          "Choose one main wall block, one supporting block, and one accent block.",
+          "Use blocks with related colors or textures.",
+          "Try the palette in a small test area first."
+        ]
+      },
+      {
+        "heading": "Create contrast",
+        "items": [
+          "Use a darker or different block for the foundation or roof.",
+          "Try stairs, slabs, fences, or trapdoors as details.",
+          "Repeat accents in a few places to connect the design."
+        ]
+      },
+      {
+        "heading": "Check the result",
+        "items": [
+          "Step back and view the build from several angles.",
+          "Replace blocks that feel out of place.",
+          "Keep a note of the palette for future builds."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "008",
+    "category": "Building",
+    "title": "Building Better Roofs",
+    "subtitle": "Give a simple house a finished look with a roof that fits.",
+    "sections": [
+      {
+        "heading": "Choose a roof style",
+        "items": [
+          "A flat roof is simple and works well for compact modern builds.",
+          "A peaked roof suits many small cottages.",
+          "A stepped roof adds shape without complicated details."
+        ]
+      },
+      {
+        "heading": "Build with a clear outline",
+        "items": [
+          "Make the roof cover the full building footprint.",
+          "Use stairs and slabs for smoother edges when appropriate.",
+          "Keep both sides balanced for a symmetrical roof.",
+          "Check that the roof does not block doors or windows."
+        ]
+      },
+      {
+        "heading": "Add finishing touches",
+        "items": [
+          "Use a contrasting material if it suits the walls.",
+          "Add a small overhang for a shadow line.",
+          "View the roof from the front, sides, and above."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "009",
+    "category": "Building",
+    "title": "Decorating Your House",
+    "subtitle": "Add simple details that make a starter home feel welcoming.",
+    "sections": [
+      {
+        "heading": "Make the inside useful",
+        "items": [
+          "Give the bed, crafting table, furnace, and storage clear places.",
+          "Keep walkways open.",
+          "Use lighting that fits the room."
+        ]
+      },
+      {
+        "heading": "Add small details",
+        "items": [
+          "Use carpets to add color to a floor.",
+          "Try flower pots, paintings, signs, or item frames.",
+          "Use stairs or slabs as shelves, benches, or trim.",
+          "Repeat a few colors for a coordinated look."
+        ]
+      },
+      {
+        "heading": "Decorate the outside",
+        "items": [
+          "Add a path to the entrance.",
+          "Use leaves, flowers, or small gardens.",
+          "Add fences or a porch if they suit the design.",
+          "Leave some areas simple rather than filling every space."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "010",
+    "category": "Building",
+    "title": "Creating a Small Farm",
+    "subtitle": "Build a compact crop area close to your home.",
+    "sections": [
+      {
+        "heading": "Choose and prepare a spot",
+        "items": [
+          "Pick a level area near your base and a water source.",
+          "Use a hoe to prepare suitable dirt or grass blocks.",
+          "Place water so farmland stays hydrated; water hydrates nearby farmland within a limited range."
+        ]
+      },
+      {
+        "heading": "Plant and organize",
+        "items": [
+          "Plant seeds or crops you already have.",
+          "Leave paths so you can reach every row.",
+          "Use fences or lighting if you want the area clearly marked.",
+          "Keep a small chest nearby for seeds and harvests."
+        ]
+      },
+      {
+        "heading": "Harvest and replant",
+        "items": [
+          "Harvest crops when fully grown.",
+          "Replant some of the harvest.",
+          "Store extra seeds and food.",
+          "Expand only when you need more space or supplies."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "011",
+    "category": "Inventory Organization",
+    "title": "Organizing Your Inventory",
+    "subtitle": "Keep frequently used items easy to find while playing.",
+    "sections": [
+      {
+        "heading": "Set up your hotbar",
+        "items": [
+          "Put your most-used tools in predictable slots.",
+          "Keep food in an easy-to-reach slot.",
+          "Choose a consistent place for blocks or a light source.",
+          "Adjust the layout to suit your activity."
+        ]
+      },
+      {
+        "heading": "Group similar items",
+        "items": [
+          "Keep building blocks together when possible.",
+          "Separate tools, food, materials, and valuables.",
+          "Avoid carrying items you do not need for the current task.",
+          "Move collected items into storage before your inventory gets crowded."
+        ]
+      },
+      {
+        "heading": "Make a quick reset routine",
+        "items": [
+          "Unload items after returning to base.",
+          "Repair, replace, or restock tools and supplies.",
+          "Rebuild your hotbar for the next activity.",
+          "Use a familiar layout to build a habit."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "012",
+    "category": "Inventory Organization",
+    "title": "Creating an Organized Storage Room",
+    "subtitle": "Make it easier to put items away and find them later.",
+    "sections": [
+      {
+        "heading": "Plan storage categories",
+        "items": [
+          "Create groups for building blocks, natural materials, ores, food, tools, and miscellaneous items.",
+          "Start with a few categories and add more when needed.",
+          "Put frequently used categories near the entrance or crafting area."
+        ]
+      },
+      {
+        "heading": "Label and arrange chests",
+        "items": [
+          "Use signs or item frames to show what belongs in each chest.",
+          "Keep related chests next to one another.",
+          "Leave a clear walkway to every chest.",
+          "Use consistent labels so everyone understands the system."
+        ]
+      },
+      {
+        "heading": "Keep the room tidy",
+        "items": [
+          "Put items away after each major activity.",
+          "Avoid mixing unrelated items in every chest.",
+          "Split overflowing categories when needed.",
+          "Keep one temporary chest for unsorted items and empty it regularly."
         ]
       }
     ]
