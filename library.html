@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Library — BlockQuest Guides</title>
+
+<style>
+:root {
+  --bg: #0b1511;
+  --panel: #14231b;
+  --green: #79d49b;
+  --text: #e8f1eb;
+  --muted: #a9b9ae;
+  --border: #2a4837;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, Segoe UI, Arial, sans-serif;
+}
+
+header {
+  padding: 22px 20px;
+  background: #10291d;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+.button, button {
+  display: inline-block;
+  background: #24583c;
+  color: #fff;
+  border: 1px solid #457c59;
+  padding: 10px 16px;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.button:hover, button:hover {
+  background: #31764e;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+h2 {
+  color: var(--green);
+}
+
+.note, .empty {
+  color: var(--muted);
+}
+
+#guideSearch {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  margin: 12px 0 24px;
+}
+
+.category-group {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+.category-group summary {
+  padding: 20px;
+  cursor: pointer;
+  color: var(--green);
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: #183326;
+}
+
+.category-group summary:hover {
+  background: #20452f;
+}
+
+.category-content {
+  padding: 5px 20px 15px;
+}
+
+.guide {
+  background: #0f1c15;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 18px 0;
+  padding: 20px;
+}
+
+.guide h3 {
+  margin: 0;
+  color: var(--green);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.section {
+  margin-top: 20px;
+}
+
+.section h4 {
+  color: #b7e8c8;
+  margin-bottom: 8px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 8px 0;
+}
+
+li:before {
+  content: "☐ ";
+  color: var(--green);
+}
+
+.feedback {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  color: var(--muted);
+}
+
+.feedback button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width: 600px) {
+  .category-group summary {
+    font-size: 1.05rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>BLOCKQUEST GUIDES</h1>
+    <a class="button" href="./index.html">Home</a>
+  </div>
+</header>
+
+<main>
+
+<h2>Our Guide Library</h2>
+
+<p class="note">
+All 12 guides in this starter collection are free to read and download.
+Choose a category to see its guides.
+</p>
+
+<input
+  type="search"
+  id="guideSearch"
+  placeholder="Search guide titles, topics, or tips..."
+  aria-label="Search guides"
+>
+
+<div id="guides">
+  <p class="empty">Loading guides...</p>
+</div>
+
+<p id="noResults" class="empty" hidden>
+No guides match your search. Try another word.
+</p>
+
+</main>
+
+<footer>
+  <p>BlockQuest Guides — Exploration. Survival. Discovery.</p>
+  <p>Unofficial fan-made Minecraft content. Not affiliated with Mojang or Microsoft.</p>
+</footer>
+
+<script>
+
+const categoryOrder = [
+  'Exploration',
+  'Building',
+  'Inventory Organization'
+];
+
+function createGuideCard(g, categoryNumber) {
+
+  const card = document.createElement('article');
+  card.className = 'guide';
+
+  const title = document.createElement('h3');
+  title.textContent = `Guide #${categoryNumber} — ${g.title}`;
+  card.append(title);
+
+  const sub = document.createElement('p');
+  sub.textContent = g.subtitle || '';
+  card.append(sub);
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+
+  const pdf = document.createElement('a');
+  pdf.className = 'button';
+  pdf.href = `./pdfs/guide-${g.id}.pdf`;
+  pdf.download = `BlockQuest-Guide-${g.id}.pdf`;
+  pdf.textContent = 'Download PDF';
+  actions.append(pdf);
+
+  const read = document.createElement('button');
+  read.className = 'secondary';
+  read.textContent = 'Read on website';
+
+  const content = document.createElement('div');
+  content.className = 'content';
+  content.hidden = true;
+
+  read.onclick = () => {
+    content.hidden = !content.hidden;
+    read.textContent = content.hidden
+      ? 'Read on website'
+      : 'Hide guide';
+  };
+
+  actions.append(read);
+  card.append(actions);
+
+  (g.sections || []).forEach(s => {
+
+    const section = document.createElement('section');
+    section.className = 'section';
+
+    const heading = document.createElement('h4');
+    heading.textContent = s.heading;
+    section.append(heading);
+
+    const ul = document.createElement('ul');
+
+    (s.items || []).forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.append(li);
+    });
+
+    section.append(ul);
+    content.append(section);
+  });
+
+  card.append(content);
+
+  const feedback = document.createElement('div');
+  feedback.className = 'feedback';
+  feedback.textContent = 'Did you like this guide? ';
+
+  ['Yes', 'No'].forEach(answer => {
+
+    const button = document.createElement('button');
+    button.className = 'secondary';
+    button.textContent = answer;
+    button.style.marginLeft = '8px';
+
+    button.onclick = () => {
+
+      try {
+        localStorage.setItem(
+          `blockquest-feedback-${g.id}`,
+          answer
+        );
+      } catch(e) {}
+
+      feedback.querySelectorAll('button').forEach(b => {
+        b.disabled = true;
+      });
+
+      const message = document.createElement('span');
+      message.textContent =
+        ' Thanks for your feedback (saved on this browser).';
+
+      feedback.append(message);
+    };
+
+    feedback.append(button);
+  });
+
+  card.append(feedback);
+
+  card.dataset.search = (
+    g.title + ' ' +
+    (g.subtitle || '') + ' ' +
+    (g.category || '') + ' ' +
+    (g.sections || []).map(s =>
+      s.heading + ' ' + (s.items || []).join(' ')
+    ).join(' ')
+  ).toLowerCase();
+
+  return card;
+}
+
+function applySearch() {
+
+  const term = document
+    .getElementById('guideSearch')
+    .value.toLowerCase()
+    .trim();
+
+  let visible = 0;
+
+  document.querySelectorAll('.guide').forEach(card => {
+
+    card.hidden = !card.dataset.search.includes(term);
+
+    if (!card.hidden) {
+      visible++;
+    }
+  });
+
+  document.querySelectorAll('.category-group').forEach(group => {
+
+    const hasVisibleGuide =
+      group.querySelector('.guide:not([hidden])') !== null;
+
+    group.hidden = !hasVisibleGuide;
+
+    if (term && hasVisibleGuide) {
+      group.open = true;
+    }
+  });
+
+  document.getElementById('noResults').hidden = visible !== 0;
+}
+
+async function loadGuides() {
+
+  const host = document.getElementById('guides');
+
+  try {
+
+    const response = await fetch('./guides.json');
+
+    if (!response.ok) {
+      throw new Error('Could not load guides.json');
+    }
+
+    const guides = await response.json();
+
+    host.innerHTML = '';
+
+    const categories = [
+      ...categoryOrder,
+      ...new Set(
+        guides
+          .map(g => g.category || 'General')
+          .filter(c => !categoryOrder.includes(c))
+      )
+    ];
+
+    categories.forEach(category => {
+
+      const categoryGuides = guides
+        .filter(g => (g.category || 'General') === category)
+        .sort((a, b) => Number(a.id) - Number(b.id));
+
+      if (categoryGuides.length === 0) return;
+
+      const group = document.createElement('details');
+      group.className = 'category-group';
+
+      const summary = document.createElement('summary');
+      summary.textContent =
+        `${category} (${categoryGuides.length} guides)`;
+
+      group.append(summary);
+
+      const content = document.createElement('div');
+      content.className = 'category-content';
+
+      categoryGuides.forEach((g, index) => {
+
+        const categoryNumber = String(index + 1).padStart(3, '0');
+
+        const card = createGuideCard(g, categoryNumber);
+
+        content.append(card);
+      });
+
+      group.append(content);
+      host.append(group);
+    });
+
+    applySearch();
+
+  } catch(error) {
+
+    host.innerHTML =
+      '<p class="empty">The guide catalog could not load. Please check guides.json.</p>';
+
+    console.error(error);
+  }
+}
+
+document
+  .getElementById('guideSearch')
+  .addEventListener('input', applySearch);
+
+loadGuides();
+
+</script>
+
+</body>
+</html>
