@@ -108,44 +108,53 @@ button.secondary {
   color: var(--muted);
 }
 
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 12px;
-  margin: 14px 0 24px;
-}
-
-input, select {
+#guideSearch {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
   font: inherit;
+  margin: 12px 0 24px;
 }
 
-.guide {
+.category-group {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
-  margin: 20px 0;
-  padding: 22px;
+  margin: 18px 0;
+  overflow: hidden;
 }
 
-.guide h2 {
+.category-group summary {
+  padding: 20px;
+  cursor: pointer;
+  color: var(--green);
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: #183326;
+}
+
+.category-group summary:hover {
+  background: #20452f;
+}
+
+.category-content {
+  padding: 5px 20px 15px;
+}
+
+.guide {
+  background: #0f1c15;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 18px 0;
+  padding: 20px;
+}
+
+.guide h3 {
   margin: 0;
   color: var(--green);
-}
-
-.category {
-  display: inline-block;
-  color: #b7e8c8;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2px 10px;
-  font-size: .85rem;
-  margin: 8px 0;
 }
 
 .actions {
@@ -159,7 +168,7 @@ input, select {
   margin-top: 20px;
 }
 
-.section h3 {
+.section h4 {
   color: #b7e8c8;
   margin-bottom: 8px;
 }
@@ -185,6 +194,11 @@ li:before {
   color: var(--muted);
 }
 
+.feedback button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 footer {
   text-align: center;
   padding: 30px 20px;
@@ -193,8 +207,8 @@ footer {
 }
 
 @media(max-width: 600px) {
-  .controls {
-    grid-template-columns: 1fr;
+  .category-group summary {
+    font-size: 1.05rem;
   }
 }
 </style>
@@ -227,30 +241,25 @@ footer {
 </section>
 
 <h2 id="library">Our Guide Library</h2>
-<p class="note">All 12 guides in this starter collection are free to read and download.</p>
 
-<div class="controls">
-  <input
-    type="search"
-    id="guideSearch"
-    placeholder="Search guide titles, topics, or tips..."
-    aria-label="Search guides"
-  >
+<p class="note">
+All 12 guides in this starter collection are free to read and download.
+Choose a category to see its guides.
+</p>
 
-  <select id="categoryFilter" aria-label="Filter by category">
-    <option value="">All categories</option>
-    <option value="Exploration">Exploration</option>
-    <option value="Building">Building</option>
-    <option value="Inventory Organization">Inventory Organization</option>
-  </select>
-</div>
+<input
+  type="search"
+  id="guideSearch"
+  placeholder="Search guide titles, topics, or tips..."
+  aria-label="Search guides"
+>
 
 <div id="guides">
   <p class="empty">Loading guides...</p>
 </div>
 
 <p id="noResults" class="empty" hidden>
-  No guides match your search. Try another word or category.
+No guides match your search. Try another word.
 </p>
 
 </main>
@@ -261,178 +270,233 @@ footer {
 </footer>
 
 <script>
-let allGuideCards = [];
 
-function applyFilters() {
-  const term = document.getElementById('guideSearch').value.toLowerCase().trim();
-  const category = document.getElementById('categoryFilter').value;
+const categoryOrder = [
+  'Exploration',
+  'Building',
+  'Inventory Organization'
+];
+
+function createGuideCard(g, categoryNumber) {
+
+  const card = document.createElement('article');
+  card.className = 'guide';
+
+  const title = document.createElement('h3');
+  title.textContent = `Guide #${categoryNumber} — ${g.title}`;
+  card.append(title);
+
+  const sub = document.createElement('p');
+  sub.textContent = g.subtitle || '';
+  card.append(sub);
+
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+
+  const pdf = document.createElement('a');
+  pdf.className = 'button';
+  pdf.href = `./pdfs/guide-${g.id}.pdf`;
+  pdf.download = `BlockQuest-Guide-${g.id}.pdf`;
+  pdf.textContent = 'Download PDF';
+  actions.append(pdf);
+
+  const read = document.createElement('button');
+  read.className = 'secondary';
+  read.textContent = 'Read on website';
+
+  const content = document.createElement('div');
+  content.className = 'content';
+  content.hidden = true;
+
+  read.onclick = () => {
+    content.hidden = !content.hidden;
+    read.textContent = content.hidden
+      ? 'Read on website'
+      : 'Hide guide';
+  };
+
+  actions.append(read);
+  card.append(actions);
+
+  (g.sections || []).forEach(s => {
+
+    const section = document.createElement('section');
+    section.className = 'section';
+
+    const heading = document.createElement('h4');
+    heading.textContent = s.heading;
+    section.append(heading);
+
+    const ul = document.createElement('ul');
+
+    (s.items || []).forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      ul.append(li);
+    });
+
+    section.append(ul);
+    content.append(section);
+  });
+
+  card.append(content);
+
+  const feedback = document.createElement('div');
+  feedback.className = 'feedback';
+  feedback.textContent = 'Did you like this guide? ';
+
+  ['Yes', 'No'].forEach(answer => {
+
+    const button = document.createElement('button');
+    button.className = 'secondary';
+    button.textContent = answer;
+    button.style.marginLeft = '8px';
+
+    button.onclick = () => {
+
+      try {
+        localStorage.setItem(
+          `blockquest-feedback-${g.id}`,
+          answer
+        );
+      } catch(e) {}
+
+      feedback.querySelectorAll('button').forEach(b => {
+        b.disabled = true;
+      });
+
+      const message = document.createElement('span');
+      message.textContent =
+        ' Thanks for your feedback (saved on this browser).';
+
+      feedback.append(message);
+    };
+
+    feedback.append(button);
+  });
+
+  card.append(feedback);
+
+  card.dataset.search = (
+    g.title + ' ' +
+    (g.subtitle || '') + ' ' +
+    (g.category || '') + ' ' +
+    (g.sections || []).map(s =>
+      s.heading + ' ' + (s.items || []).join(' ')
+    ).join(' ')
+  ).toLowerCase();
+
+  return card;
+}
+
+function applySearch() {
+
+  const term = document
+    .getElementById('guideSearch')
+    .value.toLowerCase()
+    .trim();
 
   let visible = 0;
 
-  allGuideCards.forEach(card => {
-    const matchesText = card.dataset.search.includes(term);
-    const matchesCategory = !category || card.dataset.category === category;
+  document.querySelectorAll('.guide').forEach(card => {
 
-    card.hidden = !(matchesText && matchesCategory);
+    card.hidden = !card.dataset.search.includes(term);
 
-    if (!card.hidden) visible++;
+    if (!card.hidden) {
+      visible++;
+    }
+  });
+
+  document.querySelectorAll('.category-group').forEach(group => {
+
+    const hasVisibleGuide =
+      group.querySelector('.guide:not([hidden])') !== null;
+
+    group.hidden = !hasVisibleGuide;
+
+    if (term && hasVisibleGuide) {
+      group.open = true;
+    }
   });
 
   document.getElementById('noResults').hidden = visible !== 0;
 }
 
 async function loadGuides() {
+
   const host = document.getElementById('guides');
 
   try {
+
     const response = await fetch('./guides.json');
 
     if (!response.ok) {
-      throw new Error('Catalog could not be loaded');
+      throw new Error('Could not load guides.json');
     }
 
     const guides = await response.json();
 
     host.innerHTML = '';
-    allGuideCards = [];
 
-   const categoryOrder = [
-  'Exploration',
-  'Building',
-  'Inventory Organization'
-];
+    const categories = [
+      ...categoryOrder,
+      ...new Set(
+        guides
+          .map(g => g.category || 'General')
+          .filter(c => !categoryOrder.includes(c))
+      )
+    ];
 
-const categoryCounters = {
-  'Exploration': 0,
-  'Building': 0,
-  'Inventory Organization': 0
-};
+    categories.forEach(category => {
 
-const sortedGuides = guides.slice().sort((a, b) => {
-  return categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
-});
+      const categoryGuides = guides
+        .filter(g => (g.category || 'General') === category)
+        .sort((a, b) => Number(a.id) - Number(b.id));
 
-sortedGuides.forEach(g => {
-  categoryCounters[g.category]++;
-  const categoryNumber = String(categoryCounters[g.category]).padStart(3, '0');
-      const card = document.createElement('article');
-      card.className = 'guide';
+      if (categoryGuides.length === 0) return;
 
-      const title = document.createElement('h2');
-title.textContent = `Guide #${categoryNumber} — ${g.title}`;
-      card.append(title);
+      const group = document.createElement('details');
+      group.className = 'category-group';
 
-      const cat = document.createElement('span');
-      cat.className = 'category';
-      cat.textContent = g.category || 'General';
-      card.append(cat);
+      const summary = document.createElement('summary');
+      summary.textContent =
+        `${category} (${categoryGuides.length} guides)`;
 
-      const sub = document.createElement('p');
-      sub.textContent = g.subtitle || '';
-      card.append(sub);
-
-      const actions = document.createElement('div');
-      actions.className = 'actions';
-
-      const pdf = document.createElement('a');
-      pdf.className = 'button';
-      pdf.href = `./pdfs/guide-${g.id}.pdf`;
-      pdf.download = `BlockQuest-Guide-${g.id}.pdf`;
-      pdf.textContent = 'Download PDF';
-      actions.append(pdf);
-
-      const read = document.createElement('button');
-      read.className = 'secondary';
-      read.textContent = 'Read on website';
-
-      read.onclick = () => {
-        const body = card.querySelector('.content');
-        body.hidden = !body.hidden;
-        read.textContent = body.hidden ? 'Read on website' : 'Hide guide';
-      };
-
-      actions.append(read);
-      card.append(actions);
+      group.append(summary);
 
       const content = document.createElement('div');
-      content.className = 'content';
-      content.hidden = true;
+      content.className = 'category-content';
 
-      (g.sections || []).forEach(s => {
-        const section = document.createElement('section');
-        section.className = 'section';
+      categoryGuides.forEach((g, index) => {
 
-        const h = document.createElement('h3');
-        h.textContent = s.heading;
-        section.append(h);
+        const categoryNumber = String(index + 1).padStart(3, '0');
 
-        const ul = document.createElement('ul');
+        const card = createGuideCard(g, categoryNumber);
 
-        (s.items || []).forEach(item => {
-          const li = document.createElement('li');
-          li.textContent = item;
-          ul.append(li);
-        });
-
-        section.append(ul);
-        content.append(section);
+        content.append(card);
       });
 
-      card.append(content);
-
-      const fb = document.createElement('div');
-      fb.className = 'feedback';
-      fb.textContent = 'Did you like this guide? ';
-
-      ['Yes', 'No'].forEach(v => {
-        const b = document.createElement('button');
-        b.className = 'secondary';
-        b.textContent = v;
-        b.style.marginLeft = '8px';
-
-        b.onclick = () => {
-          localStorage.setItem(`blockquest-feedback-${g.id}`, v);
-
-          fb.querySelectorAll('button').forEach(x => {
-            x.disabled = true;
-          });
-
-          const msg = document.createElement('span');
-          msg.textContent = ' Thanks for your feedback (saved on this browser).';
-          fb.append(msg);
-        };
-
-        fb.append(b);
-      });
-
-      card.append(fb);
-
-      card.dataset.category = g.category || 'General';
-
-      card.dataset.search = (
-        g.title + ' ' +
-        (g.subtitle || '') + ' ' +
-        (g.category || '') + ' ' +
-        (g.sections || []).map(s =>
-          s.heading + ' ' + (s.items || []).join(' ')
-        ).join(' ')
-      ).toLowerCase();
-
-      host.append(card);
-      allGuideCards.push(card);
+      group.append(content);
+      host.append(group);
     });
 
-    applyFilters();
+    applySearch();
 
-  } catch(e) {
-    host.innerHTML = '<p class="empty">The guide catalog could not load. Make sure guides.json is uploaded alongside index.html.</p>';
+  } catch(error) {
+
+    host.innerHTML =
+      '<p class="empty">The guide catalog could not load. Please check guides.json.</p>';
+
+    console.error(error);
   }
 }
 
-document.getElementById('guideSearch').addEventListener('input', applyFilters);
-document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+document
+  .getElementById('guideSearch')
+  .addEventListener('input', applySearch);
 
 loadGuides();
+
 </script>
 
 </body>
