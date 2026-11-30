@@ -296,12 +296,30 @@ async function loadGuides() {
     host.innerHTML = '';
     allGuideCards = [];
 
-    guides.slice().reverse().forEach(g => {
+   const categoryOrder = [
+  'Exploration',
+  'Building',
+  'Inventory Organization'
+];
+
+const categoryCounters = {
+  'Exploration': 0,
+  'Building': 0,
+  'Inventory Organization': 0
+};
+
+const sortedGuides = guides.slice().sort((a, b) => {
+  return categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
+});
+
+sortedGuides.forEach(g => {
+  categoryCounters[g.category]++;
+  const categoryNumber = String(categoryCounters[g.category]).padStart(3, '0');
       const card = document.createElement('article');
       card.className = 'guide';
 
       const title = document.createElement('h2');
-      title.textContent = `Guide #${g.id} — ${g.title}`;
+title.textContent = `Guide #${categoryNumber} — ${g.title}`;
       card.append(title);
 
       const cat = document.createElement('span');
