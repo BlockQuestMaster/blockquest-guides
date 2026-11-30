@@ -6,9 +6,7 @@
 <title>BlockQuest Guides</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -34,6 +32,18 @@ header {
   gap: 15px;
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
 header h1 {
   margin: 0;
   color: #83d68e;
@@ -47,7 +57,7 @@ nav {
 }
 
 nav a {
-  color: #ffffff;
+  color: white;
   text-decoration: none;
   font-weight: bold;
 }
@@ -104,6 +114,22 @@ section h2 {
   color: #83d68e;
 }
 
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.offer-card {
+  background: #21372a;
+  padding: 20px;
+  border-radius: 9px;
+}
+
+.offer-card h3 {
+  color: #83d68e;
+}
+
 footer {
   text-align: center;
   padding: 25px;
@@ -119,13 +145,18 @@ footer {
 
 <header>
   <div class="header-inner">
-    <h1>BLOCKQUEST GUIDES</h1>
+
+    <div class="logo">
+      <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png" alt="BlockQuest Guides logo">
+      <h1>BLOCKQUEST GUIDES</h1>
+    </div>
 
     <nav>
       <a href="./index.html">Home</a>
       <a href="./library.html">Library</a>
       <a href="./about.html">About Us</a>
     </nav>
+
   </div>
 </header>
 
@@ -142,11 +173,35 @@ footer {
   </div>
 
   <section>
-    <h2>Our Mission</h2>
-    <p>
-      BlockQuest Guides helps Minecraft players learn new skills,
-      discover helpful tips, and make the most of their adventures.
-    </p>
+    <h2>What We Offer</h2>
+
+    <div class="offer-grid">
+
+      <div class="offer-card">
+        <h3>Exploration</h3>
+        <p>
+          Learn how to prepare for adventures, discover new places,
+          and make your journeys easier.
+        </p>
+      </div>
+
+      <div class="offer-card">
+        <h3>Building</h3>
+        <p>
+          Find ideas, helpful techniques, and tips for creating
+          amazing Minecraft structures.
+        </p>
+      </div>
+
+      <div class="offer-card">
+        <h3>Organization</h3>
+        <p>
+          Keep your storage, inventory, and supplies organized
+          so you can spend more time playing.
+        </p>
+      </div>
+
+    </div>
   </section>
 
   <section>
@@ -156,6 +211,15 @@ footer {
       building, and inventory organization.
     </p>
     <a class="button" href="./library.html">Explore Our Guides</a>
+  </section>
+
+  <section>
+    <h2>Start Your Next Adventure</h2>
+    <p>
+      Whether you're exploring new lands, designing a build,
+      or organizing your base, BlockQuest Guides is here to help.
+    </p>
+    <a class="button" href="./library.html">Explore the Library</a>
   </section>
 
 </main>
