@@ -6,9 +6,7 @@
 <title>BlockQuest Guides - Library</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -56,9 +54,7 @@ nav a {
     font-weight: bold;
 }
 
-nav a:hover {
-    color: #76ff03;
-}
+nav a:hover { color: #76ff03; }
 
 main {
     max-width: 1100px;
@@ -105,9 +101,7 @@ h2 {
     background: #263d29;
 }
 
-.category-content {
-    padding: 20px;
-}
+.category-content { padding: 20px; }
 
 .guide {
     background: #101810;
@@ -122,9 +116,7 @@ h2 {
     margin-top: 0;
 }
 
-.guide p {
-    line-height: 1.6;
-}
+.guide p { line-height: 1.6; }
 
 .guide-buttons {
     display: flex;
@@ -145,9 +137,7 @@ h2 {
     cursor: pointer;
 }
 
-.button:hover {
-    background: #66bb6a;
-}
+.button:hover { background: #66bb6a; }
 
 .feedback {
     margin-top: 18px;
@@ -155,14 +145,35 @@ h2 {
     padding-top: 15px;
 }
 
-.feedback button {
-    margin: 8px 8px 0 0;
-}
+.feedback button { margin: 8px 8px 0 0; }
 
 .feedback-result {
     color: #a5d6a7;
     margin-top: 8px;
     font-size: 14px;
+}
+
+.feedback-box {
+    display: none;
+    margin-top: 15px;
+}
+
+.feedback-box textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    margin-top: 8px;
+    background: #1b2b1d;
+    color: white;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.feedback-box .button {
+    margin-top: 10px;
 }
 
 .no-results {
@@ -186,9 +197,7 @@ footer a {
     text-decoration: none;
 }
 
-footer a:hover {
-    text-decoration: underline;
-}
+footer a:hover { text-decoration: underline; }
 
 footer p {
     line-height: 1.7;
@@ -196,18 +205,14 @@ footer p {
 }
 
 @media (max-width: 600px) {
-    header h1 {
-        font-size: 22px;
-    }
+    header h1 { font-size: 22px; }
 
     nav a {
         display: inline-block;
         margin: 8px;
     }
 
-    .category summary {
-        font-size: 18px;
-    }
+    .category summary { font-size: 18px; }
 }
 </style>
 </head>
@@ -219,7 +224,6 @@ footer p {
         <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
              alt="BlockQuest Guides Logo"
              class="logo">
-
         <h1>BLOCKQUEST GUIDES</h1>
     </div>
 </header>
@@ -259,7 +263,6 @@ ideas, and techniques.
 
 <footer>
     <p><strong>BLOCKQUEST GUIDES</strong></p>
-
     <p>Exploration. Survival. Discovery.</p>
 
     <p>
@@ -275,7 +278,6 @@ ideas, and techniques.
     </p>
 
     <p>Minecraft is a trademark of Mojang AB.</p>
-
     <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
 
@@ -294,7 +296,6 @@ async function loadGuides() {
         }
 
         allGuides = await response.json();
-
         renderGuides(allGuides);
 
     } catch (error) {
@@ -307,88 +308,6 @@ async function loadGuides() {
     }
 }
 
-function renderGuides(guides) {
-    const catalog = document.getElementById("guideCatalog");
-    catalog.innerHTML = "";
-
-    const categories = [
-        "Exploration",
-        "Building",
-        "Inventory Organization"
-    ];
-
-    categories.forEach(category => {
-        const categoryGuides = guides.filter(
-            guide => guide.category === category
-        );
-
-        if (categoryGuides.length === 0) return;
-
-        const details = document.createElement("details");
-        details.className = "category";
-
-        const summary = document.createElement("summary");
-        summary.textContent = category + " (" + categoryGuides.length + ")";
-        details.appendChild(summary);
-
-        const content = document.createElement("div");
-        content.className = "category-content";
-
-        categoryGuides.forEach((guide, index) => {
-            const guideDiv = document.createElement("div");
-            guideDiv.className = "guide";
-
-            const categoryNumber = String(index + 1).padStart(3, "0");
-
-            guideDiv.innerHTML = `
-                <h3>${categoryNumber} - ${escapeHTML(guide.title)}</h3>
-
-                <p>${escapeHTML(guide.subtitle || "")}</p>
-
-                <div class="guide-buttons">
-                    <a class="button"
-                       href="./pdfs/guide-${guide.id}.pdf"
-                       target="_blank">
-                       Download PDF
-                    </a>
-
-                    <a class="button"
-                       href="./read.html?id=${encodeURIComponent(guide.id)}">
-                       Read on Website
-                    </a>
-                </div>
-
-                <div class="feedback">
-                    <strong>Did you like this guide?</strong>
-
-                    <div>
-                        <button class="button"
-                            onclick="giveFeedback('${guide.id}','yes')">
-                            Yes
-                        </button>
-
-                        <button class="button"
-                            onclick="giveFeedback('${guide.id}','no')">
-                            No
-                        </button>
-                    </div>
-
-                    <div class="feedback-result"
-                         id="feedback-${guide.id}">
-                    </div>
-                </div>
-            `;
-
-            content.appendChild(guideDiv);
-        });
-
-        details.appendChild(content);
-        catalog.appendChild(details);
-    });
-
-    filterGuides();
-}
-
 function escapeHTML(value) {
     return String(value)
         .replace(/&/g, "&amp;")
@@ -398,14 +317,75 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 }
 
-function giveFeedback(id, choice) {
-    localStorage.setItem("feedback-" + id, choice);
+function feedbackHTML(id) {
+    const safeId = String(id);
 
-    const result = document.getElementById("feedback-" + id);
+    return `
+        <div class="feedback">
+            <strong>Did you like this guide?</strong>
 
-    if (result) {
-        result.textContent = "Thank you for your feedback!";
-    }
+            <div>
+                <button class="button"
+                    onclick="showFeedback('${safeId}','yes')">
+                    Yes
+                </button>
+
+                <button class="button"
+                    onclick="showFeedback('${safeId}','no')">
+                    No
+                </button>
+            </div>
+
+            <div class="feedback-box" id="feedback-box-${safeId}">
+                <label for="feedback-text-${safeId}">
+                    <strong>Give more feedback:</strong>
+                </label>
+
+                <textarea
+                    id="feedback-text-${safeId}"
+                    placeholder="Tell us what you liked, what could be improved, or what you'd like to see next..."></textarea>
+
+                <button class="button"
+                    onclick="saveFeedback('${safeId}')">
+                    Submit Feedback
+                </button>
+            </div>
+
+            <div class="feedback-result"
+                 id="feedback-result-${safeId}">
+            </div>
+        </div>
+    `;
+}
+
+function showFeedback(id, choice) {
+    localStorage.setItem("feedback-choice-" + id, choice);
+
+    const box = document.getElementById("feedback-box-" + id);
+    const result = document.getElementById("feedback-result-" + id);
+    const textarea = document.getElementById("feedback-text-" + id);
+
+    box.style.display = "block";
+
+    textarea.value = localStorage.getItem("feedback-text-" + id) || "";
+
+    result.textContent =
+        choice === "yes"
+        ? "You selected Yes. We'd love to hear more!"
+        : "You selected No. Tell us how we can improve!";
+}
+
+function saveFeedback(id) {
+    const textarea = document.getElementById("feedback-text-" + id);
+    const result = document.getElementById("feedback-result-" + id);
+
+    localStorage.setItem("feedback-text-" + id, textarea.value);
+
+    result.textContent = "Thank you for your feedback!";
+}
+
+function renderGuides(guides) {
+    renderFilteredGuides(guides);
 }
 
 function filterGuides() {
@@ -487,25 +467,7 @@ function renderFilteredGuides(filtered) {
                     </a>
                 </div>
 
-                <div class="feedback">
-                    <strong>Did you like this guide?</strong>
-
-                    <div>
-                        <button class="button"
-                            onclick="giveFeedback('${guide.id}','yes')">
-                            Yes
-                        </button>
-
-                        <button class="button"
-                            onclick="giveFeedback('${guide.id}','no')">
-                            No
-                        </button>
-                    </div>
-
-                    <div class="feedback-result"
-                         id="feedback-${guide.id}">
-                    </div>
-                </div>
+                ${feedbackHTML(guide.id)}
             `;
 
             content.appendChild(guideDiv);
