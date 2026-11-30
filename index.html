@@ -2,119 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BlockQuest Guides</title>
 
 <style>
-:root {
-  --bg: #0b1511;
-  --panel: #14231b;
-  --green: #79d49b;
-  --text: #e8f1eb;
-  --muted: #a9b9ae;
-  --border: #2a4837;
-}
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.6 system-ui, Segoe UI, Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  background: #101b16;
+  color: #f1f5f2;
+  line-height: 1.6;
 }
 
 header {
-  padding: 22px 20px;
-  background: #10291d;
-  border-bottom: 1px solid var(--border);
+  background: #182820;
+  padding: 20px;
+  border-bottom: 2px solid #355c43;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 header h1 {
-  max-width: 1000px;
-  margin: auto;
-  color: var(--green);
-  letter-spacing: 2px;
+  margin: 0;
+  color: #83d68e;
+  font-size: 25px;
 }
 
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(140deg, #173d29, #0b1511);
-  border-bottom: 1px solid var(--border);
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
-.hero h2 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin: 0 0 12px;
-  color: var(--green);
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.hero p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: 0 auto 25px;
-  font-size: 1.1rem;
+nav a:hover {
+  color: #83d68e;
 }
 
 main {
   max-width: 1000px;
   margin: auto;
-  padding: 30px 20px;
+  padding: 35px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #1b3024;
+  border-radius: 12px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  color: #83d68e;
+}
+
+.hero p {
+  font-size: 18px;
 }
 
 .button {
   display: inline-block;
-  background: #24583c;
-  color: #fff;
-  border: 1px solid #457c59;
-  padding: 12px 20px;
-  border-radius: 9px;
+  background: #3d9854;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 7px;
   text-decoration: none;
-  cursor: pointer;
-  font: inherit;
+  font-weight: bold;
+  margin-top: 15px;
 }
 
 .button:hover {
-  background: #31764e;
+  background: #50b56a;
 }
 
-.intro {
-  text-align: center;
-  padding: 25px 10px 35px;
+section {
+  margin-top: 45px;
+  padding: 25px;
+  background: #182820;
+  border-radius: 10px;
 }
 
-.intro h2,
-.featured h2 {
-  color: var(--green);
-}
-
-.featured {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 30px 24px;
-  margin: 20px 0 35px;
-  text-align: center;
-}
-
-.featured p {
-  color: var(--muted);
+section h2 {
+  color: #83d68e;
 }
 
 footer {
   text-align: center;
-  padding: 30px 20px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
-
-@media(max-width: 600px) {
-  .hero {
-    padding: 55px 20px;
-  }
+  padding: 25px;
+  margin-top: 40px;
+  background: #182820;
+  color: #b8c8bc;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -122,57 +118,54 @@ footer {
 <body>
 
 <header>
-  <h1>BLOCKQUEST GUIDES</h1>
+  <div class="header-inner">
+    <h1>BLOCKQUEST GUIDES</h1>
+
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./library.html">Library</a>
+      <a href="./about.html">About Us</a>
+    </nav>
+  </div>
 </header>
-
-<section class="hero">
-  <h2>Welcome to BlockQuest Guides</h2>
-
-  <p>
-    Explore new worlds, improve your building skills,
-    and keep your Minecraft adventures organized.
-  </p>
-
-  <a class="button" href="./library.html">
-    Browse Guides
-  </a>
-</section>
 
 <main>
 
-<section class="intro">
-  <h2>Exploration. Survival. Discovery.</h2>
+  <div class="hero">
+    <h2>Welcome to BlockQuest Guides</h2>
+    <p>Exploration. Survival. Discovery.</p>
+    <p>
+      Discover helpful Minecraft guides designed to help you
+      explore, build, and organize your world.
+    </p>
+    <a class="button" href="./library.html">Browse Guides</a>
+  </div>
 
-  <p>
-    Your place to find beginner-friendly Minecraft guides,
-    checklists, and ideas for your next adventure.
-  </p>
-</section>
+  <section>
+    <h2>Our Mission</h2>
+    <p>
+      BlockQuest Guides helps Minecraft players learn new skills,
+      discover helpful tips, and make the most of their adventures.
+    </p>
+  </section>
 
-<section class="featured">
-  <h2>Featured Guide</h2>
-
-  <p><strong>The Explorer's Guide</strong></p>
-
-  <p>
-    Prepare for an adventure, explore thoughtfully,
-    and organize your discoveries.
-  </p>
-
-  <a class="button" href="./library.html">
-    Explore Our Guides
-  </a>
-</section>
+  <section>
+    <h2>Featured Guides</h2>
+    <p>
+      Explore our growing collection of guides covering exploration,
+      building, and inventory organization.
+    </p>
+    <a class="button" href="./library.html">Explore Our Guides</a>
+  </section>
 
 </main>
 
 <footer>
-  <p>BlockQuest Guides — Exploration. Survival. Discovery.</p>
-
   <p>
-    Unofficial fan-made Minecraft content.
-    Not affiliated with Mojang or Microsoft.
+    BlockQuest Guides is an unofficial fan-made project and is not
+    affiliated with, endorsed, or sponsored by Mojang or Microsoft.
   </p>
+  <p>Minecraft is a trademark of Mojang AB.</p>
 </footer>
 
 </body>
