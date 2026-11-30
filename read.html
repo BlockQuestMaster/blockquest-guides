@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read Guide - BlockQuest Guides</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101b16;
+  color: #f1f5f2;
+  line-height: 1.7;
+}
+header {
+  background: #182820;
+  padding: 20px;
+  border-bottom: 2px solid #355c43;
+}
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+header h1 { color: #83d68e; margin: 0; font-size: 25px; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; font-weight: bold; }
+nav a:hover { color: #83d68e; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 20px;
+}
+h2, h3 { color: #83d68e; }
+.guide-section {
+  background: #182820;
+  padding: 20px;
+  border-radius: 9px;
+  margin: 20px 0;
+}
+.guide-section li { margin-bottom: 8px; }
+.button {
+  display: inline-block;
+  background: #3d9854;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #182820;
+  color: #b8c8bc;
+  font-size: 13px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>BLOCKQUEST GUIDES</h1>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./library.html">Library</a>
+      <a href="./about.html">About Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <a class="button" href="./library.html">Back to Library</a>
+  <div id="guide-content">
+    <p>Loading guide...</p>
+  </div>
+</main>
+
+<footer>
+  <p>BlockQuest Guides is an unofficial fan-made project and is not affiliated with, endorsed, or sponsored by Mojang or Microsoft.</p>
+  <p>Minecraft is a trademark of Mojang AB.</p>
+</footer>
+
+<script>
+async function loadGuide() {
+  const content = document.getElementById("guide-content");
+  const guideId = new URLSearchParams(window.location.search).get("id");
+
+  if (!guideId) {
+    content.textContent = "No guide was selected.";
+    return;
+  }
+
+  try {
+    const response = await fetch("./guides.json");
+    if (!response.ok) throw new Error("Could not load guides.");
+
+    const guides = await response.json();
+    const guide = guides.find(item => String(item.id) === guideId);
+
+    if (!guide) {
+      content.textContent = "Sorry, this guide could not be found.";
+      return;
+    }
+
+    document.title = guide.title + " - BlockQuest Guides";
+
+    const heading = document.createElement("h2");
+    heading.textContent = guide.title;
+    content.appendChild(heading);
+
+    const subtitle = document.createElement("p");
+    subtitle.textContent = guide.subtitle || "";
+    content.appendChild(subtitle);
+
+    (guide.sections || []).forEach(section => {
+      const sectionBox = document.createElement("section");
+      sectionBox.className = "guide-section";
+
+      const sectionHeading = document.createElement("h3");
+      sectionHeading.textContent = section.heading || "";
+      sectionBox.appendChild(sectionHeading);
+
+      const list = document.createElement("ul");
+
+      (section.items || []).forEach(item => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        list.appendChild(listItem);
+      });
+
+      sectionBox.appendChild(list);
+      content.appendChild(sectionBox);
+    });
+
+  } catch (error) {
+    content.textContent =
+      "The guide could not load. Please try again later.";
+  }
+}
+
+loadGuide();
+</script>
+
+</body>
+</html>
