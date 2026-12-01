@@ -9,7 +9,7 @@
         "heading": "Prepare before leaving",
         "items": [
           "Bring food for the length of your trip.",
-          "Wear suitable armor and bring a weapon and pickaxe.",
+          "Wear suitable armor and bring a pickaxe.",
           "Pack torches and a few building blocks.",
           "Leave inventory space for discoveries.",
           "A water bucket can be useful in many Overworld situations."
@@ -46,7 +46,7 @@
         "heading": "Before leaving base",
         "items": [
           "Pack food and suitable armor.",
-          "Bring a weapon and the tools you expect to need.",
+          "Bring the tools you expect to need.",
           "Take torches and a small stack of building blocks.",
           "Leave room in your inventory.",
           "Bring a water bucket if it fits your plan."
@@ -100,7 +100,7 @@
         "heading": "Pack a basic kit",
         "items": [
           "Carry food, a pickaxe, and a few torches.",
-          "Bring a weapon and armor appropriate for your world.",
+          "Bring suitable equipment for your world.",
           "Keep empty inventory slots available.",
           "Understand that sleeping in a bed changes your respawn point."
         ]
@@ -424,6 +424,134 @@
           "Avoid mixing unrelated items in every chest.",
           "Split overflowing categories when needed.",
           "Keep one temporary chest for unsorted items and empty it regularly."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "013",
+    "category": "Creative Mode",
+    "title": "Creative Mode Basics",
+    "subtitle": "Learn the essentials of Creative Mode and start building without limits.",
+    "sections": [
+      {
+        "heading": "Understanding Creative Mode",
+        "items": [
+          "Creative Mode gives you access to a broad selection of blocks and items.",
+          "You can focus on building and experimenting without needing to gather materials.",
+          "Use the mode to test ideas before recreating them in another world or game mode."
+        ]
+      },
+      {
+        "heading": "Moving around your world",
+        "items": [
+          "Use flight to move above your build site and inspect the layout.",
+          "Change your height often to check roofs, foundations, and overall proportions.",
+          "Keep a clear starting point so you can find your main build area again."
+        ]
+      },
+      {
+        "heading": "Planning your first build",
+        "items": [
+          "Choose a simple project, such as a small house, garden, or tower.",
+          "Mark the outline before filling in walls and details.",
+          "Pick a small group of blocks that work well together.",
+          "Build the main shape first, then add decoration."
+        ]
+      },
+      {
+        "heading": "Experiment and improve",
+        "items": [
+          "Try different block combinations in a small test area.",
+          "Make a copy or save a separate version before making major changes when your world setup allows it.",
+          "Walk around the finished build and inspect it from several angles.",
+          "Keep notes about designs or palettes you want to reuse."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "014",
+    "category": "Creative Mode",
+    "title": "Understanding the Creative Inventory",
+    "subtitle": "Find blocks and items, use the search feature, and organize your building workflow.",
+    "sections": [
+      {
+        "heading": "Explore the inventory",
+        "items": [
+          "The Creative inventory groups items into categories to make browsing easier.",
+          "Category names and layouts can vary between Minecraft editions and versions.",
+          "Browse categories to become familiar with the blocks and items available in your version."
+        ]
+      },
+      {
+        "heading": "Use inventory search",
+        "items": [
+          "Use the search field to find an item by its name.",
+          "Try a shorter keyword if you are unsure of an item's exact name.",
+          "Check spelling and try related words when a search does not return what you expect."
+        ]
+      },
+      {
+        "heading": "Build a useful hotbar",
+        "items": [
+          "Place the blocks you are using most often in easy-to-reach hotbar slots.",
+          "Group related materials together when that helps your workflow.",
+          "Keep a few slots available for blocks you need only temporarily.",
+          "Adjust the hotbar as your project changes."
+        ]
+      },
+      {
+        "heading": "Keep your building process organized",
+        "items": [
+          "Choose a main palette before placing large amounts of blocks.",
+          "Collect related decorative blocks in nearby hotbar slots.",
+          "Return to the inventory search instead of scrolling through every category.",
+          "Remember that controls and inventory features may differ between Java and Bedrock editions."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "015",
+    "category": "Creative Mode",
+    "title": "World Design & Landscaping",
+    "subtitle": "Shape the terrain and add natural details that help your builds fit into the world.",
+    "sections": [
+      {
+        "heading": "Plan the world around your build",
+        "items": [
+          "Choose a setting that supports the style of your project.",
+          "Decide where paths, gardens, water features, and open spaces will go.",
+          "Leave room for the landscape to frame the main structure.",
+          "Use a rough outline before adding small details."
+        ]
+      },
+      {
+        "heading": "Shape the terrain",
+        "items": [
+          "Vary the height of hills and slopes to avoid a perfectly flat appearance.",
+          "Blend changes in elevation gradually where a natural look is desired.",
+          "Use a mix of suitable ground blocks to create texture.",
+          "Step back regularly to check that the terrain looks balanced."
+        ]
+      },
+      {
+        "heading": "Add plants and natural details",
+        "items": [
+          "Combine trees, leaves, flowers, grass, and other plants that suit the biome.",
+          "Vary tree sizes and spacing for a less repetitive landscape.",
+          "Add small features such as rocks, ponds, paths, or garden areas.",
+          "Repeat a few materials so the landscape feels connected."
+        ]
+      },
+      {
+        "heading": "Connect the landscape to your build",
+        "items": [
+          "Use paths or bridges to connect important areas.",
+          "Match landscape materials to the colors and style of nearby structures.",
+          "Keep entrances and walkways clear and easy to follow.",
+          "Review the area from ground level and from above before calling it finished."
         ]
       }
     ]
