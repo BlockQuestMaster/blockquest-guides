@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -636,8 +635,6 @@ footer a:hover {
 
     </section>
 
-    <!-- CREATIVE MODE -->
-
     <section class="category" id="creative">
 
       <div class="category-heading">
@@ -645,7 +642,7 @@ footer a:hover {
 
         <div>
           <h2>Creative Mode</h2>
-          <p>Explore creative tools, understand your inventory, and design amazing worlds.</p>
+          <p>Experiment, design, and bring imaginative worlds to life.</p>
         </div>
       </div>
 
@@ -741,28 +738,24 @@ const categories = [
     name: "exploration",
     start: 1,
     end: 5,
-    displayStart: 1,
     container: "explorationGuides"
   },
   {
     name: "building",
     start: 6,
     end: 10,
-    displayStart: 1,
     container: "buildingGuides"
   },
   {
     name: "organization",
     start: 11,
     end: 12,
-    displayStart: 1,
     container: "organizationGuides"
   },
   {
     name: "creative",
     start: 13,
     end: 15,
-    displayStart: 13,
     container: "creativeGuides"
   }
 ];
@@ -858,10 +851,9 @@ function displayGuides(guides) {
 
     categoryGuides.forEach((guide, index) => {
 
-      const displayedNumber = category.displayStart + index;
-
+      // Keep the displayed guide number the same as its real ID.
       container.appendChild(
-        createGuideCard(guide, displayedNumber)
+        createGuideCard(guide, guideNumber(guide.id))
       );
 
     });
@@ -962,6 +954,10 @@ async function loadGuides() {
 
     const guides = await response.json();
 
+    if (!Array.isArray(guides)) {
+      throw new Error("guides.json must contain a JSON array.");
+    }
+
     allGuides = guides;
 
     displayGuides(allGuides);
@@ -971,4 +967,84 @@ async function loadGuides() {
   } catch (error) {
 
     document.getElementById("guide-categories").innerHTML = `
-      <
+      <div class="no-results" style="display:block">
+        <h3>The guide library could not load.</h3>
+        <p>Please refresh the page or try again later.</p>
+      </div>
+    `;
+
+    console.error(error);
+
+  }
+
+}
+
+/* FEEDBACK */
+
+function openFeedback(answer) {
+
+  currentFeedback = answer;
+
+  const form = document.getElementById("feedbackForm");
+
+  form.style.display = "block";
+
+  document.getElementById("feedbackPrompt").textContent =
+    answer === "yes"
+      ? "Awesome! What did you like, or what could we improve?"
+      : "We're sorry! Tell us what could be better.";
+
+  document.getElementById("feedbackText").value = "";
+
+  document.getElementById("feedbackMessage").style.display =
+    "none";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+function submitFeedback() {
+
+  const message = document.getElementById("feedbackText").value.trim();
+
+  const feedback = {
+    answer: currentFeedback,
+    message: message,
+    date: new Date().toISOString()
+  };
+
+  try {
+
+    const existing = JSON.parse(
+      localStorage.getItem("blockquest-feedback") || "[]"
+    );
+
+    existing.push(feedback);
+
+    localStorage.setItem(
+      "blockquest-feedback",
+      JSON.stringify(existing)
+    );
+
+  } catch (error) {
+
+    console.error("Feedback could not be saved.", error);
+
+  }
+
+  document.getElementById("feedbackForm").style.display = "none";
+
+  document.getElementById("feedbackMessage").style.display =
+    "block";
+
+}
+
+loadGuides();
+
+</script>
+
+</body>
+</html>
