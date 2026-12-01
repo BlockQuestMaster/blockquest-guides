@@ -1,4 +1,6 @@
-<escape>[
+[
+  {
+    "id": "001",
   {
     "id": "001",
     "category": "Exploration",
@@ -556,4 +558,5 @@
       }
     ]
   }
-]</escape>
+  }
+]
