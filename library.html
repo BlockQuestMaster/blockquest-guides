@@ -15,7 +15,6 @@
   --gold: #e0b65b;
   --dark: #111814;
   --panel: #202923;
-  --panel-light: #2b362f;
   --text: #f2f3ed;
   --muted: #b9c1b9;
 }
@@ -91,7 +90,7 @@ main {
   padding: 25px;
 }
 
-/* HERO BANNER */
+/* CASTLE HERO BANNER */
 
 .hero {
   position: relative;
@@ -169,7 +168,7 @@ main {
   transform: translateY(-2px);
 }
 
-/* PAGE TITLE */
+/* PAGE INTRO */
 
 .page-intro {
   text-align: center;
@@ -224,7 +223,6 @@ main {
   border-radius: 14px;
   padding: 30px;
   margin-bottom: 45px;
-  position: relative;
 }
 
 .featured-label {
@@ -252,7 +250,7 @@ main {
   margin-top: 20px;
 }
 
-/* CATEGORY */
+/* CATEGORIES */
 
 .category {
   margin: 45px 0;
@@ -454,6 +452,8 @@ footer strong {
   color: var(--gold);
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
   header {
     justify-content: center;
@@ -507,11 +507,13 @@ footer strong {
 
 <header>
   <div class="brand">
+
+    <!-- CORRECTED LOGO IMAGE PATH -->
     <img
-      src="./a_bold_high_contrast_cinematic_style_l%20(2).png"
+      src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
       alt="BlockQuest Guides Logo"
-      onerror="this.onerror=null;this.src='./a_bold_high_contrast_cinematic_style_l%20(2).png';"
     >
+
     <div>
       <h1>BlockQuest</h1>
       <p>EXPLORATION. SURVIVAL. DISCOVERY.</p>
@@ -530,6 +532,7 @@ footer strong {
   <!-- CASTLE BANNER -->
 
   <section class="hero">
+
     <img
       class="hero-image"
       src="./featured-castle.png.png"
@@ -552,6 +555,7 @@ footer strong {
         Explore the Guides
       </a>
     </div>
+
   </section>
 
   <!-- PAGE INTRO -->
@@ -568,6 +572,7 @@ footer strong {
   <!-- SEARCH -->
 
   <section class="search-container">
+
     <input
       type="search"
       id="guideSearch"
@@ -575,12 +580,16 @@ footer strong {
       aria-label="Search guides"
     >
 
-    <p>Search across guide titles, descriptions, and guide contents.</p>
+    <p>
+      Search across guide titles, descriptions, and guide contents.
+    </p>
+
   </section>
 
-  <!-- FEATURED -->
+  <!-- FEATURED GUIDE -->
 
   <section class="featured" id="featuredGuide">
+
     <span class="featured-label">Featured Guide</span>
 
     <h3 id="featuredTitle">Loading featured guide...</h3>
@@ -590,6 +599,7 @@ footer strong {
     </p>
 
     <div class="featured-actions">
+
       <a id="featuredRead" class="button button-green" href="#">
         Read Featured Guide
       </a>
@@ -597,16 +607,20 @@ footer strong {
       <a id="featuredDownload" class="button button-dark" href="#" download>
         Download PDF
       </a>
+
     </div>
+
   </section>
 
-  <!-- CATEGORIES -->
+  <!-- GUIDE CATEGORIES -->
 
   <section id="guide-categories">
 
     <section class="category" id="exploration">
+
       <div class="category-heading">
         <span class="category-icon">🌍</span>
+
         <div>
           <h2>Exploration</h2>
           <p>Discover, travel, and prepare for the unknown.</p>
@@ -614,11 +628,14 @@ footer strong {
       </div>
 
       <div class="guide-grid" id="explorationGuides"></div>
+
     </section>
 
     <section class="category" id="building">
+
       <div class="category-heading">
         <span class="category-icon">🏗️</span>
+
         <div>
           <h2>Building</h2>
           <p>Design, create, and bring your ideas to life.</p>
@@ -626,11 +643,14 @@ footer strong {
       </div>
 
       <div class="guide-grid" id="buildingGuides"></div>
+
     </section>
 
     <section class="category" id="organization">
+
       <div class="category-heading">
         <span class="category-icon">📦</span>
+
         <div>
           <h2>Inventory Organization</h2>
           <p>Keep your resources and items organized.</p>
@@ -638,6 +658,7 @@ footer strong {
       </div>
 
       <div class="guide-grid" id="organizationGuides"></div>
+
     </section>
 
   </section>
@@ -650,6 +671,7 @@ footer strong {
   <!-- FEEDBACK -->
 
   <section class="feedback">
+
     <h2>Help Us Improve</h2>
 
     <p>
@@ -658,6 +680,7 @@ footer strong {
     </p>
 
     <div class="feedback-buttons">
+
       <button class="button button-green" onclick="openFeedback('yes')">
         Yes!
       </button>
@@ -665,9 +688,11 @@ footer strong {
       <button class="button button-dark" onclick="openFeedback('no')">
         No
       </button>
+
     </div>
 
     <div class="feedback-form" id="feedbackForm">
+
       <p id="feedbackPrompt">Give us more feedback!</p>
 
       <textarea
@@ -678,21 +703,22 @@ footer strong {
       <button class="button button-gold" onclick="submitFeedback()">
         Submit Feedback
       </button>
+
     </div>
 
     <div class="feedback-message" id="feedbackMessage">
       Thank you for your feedback!
     </div>
+
   </section>
 
 </main>
 
 <footer>
+
   <strong>BlockQuest Guides</strong>
 
-  <p>
-    Exploration. Survival. Discovery.
-  </p>
+  <p>Exploration. Survival. Discovery.</p>
 
   <p>
     BlockQuest Guides is an unofficial fan-made project.
@@ -700,9 +726,8 @@ footer strong {
     or Microsoft.
   </p>
 
-  <p>
-    Minecraft is a trademark of Mojang AB.
-  </p>
+  <p>Minecraft is a trademark of Mojang AB.</p>
+
 </footer>
 
 <script>
@@ -758,10 +783,20 @@ function getGuideText(guide) {
   return text.join(" ").toLowerCase();
 }
 
+function escapeHTML(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function createGuideCard(guide) {
   const id = normalizeId(guide.id);
 
   const card = document.createElement("article");
+
   card.className = "guide-card";
   card.dataset.search = getGuideText(guide);
 
@@ -773,6 +808,7 @@ function createGuideCard(guide) {
     <p>${escapeHTML(guide.subtitle || "Explore this guide.")}</p>
 
     <div class="card-actions">
+
       <a class="button button-green"
          href="./read.html?id=${id}">
          Read Online
@@ -783,24 +819,18 @@ function createGuideCard(guide) {
          download>
          Download PDF
       </a>
+
     </div>
   `;
 
   return card;
 }
 
-function escapeHTML(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
 function displayGuides(guides) {
   categories.forEach(category => {
+
     const container = document.getElementById(category.container);
+
     container.innerHTML = "";
 
     guides
@@ -814,13 +844,16 @@ function displayGuides(guides) {
       .forEach(guide => {
         container.appendChild(createGuideCard(guide));
       });
+
   });
 }
 
 function setupFeatured(guides) {
+
   const guide = guides.find(g => normalizeId(g.id) === "006");
 
   if (!guide) {
+
     document.getElementById("featuredTitle").textContent =
       "Explore Our Guides";
 
@@ -852,22 +885,29 @@ function setupFeatured(guides) {
 }
 
 function setupSearch() {
+
   const search = document.getElementById("guideSearch");
 
   search.addEventListener("input", function() {
+
     const query = search.value.trim().toLowerCase();
+
     let visibleCount = 0;
 
     document.querySelectorAll(".guide-card").forEach(card => {
+
       const matches = card.dataset.search.includes(query);
 
       card.style.display = matches ? "flex" : "none";
 
       if (matches) visibleCount++;
+
     });
 
     categories.forEach(category => {
+
       const section = document.getElementById(category.name);
+
       const cards = section.querySelectorAll(".guide-card");
 
       const hasVisible = Array.from(cards).some(card =>
@@ -875,6 +915,7 @@ function setupSearch() {
       );
 
       section.style.display = hasVisible ? "block" : "none";
+
     });
 
     document.getElementById("featuredGuide").style.display =
@@ -882,11 +923,15 @@ function setupSearch() {
 
     document.getElementById("noResults").style.display =
       visibleCount === 0 ? "block" : "none";
+
   });
+
 }
 
 async function loadGuides() {
+
   try {
+
     const response = await fetch("./guides.json");
 
     if (!response.ok) {
@@ -902,6 +947,7 @@ async function loadGuides() {
     setupSearch();
 
   } catch (error) {
+
     document.getElementById("guide-categories").innerHTML = `
       <div class="no-results" style="display:block">
         <h3>The guide library could not load.</h3>
@@ -910,12 +956,15 @@ async function loadGuides() {
     `;
 
     console.error(error);
+
   }
+
 }
 
 /* FEEDBACK */
 
 function openFeedback(answer) {
+
   currentFeedback = answer;
 
   const form = document.getElementById("feedbackForm");
@@ -936,9 +985,11 @@ function openFeedback(answer) {
     behavior: "smooth",
     block: "center"
   });
+
 }
 
 function submitFeedback() {
+
   const message = document.getElementById("feedbackText").value.trim();
 
   const feedback = {
@@ -948,6 +999,7 @@ function submitFeedback() {
   };
 
   try {
+
     const existing = JSON.parse(
       localStorage.getItem("blockquest-feedback") || "[]"
     );
@@ -960,13 +1012,16 @@ function submitFeedback() {
     );
 
   } catch (error) {
+
     console.error("Feedback could not be saved.", error);
+
   }
 
   document.getElementById("feedbackForm").style.display = "none";
 
   document.getElementById("feedbackMessage").style.display =
     "block";
+
 }
 
 loadGuides();
