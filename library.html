@@ -487,6 +487,7 @@ footer strong { color: var(--gold); }
     <a href="./index.html">Home</a>
     <a href="./library.html">Library</a>
     <a href="./about.html">About Us</a>
+    <a href="./suggest.html">Suggest a Guide</a>
   </nav>
 </header>
 
@@ -760,10 +761,7 @@ function escapeHTML(text) {
 
 function createGuideCard(guide, displayedNumber) {
 
-  // ACTUAL ID is used for links and PDFs.
   const actualId = normalizeId(guide.id);
-
-  // DISPLAY NUMBER is used only for the card's label.
   const displayId = normalizeId(displayedNumber);
 
   const card = document.createElement("article");
@@ -816,7 +814,6 @@ function displayGuides(guides) {
 
     categoryGuides.forEach((guide, index) => {
 
-      // Restart displayed numbering at 001 in each category.
       const displayedNumber = category.displayStart + index;
 
       container.appendChild(
