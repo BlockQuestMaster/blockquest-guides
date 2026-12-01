@@ -6,7 +6,9 @@
 <title>Guide Library | BlockQuest Guides</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --green: #69c34a;
@@ -24,7 +26,10 @@ body {
   color: var(--text);
 }
 
-a { text-decoration: none; color: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 header {
   background: #121a15;
@@ -71,10 +76,11 @@ nav {
 nav a {
   color: #e5e8e1;
   font-weight: bold;
-  transition: color .2s;
 }
 
-nav a:hover { color: var(--green); }
+nav a:hover {
+  color: var(--green);
+}
 
 main {
   width: 100%;
@@ -83,7 +89,7 @@ main {
   padding: 25px;
 }
 
-/* CASTLE HERO BANNER */
+/* HERO */
 
 .hero {
   position: relative;
@@ -109,9 +115,9 @@ main {
   inset: 0;
   background:
     linear-gradient(90deg,
-      rgba(8,15,10,.95) 0%,
+      rgba(8,15,10,.95),
       rgba(8,15,10,.76) 45%,
-      rgba(8,15,10,.2) 100%),
+      rgba(8,15,10,.2)),
     linear-gradient(0deg,
       rgba(8,15,10,.45),
       transparent 70%);
@@ -153,15 +159,9 @@ main {
   color: #142016;
   font-weight: bold;
   border-radius: 8px;
-  transition: .2s;
 }
 
-.hero-button:hover {
-  background: #8cdd6d;
-  transform: translateY(-2px);
-}
-
-/* PAGE INTRO */
+/* INTRO */
 
 .page-intro {
   text-align: center;
@@ -175,7 +175,6 @@ main {
 
 .page-intro p {
   color: var(--muted);
-  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -191,15 +190,9 @@ main {
   padding: 18px 20px;
   border-radius: 10px;
   border: 1px solid #566255;
-  background: #202923;
+  background: var(--panel);
   color: white;
   font-size: 16px;
-  outline: none;
-}
-
-.search-container input:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 2px rgba(105,195,74,.2);
 }
 
 .search-container p {
@@ -208,7 +201,7 @@ main {
   font-size: 13px;
 }
 
-/* FEATURED GUIDE */
+/* FEATURED */
 
 .featured {
   background: linear-gradient(135deg, #29372b, #18221b);
@@ -236,11 +229,12 @@ main {
   line-height: 1.7;
 }
 
-.featured-actions {
+.featured-actions,
+.card-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 /* CATEGORIES */
@@ -263,7 +257,7 @@ main {
   margin: 0;
 }
 
-.category-heading .category-icon {
+.category-icon {
   font-size: 28px;
 }
 
@@ -312,13 +306,6 @@ main {
   flex-grow: 1;
 }
 
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
-}
-
 .button {
   display: inline-block;
   padding: 11px 15px;
@@ -328,7 +315,6 @@ main {
   text-align: center;
   cursor: pointer;
   border: none;
-  transition: .2s;
 }
 
 .button-green {
@@ -336,22 +322,16 @@ main {
   color: #142016;
 }
 
-.button-green:hover { background: #8cdd6d; }
-
 .button-dark {
   background: #39463c;
   color: white;
   border: 1px solid #556456;
 }
 
-.button-dark:hover { background: #4a594c; }
-
 .button-gold {
   background: var(--gold);
   color: #211b0d;
 }
-
-.button-gold:hover { background: #f1cc79; }
 
 .no-results {
   display: none;
@@ -374,8 +354,6 @@ main {
   margin: 55px 0 35px;
   text-align: center;
 }
-
-.feedback h2 { margin-top: 0; }
 
 .feedback p {
   color: var(--muted);
@@ -407,10 +385,7 @@ main {
   padding: 15px;
   font-family: inherit;
   font-size: 15px;
-  resize: vertical;
 }
-
-.feedback-form button { margin-top: 12px; }
 
 .feedback-message {
   display: none;
@@ -431,16 +406,12 @@ footer {
   line-height: 1.7;
 }
 
-footer strong { color: var(--gold); }
+footer strong {
+  color: var(--gold);
+}
 
 footer a {
   color: var(--green);
-  text-decoration: none;
-}
-
-footer a:hover {
-  color: var(--gold);
-  text-decoration: underline;
 }
 
 /* MOBILE */
@@ -451,29 +422,37 @@ footer a:hover {
     text-align: center;
   }
 
-  .brand { justify-content: center; }
-
-  nav { justify-content: center; }
-
-  main { padding: 15px; }
-
-  .hero { min-height: 350px; }
-
-  .hero-content { padding: 30px 22px; }
-
-  .hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(8,15,10,.9),
-      rgba(8,15,10,.55)
-    );
+  .brand {
+    justify-content: center;
   }
 
-  .featured { padding: 22px; }
+  nav {
+    justify-content: center;
+  }
 
-  .page-intro h2 { font-size: 29px; }
+  main {
+    padding: 15px;
+  }
 
-  .category-heading h2 { font-size: 23px; }
+  .hero {
+    min-height: 350px;
+  }
+
+  .hero-content {
+    padding: 30px 22px;
+  }
+
+  .featured {
+    padding: 22px;
+  }
+
+  .page-intro h2 {
+    font-size: 29px;
+  }
+
+  .category-heading h2 {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
@@ -503,10 +482,9 @@ footer a:hover {
 
 <main>
 
-  <!-- CASTLE BANNER -->
+  <!-- HERO BANNER -->
 
   <section class="hero">
-
     <img
       class="hero-image"
       src="./featured-castle.png.png"
@@ -529,10 +507,9 @@ footer a:hover {
         Explore the Guides
       </a>
     </div>
-
   </section>
 
-  <!-- PAGE INTRO -->
+  <!-- INTRO -->
 
   <section class="page-intro">
     <h2>Guide Library</h2>
@@ -546,7 +523,6 @@ footer a:hover {
   <!-- SEARCH -->
 
   <section class="search-container">
-
     <input
       type="search"
       id="guideSearch"
@@ -555,15 +531,13 @@ footer a:hover {
     >
 
     <p>
-      Search across guide titles, descriptions, and guide contents.
+      Search across guide titles, descriptions, and contents.
     </p>
-
   </section>
 
   <!-- FEATURED GUIDE -->
 
   <section class="featured" id="featuredGuide">
-
     <span class="featured-label">Featured Guide</span>
 
     <h3 id="featuredTitle">Loading featured guide...</h3>
@@ -573,7 +547,6 @@ footer a:hover {
     </p>
 
     <div class="featured-actions">
-
       <a id="featuredRead" class="button button-green" href="#">
         Read Featured Guide
       </a>
@@ -581,9 +554,7 @@ footer a:hover {
       <a id="featuredDownload" class="button button-dark" href="#" download>
         Download PDF
       </a>
-
     </div>
-
   </section>
 
   <!-- GUIDE CATEGORIES -->
@@ -591,10 +562,8 @@ footer a:hover {
   <section id="guide-categories">
 
     <section class="category" id="exploration">
-
       <div class="category-heading">
         <span class="category-icon">🌍</span>
-
         <div>
           <h2>Exploration</h2>
           <p>Discover, travel, and prepare for the unknown.</p>
@@ -602,14 +571,11 @@ footer a:hover {
       </div>
 
       <div class="guide-grid" id="explorationGuides"></div>
-
     </section>
 
     <section class="category" id="building">
-
       <div class="category-heading">
         <span class="category-icon">🏗️</span>
-
         <div>
           <h2>Building</h2>
           <p>Design, create, and bring your ideas to life.</p>
@@ -617,14 +583,11 @@ footer a:hover {
       </div>
 
       <div class="guide-grid" id="buildingGuides"></div>
-
     </section>
 
     <section class="category" id="organization">
-
       <div class="category-heading">
         <span class="category-icon">📦</span>
-
         <div>
           <h2>Inventory Organization</h2>
           <p>Keep your resources and items organized.</p>
@@ -632,14 +595,11 @@ footer a:hover {
       </div>
 
       <div class="guide-grid" id="organizationGuides"></div>
-
     </section>
 
     <section class="category" id="creative">
-
       <div class="category-heading">
         <span class="category-icon">🎨</span>
-
         <div>
           <h2>Creative Mode</h2>
           <p>Experiment, design, and bring imaginative worlds to life.</p>
@@ -647,7 +607,6 @@ footer a:hover {
       </div>
 
       <div class="guide-grid" id="creativeGuides"></div>
-
     </section>
 
   </section>
@@ -660,7 +619,6 @@ footer a:hover {
   <!-- FEEDBACK -->
 
   <section class="feedback">
-
     <h2>Help Us Improve</h2>
 
     <p>
@@ -669,7 +627,6 @@ footer a:hover {
     </p>
 
     <div class="feedback-buttons">
-
       <button class="button button-green" onclick="openFeedback('yes')">
         Yes!
       </button>
@@ -677,11 +634,9 @@ footer a:hover {
       <button class="button button-dark" onclick="openFeedback('no')">
         No
       </button>
-
     </div>
 
     <div class="feedback-form" id="feedbackForm">
-
       <p id="feedbackPrompt">Give us more feedback!</p>
 
       <textarea
@@ -692,19 +647,16 @@ footer a:hover {
       <button class="button button-gold" onclick="submitFeedback()">
         Submit Feedback
       </button>
-
     </div>
 
     <div class="feedback-message" id="feedbackMessage">
       Thank you for your feedback!
     </div>
-
   </section>
 
 </main>
 
 <footer>
-
   <strong>BlockQuest Guides</strong>
 
   <p>Exploration. Survival. Discovery.</p>
@@ -725,13 +677,17 @@ footer a:hover {
   <p>Minecraft is a trademark of Mojang AB.</p>
 
   <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
-
 </footer>
 
 <script>
 
 let allGuides = [];
 let currentFeedback = "";
+
+/*
+  The start and end values use permanent guide IDs.
+  The displayed numbers restart at 001 in every category.
+*/
 
 const categories = [
   {
@@ -769,22 +725,24 @@ function guideNumber(id) {
 }
 
 function getGuideText(guide) {
-  let text = [
+  const parts = [
     guide.title || "",
-    guide.subtitle || ""
+    guide.subtitle || "",
+    guide.description || ""
   ];
 
-  if (guide.sections) {
+  if (Array.isArray(guide.sections)) {
     guide.sections.forEach(section => {
-      text.push(section.heading || "");
+      parts.push(section.heading || "");
+      parts.push(section.content || "");
 
-      if (section.items) {
-        text.push(section.items.join(" "));
+      if (Array.isArray(section.items)) {
+        parts.push(section.items.join(" "));
       }
     });
   }
 
-  return text.join(" ").toLowerCase();
+  return parts.join(" ").toLowerCase();
 }
 
 function escapeHTML(text) {
@@ -797,9 +755,13 @@ function escapeHTML(text) {
 }
 
 function createGuideCard(guide, displayedNumber) {
-
   const actualId = normalizeId(guide.id);
   const displayId = normalizeId(displayedNumber);
+
+  const description =
+    guide.description ||
+    guide.subtitle ||
+    "Explore this guide.";
 
   const card = document.createElement("article");
 
@@ -811,10 +773,9 @@ function createGuideCard(guide, displayedNumber) {
 
     <h3>${escapeHTML(guide.title || "Untitled Guide")}</h3>
 
-    <p>${escapeHTML(guide.subtitle || "Explore this guide.")}</p>
+    <p>${escapeHTML(description)}</p>
 
     <div class="card-actions">
-
       <a class="button button-green"
          href="./read.html?id=${actualId}">
          Read Online
@@ -825,7 +786,6 @@ function createGuideCard(guide, displayedNumber) {
          download>
          Download PDF
       </a>
-
     </div>
   `;
 
@@ -833,9 +793,7 @@ function createGuideCard(guide, displayedNumber) {
 }
 
 function displayGuides(guides) {
-
   categories.forEach(category => {
-
     const container = document.getElementById(category.container);
 
     container.innerHTML = "";
@@ -850,24 +808,22 @@ function displayGuides(guides) {
       .sort((a, b) => guideNumber(a.id) - guideNumber(b.id));
 
     categoryGuides.forEach((guide, index) => {
+      // Display numbering starts over at 001 in every category.
+      const displayedNumber = index + 1;
 
-      // Keep the displayed guide number the same as its real ID.
       container.appendChild(
-        createGuideCard(guide, guideNumber(guide.id))
+        createGuideCard(guide, displayedNumber)
       );
-
     });
-
   });
-
 }
 
 function setupFeatured(guides) {
-
-  const guide = guides.find(g => normalizeId(g.id) === "006");
+  const guide = guides.find(
+    g => normalizeId(g.id) === "006"
+  );
 
   if (!guide) {
-
     document.getElementById("featuredTitle").textContent =
       "Explore Our Guides";
 
@@ -889,7 +845,7 @@ function setupFeatured(guides) {
     guide.title || "Featured Guide";
 
   document.getElementById("featuredSubtitle").textContent =
-    guide.subtitle || "Explore our featured guide.";
+    guide.description || guide.subtitle || "Explore our featured guide.";
 
   document.getElementById("featuredRead").href =
     "./read.html?id=" + id;
@@ -899,27 +855,24 @@ function setupFeatured(guides) {
 }
 
 function setupSearch() {
-
   const search = document.getElementById("guideSearch");
 
   search.addEventListener("input", function() {
-
     const query = search.value.trim().toLowerCase();
 
     let visibleCount = 0;
 
     document.querySelectorAll(".guide-card").forEach(card => {
-
       const matches = card.dataset.search.includes(query);
 
       card.style.display = matches ? "flex" : "none";
 
-      if (matches) visibleCount++;
-
+      if (matches) {
+        visibleCount++;
+      }
     });
 
     categories.forEach(category => {
-
       const section = document.getElementById(category.name);
 
       const cards = section.querySelectorAll(".guide-card");
@@ -929,7 +882,6 @@ function setupSearch() {
       );
 
       section.style.display = hasVisible ? "block" : "none";
-
     });
 
     document.getElementById("featuredGuide").style.display =
@@ -937,15 +889,11 @@ function setupSearch() {
 
     document.getElementById("noResults").style.display =
       visibleCount === 0 ? "block" : "none";
-
   });
-
 }
 
 async function loadGuides() {
-
   try {
-
     const response = await fetch("./guides.json");
 
     if (!response.ok) {
@@ -965,24 +913,20 @@ async function loadGuides() {
     setupSearch();
 
   } catch (error) {
-
     document.getElementById("guide-categories").innerHTML = `
       <div class="no-results" style="display:block">
         <h3>The guide library could not load.</h3>
-        <p>Please refresh the page or try again later.</p>
+        <p>Please check guides.json and refresh the page.</p>
       </div>
     `;
 
     console.error(error);
-
   }
-
 }
 
 /* FEEDBACK */
 
 function openFeedback(answer) {
-
   currentFeedback = answer;
 
   const form = document.getElementById("feedbackForm");
@@ -1003,11 +947,9 @@ function openFeedback(answer) {
     behavior: "smooth",
     block: "center"
   });
-
 }
 
 function submitFeedback() {
-
   const message = document.getElementById("feedbackText").value.trim();
 
   const feedback = {
@@ -1017,7 +959,6 @@ function submitFeedback() {
   };
 
   try {
-
     const existing = JSON.parse(
       localStorage.getItem("blockquest-feedback") || "[]"
     );
@@ -1030,16 +971,13 @@ function submitFeedback() {
     );
 
   } catch (error) {
-
     console.error("Feedback could not be saved.", error);
-
   }
 
   document.getElementById("feedbackForm").style.display = "none";
 
   document.getElementById("feedbackMessage").style.display =
     "block";
-
 }
 
 loadGuides();
