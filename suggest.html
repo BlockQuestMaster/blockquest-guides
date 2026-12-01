@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggest a Guide | BlockQuest Guides</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f1f5f2;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: #202923;
+    border-bottom: 2px solid var(--gold);
+    padding: 15px 20px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+header h1 {
+    color: var(--gold);
+    margin: 0;
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    color: var(--gold);
+    font-size: 32px;
+}
+
+.intro p {
+    color: var(--muted);
+}
+
+.form-card {
+    background: var(--panel);
+    border: 1px solid #354239;
+    border-top: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #465348;
+    border-radius: 7px;
+    background: #111814;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--green);
+    border-color: var(--green);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: var(--green);
+    color: #111814;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--gold);
+}
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+#success {
+    display: none;
+    background: #202923;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+#success h3 {
+    color: var(--green);
+}
+
+.back-button {
+    display: inline-block;
+    background: var(--green);
+    color: #111814;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.back-button:hover {
+    background: var(--gold);
+}
+
+footer {
+    background: #202923;
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 25px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .brand {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="brand">
+            <img
+                src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
+                alt="BlockQuest Guides Logo"
+                class="logo"
+            >
+            <h1>BLOCKQUEST GUIDES</h1>
+        </div>
+
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./library.html">Library</a>
+            <a href="./about.html">About Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <a href="./index.html" class="back-button">
+        &#8592; Home
+    </a>
+
+    <div class="intro">
+        <h2>Suggest a Guide</h2>
+
+        <p>
+            Have an idea for a Minecraft guide you'd like to see?
+            We'd love to hear it!
+        </p>
+    </div>
+
+    <div class="form-card">
+
+        <form id="suggestion-form">
+
+            <label for="guide-title">
+                Guide Idea *
+            </label>
+
+            <input
+                type="text"
+                id="guide-title"
+                name="guide-title"
+                placeholder="What guide should we create?"
+                maxlength="120"
+                required
+            >
+
+            <label for="category">
+                Category *
+            </label>
+
+            <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+                <option value="Exploration">Exploration</option>
+                <option value="Building">Building</option>
+                <option value="Inventory Organization">Inventory Organization</option>
+                <option value="Survival">Survival</option>
+                <option value="Redstone">Redstone</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="details">
+                What should the guide cover?
+            </label>
+
+            <textarea
+                id="details"
+                name="details"
+                maxlength="2000"
+                placeholder="Share any details, tips, or ideas you would like included..."
+            ></textarea>
+
+            <button type="submit">
+                Submit Suggestion
+            </button>
+
+            <p class="note">
+                Please don't include personal information.
+            </p>
+
+        </form>
+
+    </div>
+
+    <div id="success" role="status">
+        <h3>Thank you for your suggestion!</h3>
+
+        <p>
+            Your guide idea has been submitted.
+            Thanks for helping BlockQuest Guides grow!
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+    <p>Exploration. Survival. Discovery.</p>
+
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with, endorsed by, or sponsored
+        by Mojang or Microsoft.
+    </p>
+
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+<script>
+const form = document.getElementById("suggestion-form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("The form design is ready, but it needs a submission service connected before suggestions can actually be sent.");
+
+});
+</script>
+
+</body>
+</html>
