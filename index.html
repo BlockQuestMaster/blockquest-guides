@@ -26,10 +26,12 @@ body {
     color: var(--text);
 }
 
+/* HEADER */
+
 header {
-    background: #202923;
-    padding: 20px;
-    border-bottom: 2px solid var(--gold);
+    background: #111814;
+    padding: 12px 20px;
+    border-bottom: 3px solid var(--gold);
 }
 
 .header-content {
@@ -41,8 +43,8 @@ header {
 }
 
 .logo {
-    width: 85px;
-    height: 85px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
 }
 
@@ -50,11 +52,15 @@ header h1 {
     margin: 0;
     color: var(--gold);
     letter-spacing: 2px;
+    font-size: 30px;
+    text-shadow: 2px 3px 4px #000;
 }
+
+/* NAVIGATION */
 
 nav {
     background: #202923;
-    padding: 15px;
+    padding: 16px;
     text-align: center;
     border-bottom: 1px solid #354239;
 }
@@ -64,47 +70,73 @@ nav a {
     text-decoration: none;
     margin: 0 18px;
     font-weight: bold;
+    transition: 0.2s;
 }
 
 nav a:hover {
-    color: var(--green);
+    color: var(--gold);
 }
 
+/* HERO BANNER */
+
 .hero {
-    text-align: center;
-    padding: 70px 20px;
-    background: linear-gradient(135deg, #111814, #202923);
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 55px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 18, 12, 0.94) 0%,
+            rgba(10, 18, 12, 0.78) 42%,
+            rgba(10, 18, 12, 0.12) 100%
+        ),
+        url("./home-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero-content {
+    max-width: 600px;
 }
 
 .hero h2 {
-    font-size: 38px;
+    font-size: 42px;
     color: var(--gold);
+    margin: 0 0 15px;
+    text-shadow: 3px 3px 5px #000;
 }
 
 .hero p {
     font-size: 18px;
-    max-width: 750px;
-    margin: 20px auto;
     line-height: 1.7;
-    color: var(--muted);
+    color: var(--text);
+    text-shadow: 2px 2px 4px #000;
 }
 
 .button {
     display: inline-block;
     padding: 14px 25px;
-    background: var(--green);
+    background: linear-gradient(#f4ce70, #d99b28);
     color: #111814;
     text-decoration: none;
     font-weight: bold;
+    border: 2px solid #ffe08a;
     border-radius: 6px;
     margin-top: 15px;
     transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
 }
 
 .button:hover {
     background: var(--gold);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
+
+/* SECTIONS */
 
 section {
     padding: 45px 20px;
@@ -116,6 +148,7 @@ section h2 {
     color: var(--gold);
     text-align: center;
     margin-bottom: 30px;
+    font-size: 29px;
 }
 
 .grid {
@@ -124,43 +157,31 @@ section h2 {
     gap: 20px;
 }
 
+/* CARDS */
+
 .card {
-    background: var(--panel);
+    background: linear-gradient(145deg, #202923, #151e18);
     padding: 25px;
-    border: 1px solid #354239;
-    border-radius: 10px;
+    border: 2px solid #526c39;
+    border-radius: 8px;
     text-align: center;
     transition: transform 0.2s, border-color 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
 }
 
 .card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     border-color: var(--gold);
 }
 
 .card h3 {
     color: var(--green);
+    font-size: 21px;
 }
 
 .card p {
     line-height: 1.6;
     color: var(--muted);
-}
-
-.featured {
-    background: #151e18;
-    border-top: 1px solid #354239;
-    border-bottom: 1px solid #354239;
-    max-width: 100%;
-}
-
-.featured .grid {
-    max-width: 1100px;
-    margin: auto;
-}
-
-.featured > h2 {
-    margin-top: 0;
 }
 
 /* GUIDE OF THE DAY */
@@ -181,14 +202,19 @@ section h2 {
 }
 
 .daily-card {
-    max-width: 750px;
+    max-width: 850px;
     margin: auto;
-    background: linear-gradient(145deg, #202923, #172019);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17, 24, 20, 0.96),
+            rgba(32, 41, 35, 0.96)
+        );
     border: 2px solid var(--gold);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 35px 25px;
     text-align: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
 }
 
 .daily-label {
@@ -220,6 +246,52 @@ section h2 {
     color: var(--muted);
 }
 
+/* FEATURED GUIDES */
+
+.featured {
+    background: #151e18;
+    border-top: 2px solid #354239;
+    border-bottom: 2px solid #354239;
+    max-width: 100%;
+}
+
+.featured .grid {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.featured > h2 {
+    margin-top: 0;
+}
+
+/* FINAL BANNER */
+
+.adventure-section {
+    text-align: center;
+    padding: 55px 20px;
+    background:
+        linear-gradient(
+            rgba(10, 18, 12, 0.78),
+            rgba(10, 18, 12, 0.88)
+        ),
+        url("./home-hero.png");
+    background-size: cover;
+    background-position: center;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+}
+
+.adventure-section h2 {
+    margin-bottom: 15px;
+}
+
+.adventure-section p {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
 footer {
     background: #202923;
     border-top: 2px solid var(--gold);
@@ -229,12 +301,17 @@ footer {
     color: var(--muted);
 }
 
+footer strong {
+    color: var(--gold);
+}
+
 footer a {
     color: var(--green);
     text-decoration: none;
 }
 
 footer a:hover {
+    color: var(--gold);
     text-decoration: underline;
 }
 
@@ -243,9 +320,18 @@ footer p {
     margin: 8px 0;
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
+
     header h1 {
-        font-size: 22px;
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
     }
 
     nav a {
@@ -253,8 +339,22 @@ footer p {
         margin: 8px;
     }
 
+    .hero {
+        min-height: 350px;
+        padding: 40px 22px;
+        background-position: 65% center;
+    }
+
     .hero h2 {
-        font-size: 28px;
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section h2 {
+        font-size: 25px;
     }
 
     .daily-card {
@@ -272,11 +372,13 @@ footer p {
 
 <header>
     <div class="header-content">
+
         <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
              alt="BlockQuest Guides Logo"
              class="logo">
 
         <h1>BLOCKQUEST GUIDES</h1>
+
     </div>
 </header>
 
@@ -287,22 +389,33 @@ footer p {
     <a href="./suggest.html">Suggest a Guide</a>
 </nav>
 
+<!-- HERO -->
+
 <div class="hero">
-    <h2>Welcome to BlockQuest Guides</h2>
 
-    <p>
-        Your ultimate destination for Minecraft exploration,
-        building inspiration, survival knowledge, and organization.
-        Whether you're a beginner or an experienced player,
-        there's always something new to discover.
-    </p>
+    <div class="hero-content">
 
-    <a href="./library.html" class="button">
-        Browse Our Guides
-    </a>
+        <h2>Welcome to BlockQuest Guides</h2>
+
+        <p>
+            Your ultimate destination for Minecraft exploration,
+            building inspiration, survival knowledge, and organization.
+            Whether you're a beginner or an experienced player,
+            there's always something new to discover.
+        </p>
+
+        <a href="./library.html" class="button">
+            Browse Our Guides
+        </a>
+
+    </div>
+
 </div>
 
+<!-- WHAT WE OFFER -->
+
 <section>
+
     <h2>What We Offer</h2>
 
     <div class="grid">
@@ -332,6 +445,7 @@ footer p {
         </div>
 
     </div>
+
 </section>
 
 <!-- GUIDE OF THE DAY -->
@@ -358,7 +472,10 @@ footer p {
 
 </section>
 
+<!-- FEATURED GUIDES -->
+
 <section class="featured">
+
     <h2>Featured Guides</h2>
 
     <div class="grid">
@@ -394,9 +511,13 @@ footer p {
             Explore All Guides
         </a>
     </div>
+
 </section>
 
-<section style="text-align:center;">
+<!-- FINAL ADVENTURE SECTION -->
+
+<section class="adventure-section">
+
     <h2>Start Your Next Adventure</h2>
 
     <p>
@@ -408,9 +529,13 @@ footer p {
     <a href="./library.html" class="button">
         Enter the Guide Library
     </a>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
     <p><strong>BLOCKQUEST GUIDES</strong></p>
 
     <p>Exploration. Survival. Discovery.</p>
@@ -435,7 +560,10 @@ footer p {
     <p>
         &copy; 2026 BlockQuest Guides. All rights reserved.
     </p>
+
 </footer>
+
+<!-- GUIDE OF THE DAY SCRIPT -->
 
 <script>
 async function loadDailyGuide() {
@@ -457,7 +585,6 @@ async function loadDailyGuide() {
             throw new Error("No guides found.");
         }
 
-        // Calculate a consistent guide for each calendar day.
         const now = new Date();
 
         const dateKey = now.getFullYear() * 10000
