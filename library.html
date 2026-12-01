@@ -6,39 +6,41 @@
 <title>Guide Library | BlockQuest Guides</title>
 
 <style>
-:root {
-  --bg: #101810;
-  --panel: #1b281d;
-  --panel2: #243628;
-  --green: #72d572;
-  --green2: #39a94b;
-  --gold: #e8c56a;
-  --text: #f1f5ef;
-  --muted: #b8c5b8;
-  --border: #354c38;
-}
-
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --green: #69c34a;
+  --gold: #e0b65b;
+  --dark: #111814;
+  --panel: #202923;
+  --panel-light: #2b362f;
+  --text: #f2f3ed;
+  --muted: #b9c1b9;
 }
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
+  background: var(--dark);
   color: var(--text);
-  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 header {
-  background: #162317;
-  border-bottom: 1px solid var(--border);
-  padding: 15px 5%;
+  background: #121a15;
+  border-bottom: 1px solid #39463a;
+  padding: 15px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   flex-wrap: wrap;
-  gap: 15px;
 }
 
 .brand {
@@ -54,21 +56,28 @@ header {
 }
 
 .brand h1 {
-  font-size: 24px;
   margin: 0;
-  color: var(--green);
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 nav {
   display: flex;
+  gap: 24px;
   flex-wrap: wrap;
-  gap: 22px;
 }
 
 nav a {
-  color: var(--text);
-  text-decoration: none;
+  color: #e5e8e1;
   font-weight: bold;
+  transition: color .2s;
 }
 
 nav a:hover {
@@ -76,120 +85,216 @@ nav a:hover {
 }
 
 main {
-  width: 92%;
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1250px;
   margin: auto;
-  padding: 30px 0 60px;
+  padding: 25px;
 }
 
+/* HERO BANNER */
+
 .hero {
-  text-align: center;
-  margin-bottom: 30px;
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid #4a5548;
+  border-radius: 16px;
+  margin-bottom: 35px;
+  background: #263328;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(8,15,10,.95) 0%,
+      rgba(8,15,10,.76) 45%,
+      rgba(8,15,10,.2) 100%),
+    linear-gradient(0deg,
+      rgba(8,15,10,.45),
+      transparent 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 50px;
+  max-width: 700px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+  text-transform: uppercase;
 }
 
 .hero h2 {
-  font-size: 36px;
-  margin-bottom: 8px;
-  color: var(--green);
+  font-size: clamp(32px, 5vw, 54px);
+  margin: 15px 0;
+  line-height: 1.1;
 }
 
 .hero p {
-  color: var(--muted);
+  color: #e1e6dd;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 550px;
 }
 
-.featured {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  margin-bottom: 35px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-.feature-art {
-  min-height: 300px;
-  position: relative;
-  overflow: hidden;
-}
-
-.feature-art img {
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  object-fit: cover;
-  object-position: center 60%;
-  display: block;
-  transform: scale(1.15);
-}
-
-.feature-content {
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.feature-label {
-  color: var(--gold);
+.hero-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 25px;
+  background: var(--green);
+  color: #142016;
   font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  border-radius: 8px;
+  transition: .2s;
+}
+
+.hero-button:hover {
+  background: #8cdd6d;
+  transform: translateY(-2px);
+}
+
+/* PAGE TITLE */
+
+.page-intro {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.page-intro h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.page-intro p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* SEARCH */
+
+.search-container {
+  margin: 30px auto 45px;
+  max-width: 850px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid #566255;
+  background: #202923;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-container input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(105,195,74,.2);
+}
+
+.search-container p {
+  text-align: center;
+  color: var(--muted);
   font-size: 13px;
 }
 
-.feature-content h2 {
+/* FEATURED GUIDE */
+
+.featured {
+  background: linear-gradient(135deg, #29372b, #18221b);
+  border: 1px solid #52634d;
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 45px;
+  position: relative;
+}
+
+.featured-label {
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.featured h3 {
   font-size: 30px;
-  color: var(--green);
-  margin: 10px 0;
+  margin: 12px 0;
 }
 
-.feature-content p {
+.featured p {
   color: var(--muted);
+  line-height: 1.7;
 }
 
-.search-area {
-  margin: 25px 0 40px;
+.featured-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
 }
 
-.search-area input {
-  width: 100%;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  font-size: 16px;
-}
-
-.search-area input:focus {
-  outline: 2px solid var(--green);
-}
+/* CATEGORY */
 
 .category {
-  margin-bottom: 40px;
+  margin: 45px 0;
 }
 
-.category h2 {
-  color: var(--green);
-  border-bottom: 2px solid var(--green2);
-  padding-bottom: 10px;
-  margin-bottom: 20px;
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #3d4b3e;
+  padding-bottom: 15px;
 }
 
-.guides-grid {
+.category-heading h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.category-heading .category-icon {
+  font-size: 28px;
+}
+
+.category-heading p {
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
 }
 
 .guide-card {
   background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid #3d4b40;
+  border-radius: 12px;
   padding: 22px;
-  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, border-color .2s;
 }
 
 .guide-card:hover {
@@ -199,163 +304,200 @@ main {
 
 .guide-number {
   color: var(--gold);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .guide-card h3 {
-  margin: 8px 0;
-  color: var(--green);
+  font-size: 20px;
+  margin: 12px 0;
 }
 
 .guide-card p {
   color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+  flex-grow: 1;
 }
 
-.guide-buttons {
+.card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
-.btn {
+.button {
   display: inline-block;
-  text-decoration: none;
-  padding: 10px 15px;
-  border-radius: 8px;
-  background: var(--green2);
-  color: white;
+  padding: 11px 15px;
+  border-radius: 7px;
   font-weight: bold;
+  font-size: 13px;
   text-align: center;
-  border: none;
   cursor: pointer;
-  font-size: 14px;
+  border: none;
+  transition: .2s;
 }
 
-.btn:hover {
-  background: #48c35a;
+.button-green {
+  background: var(--green);
+  color: #142016;
 }
 
-.btn-secondary {
-  background: var(--panel2);
-  border: 1px solid var(--border);
+.button-green:hover {
+  background: #8cdd6d;
 }
 
-.btn-secondary:hover {
-  background: #344b37;
+.button-dark {
+  background: #39463c;
+  color: white;
+  border: 1px solid #556456;
 }
+
+.button-dark:hover {
+  background: #4a594c;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: #211b0d;
+}
+
+.button-gold:hover {
+  background: #f1cc79;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid #39463a;
+  padding: 30px;
+  border-radius: 10px;
+  margin: 25px 0;
+}
+
+/* FEEDBACK */
 
 .feedback {
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid var(--border);
+  background: #1c261f;
+  border: 1px solid #465548;
+  border-radius: 14px;
+  padding: 30px;
+  margin: 55px 0 35px;
+  text-align: center;
+}
+
+.feedback h2 {
+  margin-top: 0;
 }
 
 .feedback p {
-  font-size: 14px;
   color: var(--muted);
+  line-height: 1.6;
 }
 
 .feedback-buttons {
   display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.feedback-buttons button {
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 9px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.feedback-buttons button:hover {
-  border-color: var(--green);
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 20px 0;
 }
 
 .feedback-form {
   display: none;
-  margin-top: 12px;
+  max-width: 650px;
+  margin: 20px auto;
+  text-align: left;
 }
 
 .feedback-form textarea {
   width: 100%;
-  min-height: 100px;
-  resize: vertical;
-  padding: 12px;
-  border-radius: 8px;
-  background: #101810;
-  color: var(--text);
-  border: 1px solid var(--border);
+  min-height: 130px;
+  background: #121a15;
+  color: white;
+  border: 1px solid #52634d;
+  border-radius: 9px;
+  padding: 15px;
   font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
 }
 
 .feedback-form button {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .feedback-message {
   display: none;
   color: var(--green);
-  margin-top: 10px;
-  font-size: 14px;
+  font-weight: bold;
+  margin-top: 20px;
 }
+
+/* FOOTER */
 
 footer {
+  border-top: 1px solid #39463a;
+  background: #121a15;
   text-align: center;
-  padding: 30px 5%;
-  border-top: 1px solid var(--border);
+  padding: 30px 20px;
   color: var(--muted);
-  background: #142016;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-footer a {
-  color: var(--green);
-  text-decoration: none;
+footer strong {
+  color: var(--gold);
 }
 
-.hidden {
-  display: none !important;
-}
-
-@media (max-width: 900px) {
-  .featured {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-art {
-    min-height: 220px;
-  }
-
-  .feature-art img {
-    min-height: 220px;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   header {
     justify-content: center;
     text-align: center;
   }
 
   .brand {
-    flex-direction: column;
+    justify-content: center;
   }
 
   nav {
     justify-content: center;
   }
 
-  .hero h2 {
-    font-size: 28px;
+  main {
+    padding: 15px;
   }
 
-  .feature-content {
+  .hero {
+    min-height: 350px;
+  }
+
+  .hero-content {
+    padding: 30px 22px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8,15,10,.9),
+      rgba(8,15,10,.55)
+    );
+  }
+
+  .featured {
     padding: 22px;
+  }
+
+  .page-intro h2 {
+    font-size: 29px;
+  }
+
+  .category-heading h2 {
+    font-size: 23px;
   }
 }
 </style>
@@ -365,9 +507,15 @@ footer a {
 
 <header>
   <div class="brand">
-    <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
-         alt="BlockQuest Guides Logo">
-    <h1>BlockQuest Guides</h1>
+    <img
+      src="./a_bold_high_contrast_cinematic_style_l%20(2).png"
+      alt="BlockQuest Guides Logo"
+      onerror="this.onerror=null;this.src='./a_bold_high_contrast_cinematic_style_l%20(2).png';"
+    >
+    <div>
+      <h1>BlockQuest</h1>
+      <p>EXPLORATION. SURVIVAL. DISCOVERY.</p>
+    </div>
   </div>
 
   <nav>
@@ -379,303 +527,450 @@ footer a {
 
 <main>
 
+  <!-- CASTLE BANNER -->
+
   <section class="hero">
+    <img
+      class="hero-image"
+      src="./featured-castle.png.png"
+      alt="Minecraft-inspired castle at sunset"
+    >
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">Your Adventure Starts Here</span>
+
+      <h2>Explore the World.<br>Master Your Craft.</h2>
+
+      <p>
+        Discover helpful guides for exploration, building,
+        organization, and your next great Minecraft adventure.
+      </p>
+
+      <a href="#guide-categories" class="hero-button">
+        Explore the Guides
+      </a>
+    </div>
+  </section>
+
+  <!-- PAGE INTRO -->
+
+  <section class="page-intro">
     <h2>Guide Library</h2>
-    <p>Explore. Build. Organize. Discover your next Minecraft adventure.</p>
+
+    <p>
+      Find your next adventure, improve your builds,
+      and make your world even better.
+    </p>
   </section>
 
-  <section class="featured" id="featuredSection">
-    <div class="feature-art">
-      <img
-        src="./featured-castle.png.png"
-        alt="Minecraft-inspired castle at sunset"
-      >
-    </div>
+  <!-- SEARCH -->
 
-    <div class="feature-content">
-      <span class="feature-label">Featured Guide</span>
-      <h2 id="featuredTitle">Loading featured guide...</h2>
-      <p id="featuredSubtitle"></p>
-
-      <div class="guide-buttons">
-        <a id="featuredRead" class="btn" href="#">Read Featured Guide</a>
-        <a id="featuredDownload" class="btn btn-secondary" href="#">Download PDF</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="search-area">
+  <section class="search-container">
     <input
       type="search"
-      id="searchInput"
+      id="guideSearch"
       placeholder="Search guides, topics, or keywords..."
       aria-label="Search guides"
     >
+
+    <p>Search across guide titles, descriptions, and guide contents.</p>
   </section>
 
-  <div id="libraryContent">
-    <p>Loading guides...</p>
+  <!-- FEATURED -->
+
+  <section class="featured" id="featuredGuide">
+    <span class="featured-label">Featured Guide</span>
+
+    <h3 id="featuredTitle">Loading featured guide...</h3>
+
+    <p id="featuredSubtitle">
+      Discover our featured guide.
+    </p>
+
+    <div class="featured-actions">
+      <a id="featuredRead" class="button button-green" href="#">
+        Read Featured Guide
+      </a>
+
+      <a id="featuredDownload" class="button button-dark" href="#" download>
+        Download PDF
+      </a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+
+  <section id="guide-categories">
+
+    <section class="category" id="exploration">
+      <div class="category-heading">
+        <span class="category-icon">🌍</span>
+        <div>
+          <h2>Exploration</h2>
+          <p>Discover, travel, and prepare for the unknown.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid" id="explorationGuides"></div>
+    </section>
+
+    <section class="category" id="building">
+      <div class="category-heading">
+        <span class="category-icon">🏗️</span>
+        <div>
+          <h2>Building</h2>
+          <p>Design, create, and bring your ideas to life.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid" id="buildingGuides"></div>
+    </section>
+
+    <section class="category" id="organization">
+      <div class="category-heading">
+        <span class="category-icon">📦</span>
+        <div>
+          <h2>Inventory Organization</h2>
+          <p>Keep your resources and items organized.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid" id="organizationGuides"></div>
+    </section>
+
+  </section>
+
+  <div class="no-results" id="noResults">
+    <h3>No guides found.</h3>
+    <p>Try another search term.</p>
   </div>
 
-  <div id="errorMessage" class="hidden">
-    <p>Guide catalog could not load. Make sure guides.json is uploaded correctly.</p>
-  </div>
+  <!-- FEEDBACK -->
+
+  <section class="feedback">
+    <h2>Help Us Improve</h2>
+
+    <p>
+      Did you find the guide library helpful?
+      We'd love to hear your feedback.
+    </p>
+
+    <div class="feedback-buttons">
+      <button class="button button-green" onclick="openFeedback('yes')">
+        Yes!
+      </button>
+
+      <button class="button button-dark" onclick="openFeedback('no')">
+        No
+      </button>
+    </div>
+
+    <div class="feedback-form" id="feedbackForm">
+      <p id="feedbackPrompt">Give us more feedback!</p>
+
+      <textarea
+        id="feedbackText"
+        placeholder="Tell us what you think..."
+      ></textarea>
+
+      <button class="button button-gold" onclick="submitFeedback()">
+        Submit Feedback
+      </button>
+    </div>
+
+    <div class="feedback-message" id="feedbackMessage">
+      Thank you for your feedback!
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <p><strong>BlockQuest Guides</strong></p>
-  <p>Exploration. Survival. Discovery.</p>
+  <strong>BlockQuest Guides</strong>
+
   <p>
-    BlockQuest Guides is an unofficial Minecraft fan project.
-    Not affiliated with, endorsed by, or connected to Mojang or Microsoft.
+    Exploration. Survival. Discovery.
   </p>
-  <p><a href="./index.html">Home</a> | <a href="./library.html">Library</a> | <a href="./about.html">About Us</a></p>
+
+  <p>
+    BlockQuest Guides is an unofficial fan-made project.
+    Not affiliated with, endorsed by, or sponsored by Mojang
+    or Microsoft.
+  </p>
+
+  <p>
+    Minecraft is a trademark of Mojang AB.
+  </p>
 </footer>
 
 <script>
-const categoryGroups = [
+
+let allGuides = [];
+let currentFeedback = "";
+
+const categories = [
   {
-    name: "Exploration",
-    ids: ["001", "002", "003", "004", "005"]
+    name: "exploration",
+    start: 1,
+    end: 5,
+    container: "explorationGuides"
   },
   {
-    name: "Building",
-    ids: ["006", "007", "008", "009", "010"]
+    name: "building",
+    start: 6,
+    end: 10,
+    container: "buildingGuides"
   },
   {
-    name: "Inventory Organization",
-    ids: ["011", "012"]
+    name: "organization",
+    start: 11,
+    end: 12,
+    container: "organizationGuides"
   }
 ];
 
-let allGuides = [];
+function normalizeId(id) {
+  return String(id).padStart(3, "0");
+}
 
-const libraryContent = document.getElementById("libraryContent");
-const searchInput = document.getElementById("searchInput");
+function guideNumber(id) {
+  return parseInt(id, 10);
+}
 
 function getGuideText(guide) {
   let text = [
     guide.title || "",
-    guide.subtitle || "",
-    guide.id || ""
-  ].join(" ");
+    guide.subtitle || ""
+  ];
 
   if (guide.sections) {
     guide.sections.forEach(section => {
-      text += " " + (section.heading || "");
+      text.push(section.heading || "");
 
       if (section.items) {
-        text += " " + section.items.join(" ");
-      }
-
-      if (section.content) {
-        text += " " + section.content;
+        text.push(section.items.join(" "));
       }
     });
   }
 
-  return text.toLowerCase();
+  return text.join(" ").toLowerCase();
 }
 
-function renderGuides(searchTerm = "") {
-  libraryContent.innerHTML = "";
+function createGuideCard(guide) {
+  const id = normalizeId(guide.id);
 
-  const term = searchTerm.toLowerCase().trim();
+  const card = document.createElement("article");
+  card.className = "guide-card";
+  card.dataset.search = getGuideText(guide);
 
-  categoryGroups.forEach(group => {
-    const matchingGuides = allGuides.filter(guide =>
-      group.ids.includes(String(guide.id).padStart(3, "0")) &&
-      getGuideText(guide).includes(term)
-    );
+  card.innerHTML = `
+    <span class="guide-number">GUIDE ${id}</span>
 
-    if (matchingGuides.length === 0) return;
+    <h3>${escapeHTML(guide.title || "Untitled Guide")}</h3>
 
-    const section = document.createElement("section");
-    section.className = "category";
+    <p>${escapeHTML(guide.subtitle || "Explore this guide.")}</p>
 
-    const heading = document.createElement("h2");
-    heading.textContent = group.name;
-    section.appendChild(heading);
+    <div class="card-actions">
+      <a class="button button-green"
+         href="./read.html?id=${id}">
+         Read Online
+      </a>
 
-    const grid = document.createElement("div");
-    grid.className = "guides-grid";
+      <a class="button button-dark"
+         href="./pdfs/guide-${id}.pdf"
+         download>
+         Download PDF
+      </a>
+    </div>
+  `;
 
-    matchingGuides.forEach(guide => {
-      const card = document.createElement("article");
-      card.className = "guide-card";
+  return card;
+}
 
-      const number = document.createElement("div");
-      number.className = "guide-number";
-      number.textContent = "GUIDE " + String(guide.id).padStart(3, "0");
+function escapeHTML(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
 
-      const title = document.createElement("h3");
-      title.textContent = guide.title || "Untitled Guide";
+function displayGuides(guides) {
+  categories.forEach(category => {
+    const container = document.getElementById(category.container);
+    container.innerHTML = "";
 
-      const subtitle = document.createElement("p");
-      subtitle.textContent = guide.subtitle || "";
+    guides
+      .filter(guide => {
+        const number = guideNumber(guide.id);
 
-      const buttons = document.createElement("div");
-      buttons.className = "guide-buttons";
-
-      const readButton = document.createElement("a");
-      readButton.className = "btn";
-      readButton.href = "./read.html?id=" + encodeURIComponent(guide.id);
-      readButton.textContent = "Read on Website";
-
-      const downloadButton = document.createElement("a");
-      downloadButton.className = "btn btn-secondary";
-      downloadButton.href = "./pdfs/guide-" +
-        String(guide.id).padStart(3, "0") + ".pdf";
-      downloadButton.download = "";
-      downloadButton.textContent = "Download PDF";
-
-      buttons.appendChild(readButton);
-      buttons.appendChild(downloadButton);
-
-      const feedback = document.createElement("div");
-      feedback.className = "feedback";
-
-      const feedbackText = document.createElement("p");
-      feedbackText.textContent = "Was this guide helpful?";
-
-      const feedbackButtons = document.createElement("div");
-      feedbackButtons.className = "feedback-buttons";
-
-      const yesButton = document.createElement("button");
-      yesButton.textContent = "Yes";
-
-      const noButton = document.createElement("button");
-      noButton.textContent = "No";
-
-      const feedbackForm = document.createElement("div");
-      feedbackForm.className = "feedback-form";
-
-      const textarea = document.createElement("textarea");
-      textarea.placeholder = "Tell us more about your feedback...";
-
-      const submitButton = document.createElement("button");
-      submitButton.className = "btn";
-      submitButton.textContent = "Submit Feedback";
-
-      const feedbackMessage = document.createElement("p");
-      feedbackMessage.className = "feedback-message";
-      feedbackMessage.textContent = "Thank you for your feedback!";
-
-      function showFeedbackForm(answer) {
-        feedbackForm.style.display = "block";
-        textarea.dataset.answer = answer;
-        feedbackMessage.style.display = "none";
-      }
-
-      yesButton.addEventListener("click", () => showFeedbackForm("Yes"));
-      noButton.addEventListener("click", () => showFeedbackForm("No"));
-
-      submitButton.addEventListener("click", () => {
-        const feedbackData = {
-          guideId: String(guide.id),
-          guideTitle: guide.title || "",
-          answer: textarea.dataset.answer || "",
-          comment: textarea.value,
-          date: new Date().toISOString()
-        };
-
-        try {
-          const existingFeedback = JSON.parse(
-            localStorage.getItem("blockquest-feedback") || "[]"
-          );
-
-          existingFeedback.push(feedbackData);
-
-          localStorage.setItem(
-            "blockquest-feedback",
-            JSON.stringify(existingFeedback)
-          );
-        } catch (error) {
-          console.log("Feedback could not be saved locally.", error);
-        }
-
-        feedbackForm.style.display = "none";
-        feedbackMessage.style.display = "block";
+        return number >= category.start &&
+               number <= category.end;
+      })
+      .sort((a, b) => guideNumber(a.id) - guideNumber(b.id))
+      .forEach(guide => {
+        container.appendChild(createGuideCard(guide));
       });
-
-      feedbackButtons.appendChild(yesButton);
-      feedbackButtons.appendChild(noButton);
-
-      feedbackForm.appendChild(textarea);
-      feedbackForm.appendChild(submitButton);
-
-      feedback.appendChild(feedbackText);
-      feedback.appendChild(feedbackButtons);
-      feedback.appendChild(feedbackForm);
-      feedback.appendChild(feedbackMessage);
-
-      card.appendChild(number);
-      card.appendChild(title);
-      card.appendChild(subtitle);
-      card.appendChild(buttons);
-      card.appendChild(feedback);
-
-      grid.appendChild(card);
-    });
-
-    section.appendChild(grid);
-    libraryContent.appendChild(section);
   });
-
-  if (libraryContent.innerHTML === "") {
-    libraryContent.innerHTML =
-      "<p>No guides found. Try a different search.</p>";
-  }
 }
 
-function setFeaturedGuide(guide) {
-  if (!guide) return;
+function setupFeatured(guides) {
+  const guide = guides.find(g => normalizeId(g.id) === "006");
+
+  if (!guide) {
+    document.getElementById("featuredTitle").textContent =
+      "Explore Our Guides";
+
+    document.getElementById("featuredSubtitle").textContent =
+      "Browse our complete collection of guides.";
+
+    document.getElementById("featuredRead").href =
+      "./library.html";
+
+    document.getElementById("featuredDownload").style.display =
+      "none";
+
+    return;
+  }
+
+  const id = normalizeId(guide.id);
 
   document.getElementById("featuredTitle").textContent =
     guide.title || "Featured Guide";
 
   document.getElementById("featuredSubtitle").textContent =
-    guide.subtitle || "";
+    guide.subtitle || "Explore our featured guide.";
 
   document.getElementById("featuredRead").href =
-    "./read.html?id=" + encodeURIComponent(guide.id);
+    "./read.html?id=" + id;
 
   document.getElementById("featuredDownload").href =
-    "./pdfs/guide-" + String(guide.id).padStart(3, "0") + ".pdf";
+    "./pdfs/guide-" + id + ".pdf";
 }
 
-fetch("./guides.json")
-  .then(response => {
+function setupSearch() {
+  const search = document.getElementById("guideSearch");
+
+  search.addEventListener("input", function() {
+    const query = search.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    document.querySelectorAll(".guide-card").forEach(card => {
+      const matches = card.dataset.search.includes(query);
+
+      card.style.display = matches ? "flex" : "none";
+
+      if (matches) visibleCount++;
+    });
+
+    categories.forEach(category => {
+      const section = document.getElementById(category.name);
+      const cards = section.querySelectorAll(".guide-card");
+
+      const hasVisible = Array.from(cards).some(card =>
+        card.style.display !== "none"
+      );
+
+      section.style.display = hasVisible ? "block" : "none";
+    });
+
+    document.getElementById("featuredGuide").style.display =
+      query === "" ? "block" : "none";
+
+    document.getElementById("noResults").style.display =
+      visibleCount === 0 ? "block" : "none";
+  });
+}
+
+async function loadGuides() {
+  try {
+    const response = await fetch("./guides.json");
+
     if (!response.ok) {
-      throw new Error("Failed to load guides.json");
+      throw new Error("Guides could not be loaded.");
     }
 
-    return response.json();
-  })
-  .then(guides => {
+    const guides = await response.json();
+
     allGuides = guides;
 
-    // Featured Guide: Guide 006
-    const featuredGuide = allGuides.find(
-      guide => String(guide.id).padStart(3, "0") === "006"
+    displayGuides(allGuides);
+    setupFeatured(allGuides);
+    setupSearch();
+
+  } catch (error) {
+    document.getElementById("guide-categories").innerHTML = `
+      <div class="no-results" style="display:block">
+        <h3>The guide library could not load.</h3>
+        <p>Please refresh the page or try again later.</p>
+      </div>
+    `;
+
+    console.error(error);
+  }
+}
+
+/* FEEDBACK */
+
+function openFeedback(answer) {
+  currentFeedback = answer;
+
+  const form = document.getElementById("feedbackForm");
+
+  form.style.display = "block";
+
+  document.getElementById("feedbackPrompt").textContent =
+    answer === "yes"
+      ? "Awesome! What did you like, or what could we improve?"
+      : "We're sorry! Tell us what could be better.";
+
+  document.getElementById("feedbackText").value = "";
+
+  document.getElementById("feedbackMessage").style.display =
+    "none";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function submitFeedback() {
+  const message = document.getElementById("feedbackText").value.trim();
+
+  const feedback = {
+    answer: currentFeedback,
+    message: message,
+    date: new Date().toISOString()
+  };
+
+  try {
+    const existing = JSON.parse(
+      localStorage.getItem("blockquest-feedback") || "[]"
     );
 
-    setFeaturedGuide(featuredGuide);
+    existing.push(feedback);
 
-    renderGuides();
+    localStorage.setItem(
+      "blockquest-feedback",
+      JSON.stringify(existing)
+    );
 
-    searchInput.addEventListener("input", () => {
-      renderGuides(searchInput.value);
-    });
-  })
-  .catch(error => {
-    console.error(error);
-    libraryContent.innerHTML = "";
-    document.getElementById("errorMessage").classList.remove("hidden");
-    document.getElementById("featuredTitle").textContent =
-      "Featured guide unavailable";
-  });
+  } catch (error) {
+    console.error("Feedback could not be saved.", error);
+  }
+
+  document.getElementById("feedbackForm").style.display = "none";
+
+  document.getElementById("feedbackMessage").style.display =
+    "block";
+}
+
+loadGuides();
+
 </script>
 
 </body>
