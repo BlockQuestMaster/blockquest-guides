@@ -18,8 +18,7 @@ body {
 }
 
 header {
-  background:
-    linear-gradient(90deg, #102b13, #061109, #102b13);
+  background: linear-gradient(90deg, #102b13, #061109, #102b13);
   border-bottom: 4px solid #4c9b35;
   padding: 15px 25px;
 }
@@ -100,28 +99,16 @@ main {
 
 .feature-art {
   min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 110px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 15, 7, 0.05),
-      rgba(5, 15, 7, 0.5)
-    ),
-    linear-gradient(135deg, #8acb56, #315f35, #132a19);
   position: relative;
+  overflow: hidden;
 }
 
-.feature-art::after {
-  content: "BLOCKQUEST";
-  position: absolute;
-  bottom: 20px;
-  color: rgba(255,255,255,0.15);
-  font-size: 35px;
-  font-weight: 900;
-  letter-spacing: 4px;
+.feature-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  display: block;
 }
 
 .feature-content {
@@ -129,6 +116,8 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  background:
+    linear-gradient(135deg, #102416, #061109);
 }
 
 .feature-label {
@@ -392,6 +381,8 @@ main {
   font-weight: bold;
 }
 
+/* NO RESULTS */
+
 .no-results {
   display: none;
   text-align: center;
@@ -404,8 +395,7 @@ main {
 footer {
   margin-top: 40px;
   border-top: 4px solid #579c45;
-  background:
-    linear-gradient(180deg, #142d18, #061109);
+  background: linear-gradient(180deg, #142d18, #061109);
   text-align: center;
   padding: 30px 20px;
 }
@@ -440,6 +430,7 @@ footer small {
 /* MOBILE */
 
 @media (max-width: 900px) {
+
   .categories {
     grid-template-columns: 1fr;
   }
@@ -452,12 +443,18 @@ footer small {
     min-height: 220px;
   }
 
+  .feature-art img {
+    min-height: 220px;
+  }
+
   .feature-content {
     padding: 25px;
   }
+
 }
 
 @media (max-width: 600px) {
+
   header {
     padding: 15px;
   }
@@ -490,6 +487,7 @@ footer small {
   .library-title h2 {
     font-size: 30px;
   }
+
 }
 </style>
 </head>
@@ -500,6 +498,7 @@ footer small {
   <div class="header-inner">
 
     <div class="brand">
+
       <img
         class="logo"
         src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
@@ -510,6 +509,7 @@ footer small {
         <h1>BLOCKQUEST GUIDES</h1>
         <p>Exploration. Survival. Discovery.</p>
       </div>
+
     </div>
 
     <nav>
@@ -527,8 +527,13 @@ footer small {
 
   <section class="featured">
 
-    <div class="feature-art" aria-label="Minecraft-style castle illustration">
-      🏰
+    <div class="feature-art">
+
+      <img
+        src="./featured-castle.png"
+        alt="Minecraft-inspired castle at sunset"
+      >
+
     </div>
 
     <div class="feature-content">
@@ -537,7 +542,9 @@ footer small {
         ★ FEATURED GUIDE
       </div>
 
-      <h2 id="featured-title">Discover Your Next Adventure</h2>
+      <h2 id="featured-title">
+        Discover Your Next Adventure
+      </h2>
 
       <p id="featured-description">
         Explore our guides and discover helpful tips,
@@ -571,12 +578,14 @@ footer small {
   </section>
 
   <div class="search-box">
+
     <input
       type="search"
       id="search"
       placeholder="🔎  Search guides..."
       aria-label="Search guides"
     >
+
   </div>
 
   <section class="categories">
@@ -606,7 +615,9 @@ footer small {
 
 <footer>
 
-  <div class="footer-title">BLOCKQUEST GUIDES</div>
+  <div class="footer-title">
+    BLOCKQUEST GUIDES
+  </div>
 
   <p><em>Exploration. Survival. Discovery.</em></p>
 
@@ -638,12 +649,6 @@ const categoryContainers = {
   organization: document.getElementById("organization")
 };
 
-const categoryNames = {
-  exploration: "Exploration",
-  building: "Building",
-  organization: "Inventory Organization"
-};
-
 let allGuides = [];
 
 function escapeHTML(value) {
@@ -657,6 +662,7 @@ function escapeHTML(value) {
 }
 
 function getCategory(id) {
+
   const number = parseInt(id, 10);
 
   if (number >= 1 && number <= 5) {
@@ -675,6 +681,7 @@ function getCategory(id) {
 }
 
 function getGuideText(guide) {
+
   let text = [
     guide.title,
     guide.subtitle,
@@ -682,13 +689,17 @@ function getGuideText(guide) {
   ].join(" ");
 
   if (guide.sections) {
+
     guide.sections.forEach(section => {
+
       text += " " + section.heading;
 
       if (section.items) {
         text += " " + section.items.join(" ");
       }
+
     });
+
   }
 
   return text;
@@ -803,11 +814,15 @@ function createGuide(guide) {
     let savedFeedback = [];
 
     try {
+
       savedFeedback = JSON.parse(
         localStorage.getItem("blockquest-feedback") || "[]"
       );
+
     } catch {
+
       savedFeedback = [];
+
     }
 
     savedFeedback.push(feedback);
@@ -849,13 +864,17 @@ function setFeaturedGuide() {
 /* LOAD GUIDES */
 
 fetch("./guides.json")
+
   .then(response => {
+
     if (!response.ok) {
       throw new Error("Guides file could not be loaded.");
     }
 
     return response.json();
+
   })
+
   .then(guides => {
 
     allGuides = guides;
@@ -873,6 +892,7 @@ fetch("./guides.json")
     applySearch();
 
   })
+
   .catch(error => {
 
     document.querySelector(".categories").innerHTML = `
