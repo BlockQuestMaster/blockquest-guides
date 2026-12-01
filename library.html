@@ -89,11 +89,11 @@ main {
   padding: 25px;
 }
 
-/* HERO */
+/* HERO BANNER */
 
 .hero {
   position: relative;
-  min-height: 400px;
+  width: 100%;
   overflow: hidden;
   border: 1px solid #4a5548;
   border-radius: 16px;
@@ -102,63 +102,10 @@ main {
 }
 
 .hero-image {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg,
-      rgba(8,15,10,.95),
-      rgba(8,15,10,.76) 45%,
-      rgba(8,15,10,.2)),
-    linear-gradient(0deg,
-      rgba(8,15,10,.45),
-      transparent 70%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 50px;
-  max-width: 700px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-weight: bold;
-  letter-spacing: 3px;
-  font-size: 13px;
-  text-transform: uppercase;
-}
-
-.hero h2 {
-  font-size: clamp(32px, 5vw, 54px);
-  margin: 15px 0;
-  line-height: 1.1;
-}
-
-.hero p {
-  color: #e1e6dd;
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 550px;
-}
-
-.hero-button {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 15px 25px;
-  background: var(--green);
-  color: #142016;
-  font-weight: bold;
-  border-radius: 8px;
+  height: auto;
+  object-fit: contain;
 }
 
 /* INTRO */
@@ -435,11 +382,7 @@ footer a {
   }
 
   .hero {
-    min-height: 350px;
-  }
-
-  .hero-content {
-    padding: 30px 22px;
+    border-radius: 10px;
   }
 
   .featured {
@@ -482,31 +425,14 @@ footer a {
 
 <main>
 
-  <!-- HERO BANNER -->
+  <!-- NEW IMAGE-ONLY HERO BANNER -->
 
   <section class="hero">
     <img
       class="hero-image"
-      src="./guide-library-background.png"
-      alt="Minecraft-inspired Guide Library landscape"
+      src="./guide-library-background.png.png"
+      alt="BlockQuest Guide Library - Choose Your Next Adventure"
     >
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <span class="eyebrow">Your Adventure Starts Here</span>
-
-      <h2>Explore the World.<br>Master Your Craft.</h2>
-
-      <p>
-        Discover helpful guides for exploration, building,
-        organization, and your next great Minecraft adventure.
-      </p>
-
-      <a href="#guide-categories" class="hero-button">
-        Explore the Guides
-      </a>
-    </div>
   </section>
 
   <!-- INTRO -->
@@ -759,7 +685,7 @@ function escapeHTML(text) {
     .replaceAll("'", "&#039;");
 }
 
-/* CHECK THE GUIDE DATA */
+/* VALIDATE GUIDE DATA */
 
 function validateGuides(guides) {
   if (!Array.isArray(guides)) {
@@ -856,7 +782,7 @@ function createGuideCard(guide, displayedNumber) {
   return card;
 }
 
-/* DISPLAY ALL CATEGORIES */
+/* DISPLAY CATEGORIES */
 
 function displayGuides(guides) {
   categories.forEach(category => {
@@ -874,7 +800,6 @@ function displayGuides(guides) {
       .sort((a, b) => guideNumber(a.id) - guideNumber(b.id));
 
     categoryGuides.forEach((guide, index) => {
-      // Restart displayed numbering at 001 in each category.
       const displayedNumber = index + 1;
 
       container.appendChild(
@@ -962,7 +887,7 @@ function setupSearch() {
   });
 }
 
-/* SHOW A LOADING ERROR */
+/* LOADING ERROR */
 
 function showLoadError(message) {
   const categoryArea = document.getElementById("guide-categories");
@@ -981,7 +906,7 @@ function showLoadError(message) {
   console.error("BlockQuest guide library error:", message);
 }
 
-/* LOAD GUIDES.JSON */
+/* LOAD GUIDES */
 
 async function loadGuides() {
   try {
