@@ -685,8 +685,13 @@ let allGuides = [];
 let currentFeedback = "";
 
 /*
-  The start and end values use permanent guide IDs.
-  The displayed numbers restart at 001 in every category.
+  Permanent guide IDs:
+  Exploration: 001-005
+  Building: 006-010
+  Inventory Organization: 011-012
+  Creative Mode: 013-015
+
+  Displayed numbers restart at 001 in each category.
 */
 
 const categories = [
@@ -754,6 +759,65 @@ function escapeHTML(text) {
     .replaceAll("'", "&#039;");
 }
 
+/* CHECK THE GUIDE DATA */
+
+function validateGuides(guides) {
+  if (!Array.isArray(guides)) {
+    throw new Error("guides.json must contain a JSON array.");
+  }
+
+  const requiredIds = Array.from(
+    { length: 15 },
+    (_, index) => String(index + 1).padStart(3, "0")
+  );
+
+  const foundIds = new Set();
+
+  guides.forEach(guide => {
+    if (!guide || typeof guide !== "object") {
+      throw new Error("One of the guide entries is invalid.");
+    }
+
+    const id = normalizeId(guide.id);
+
+    if (!guide.id || !/^\d{3}$/.test(id)) {
+      throw new Error("A guide has a missing or invalid ID.");
+    }
+
+    if (foundIds.has(id)) {
+      throw new Error("Duplicate guide ID found: " + id);
+    }
+
+    foundIds.add(id);
+
+    if (!guide.title || !guide.category) {
+      throw new Error("Guide " + id + " is missing its title or category.");
+    }
+
+    if (!Array.isArray(guide.sections)) {
+      throw new Error("Guide " + id + " is missing its sections.");
+    }
+  });
+
+  const missingIds = requiredIds.filter(id => !foundIds.has(id));
+
+  if (missingIds.length > 0) {
+    throw new Error(
+      "Missing guide IDs: " + missingIds.join(", ")
+    );
+  }
+
+  if (guides.length !== 15) {
+    throw new Error(
+      "Expected 15 guides, but found " + guides.length + "."
+    );
+  }
+
+  return true;
+}
+
+/* CREATE GUIDE CARDS */
+
 function createGuideCard(guide, displayedNumber) {
   const actualId = normalizeId(guide.id);
   const displayId = normalizeId(displayedNumber);
@@ -792,6 +856,8 @@ function createGuideCard(guide, displayedNumber) {
   return card;
 }
 
+/* DISPLAY ALL CATEGORIES */
+
 function displayGuides(guides) {
   categories.forEach(category => {
     const container = document.getElementById(category.container);
@@ -808,7 +874,7 @@ function displayGuides(guides) {
       .sort((a, b) => guideNumber(a.id) - guideNumber(b.id));
 
     categoryGuides.forEach((guide, index) => {
-      // Display numbering starts over at 001 in every category.
+      // Restart displayed numbering at 001 in each category.
       const displayedNumber = index + 1;
 
       container.appendChild(
@@ -817,6 +883,8 @@ function displayGuides(guides) {
     });
   });
 }
+
+/* FEATURED GUIDE */
 
 function setupFeatured(guides) {
   const guide = guides.find(
@@ -853,6 +921,8 @@ function setupFeatured(guides) {
   document.getElementById("featuredDownload").href =
     "./pdfs/guide-" + id + ".pdf";
 }
+
+/* SEARCH */
 
 function setupSearch() {
   const search = document.getElementById("guideSearch");
@@ -892,19 +962,43 @@ function setupSearch() {
   });
 }
 
+/* SHOW A LOADING ERROR */
+
+function showLoadError(message) {
+  const categoryArea = document.getElementById("guide-categories");
+
+  categoryArea.innerHTML = `
+    <div class="no-results" style="display:block">
+      <h3>The guide library could not load.</h3>
+      <p>${escapeHTML(message)}</p>
+      <p>
+        Check that guides.json is saved in the same main
+        folder as library.html.
+      </p>
+    </div>
+  `;
+
+  console.error("BlockQuest guide library error:", message);
+}
+
+/* LOAD GUIDES.JSON */
+
 async function loadGuides() {
   try {
-    const response = await fetch("./guides.json");
+    const response = await fetch("./guides.json", {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
-      throw new Error("Guides could not be loaded.");
+      throw new Error(
+        "Could not find guides.json. Server response: " +
+        response.status
+      );
     }
 
     const guides = await response.json();
 
-    if (!Array.isArray(guides)) {
-      throw new Error("guides.json must contain a JSON array.");
-    }
+    validateGuides(guides);
 
     allGuides = guides;
 
@@ -912,15 +1006,14 @@ async function loadGuides() {
     setupFeatured(allGuides);
     setupSearch();
 
-  } catch (error) {
-    document.getElementById("guide-categories").innerHTML = `
-      <div class="no-results" style="display:block">
-        <h3>The guide library could not load.</h3>
-        <p>Please check guides.json and refresh the page.</p>
-      </div>
-    `;
+    console.log(
+      "BlockQuest successfully loaded " +
+      allGuides.length +
+      " guides."
+    );
 
-    console.error(error);
+  } catch (error) {
+    showLoadError(error.message);
   }
 }
 
