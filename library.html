@@ -522,7 +522,7 @@ footer a:hover {
 
       <p>
         Discover helpful guides for exploration, building,
-        organization, and your next great Minecraft adventure.
+        organization, Creative Mode, and your next great Minecraft adventure.
       </p>
 
       <a href="#guide-categories" class="hero-button">
@@ -538,7 +538,7 @@ footer a:hover {
     <h2>Guide Library</h2>
 
     <p>
-      Find your next adventure, improve your builds,
+      Find your next adventure, improve your builds, explore Creative Mode,
       and make your world even better.
     </p>
   </section>
@@ -632,6 +632,21 @@ footer a:hover {
       </div>
 
       <div class="guide-grid" id="organizationGuides"></div>
+
+    </section>
+
+    <section class="category" id="creative">
+
+      <div class="category-heading">
+        <span class="category-icon">🎨</span>
+
+        <div>
+          <h2>Creative Mode</h2>
+          <p>Learn creative tools, build amazing structures, and design your own worlds.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid" id="creativeGuides"></div>
 
     </section>
 
@@ -739,6 +754,13 @@ const categories = [
     end: 12,
     displayStart: 1,
     container: "organizationGuides"
+  },
+  {
+    name: "creative",
+    start: 13,
+    end: 15,
+    displayStart: 1,
+    container: "creativeGuides"
   }
 ];
 
