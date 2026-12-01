@@ -10,17 +10,26 @@
     box-sizing: border-box;
 }
 
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f1f5f2;
+    --muted: #b9c1b9;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #101810;
-    color: #e8f5e9;
+    background: var(--dark);
+    color: var(--text);
 }
 
 header {
-    background: #1b3321;
+    background: #202923;
     padding: 20px;
-    border-bottom: 2px solid #4caf50;
+    border-bottom: 2px solid var(--gold);
 }
 
 .header-content {
@@ -39,36 +48,37 @@ header {
 
 header h1 {
     margin: 0;
-    color: #76ff03;
+    color: var(--gold);
     letter-spacing: 2px;
 }
 
 nav {
-    background: #263d29;
+    background: #202923;
     padding: 15px;
     text-align: center;
+    border-bottom: 1px solid #354239;
 }
 
 nav a {
-    color: #e8f5e9;
+    color: var(--text);
     text-decoration: none;
     margin: 0 18px;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #76ff03;
+    color: var(--green);
 }
 
 .hero {
     text-align: center;
     padding: 70px 20px;
-    background: linear-gradient(135deg, #172719, #28452c);
+    background: linear-gradient(135deg, #111814, #202923);
 }
 
 .hero h2 {
     font-size: 38px;
-    color: #76ff03;
+    color: var(--gold);
 }
 
 .hero p {
@@ -76,21 +86,24 @@ nav a:hover {
     max-width: 750px;
     margin: 20px auto;
     line-height: 1.7;
+    color: var(--muted);
 }
 
 .button {
     display: inline-block;
     padding: 14px 25px;
-    background: #4caf50;
-    color: white;
+    background: var(--green);
+    color: #111814;
     text-decoration: none;
     font-weight: bold;
     border-radius: 6px;
     margin-top: 15px;
+    transition: 0.2s;
 }
 
 .button:hover {
-    background: #66bb6a;
+    background: var(--gold);
+    transform: translateY(-2px);
 }
 
 section {
@@ -100,7 +113,7 @@ section {
 }
 
 section h2 {
-    color: #76ff03;
+    color: var(--gold);
     text-align: center;
     margin-bottom: 30px;
 }
@@ -112,37 +125,116 @@ section h2 {
 }
 
 .card {
-    background: #1b2b1d;
+    background: var(--panel);
     padding: 25px;
-    border: 1px solid #355a39;
+    border: 1px solid #354239;
     border-radius: 10px;
     text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
 }
 
 .card h3 {
-    color: #a5d6a7;
+    color: var(--green);
 }
 
 .card p {
     line-height: 1.6;
+    color: var(--muted);
 }
 
 .featured {
-    background: #172719;
-    border-radius: 10px;
+    background: #151e18;
+    border-top: 1px solid #354239;
+    border-bottom: 1px solid #354239;
+    max-width: 100%;
+}
+
+.featured .grid {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.featured > h2 {
+    margin-top: 0;
+}
+
+.featured > div:last-child {
+    margin-top: 20px;
+}
+
+/* GUIDE OF THE DAY */
+
+.daily-section {
+    padding: 50px 20px;
+}
+
+.daily-section h2 {
+    margin-bottom: 12px;
+}
+
+.daily-intro {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 auto 25px;
+    max-width: 700px;
+}
+
+.daily-card {
+    max-width: 750px;
+    margin: auto;
+    background: linear-gradient(145deg, #202923, #172019);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.daily-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.daily-card h3 {
+    font-size: 29px;
+    color: var(--green);
+    margin: 15px 0;
+}
+
+.daily-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.daily-card .button {
+    margin-top: 25px;
+}
+
+.daily-loading {
+    color: var(--muted);
 }
 
 footer {
-    background: #0b120b;
-    border-top: 2px solid #4caf50;
+    background: #202923;
+    border-top: 2px solid var(--gold);
     text-align: center;
     padding: 30px 20px;
     margin-top: 40px;
-    color: #b7c9b7;
+    color: var(--muted);
 }
 
 footer a {
-    color: #76ff03;
+    color: var(--green);
     text-decoration: none;
 }
 
@@ -167,6 +259,14 @@ footer p {
 
     .hero h2 {
         font-size: 28px;
+    }
+
+    .daily-card {
+        padding: 25px 18px;
+    }
+
+    .daily-card h3 {
+        font-size: 24px;
     }
 }
 </style>
@@ -235,6 +335,30 @@ footer p {
         </div>
 
     </div>
+</section>
+
+<!-- GUIDE OF THE DAY -->
+
+<section class="daily-section">
+
+    <h2>Guide of the Day</h2>
+
+    <p class="daily-intro">
+        Discover a new BlockQuest guide every day!
+    </p>
+
+    <div class="daily-card" id="daily-guide">
+
+        <div class="daily-label">
+            Daily Discovery
+        </div>
+
+        <p class="daily-loading" id="daily-loading">
+            Finding today's guide...
+        </p>
+
+    </div>
+
 </section>
 
 <section class="featured">
@@ -314,6 +438,77 @@ footer p {
         &copy; 2026 BlockQuest Guides. All rights reserved.
     </p>
 </footer>
+
+<script>
+async function loadDailyGuide() {
+
+    const dailyCard = document.getElementById("daily-guide");
+    const loading = document.getElementById("daily-loading");
+
+    try {
+
+        const response = await fetch("./guides.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load guides.");
+        }
+
+        const guides = await response.json();
+
+        if (!guides.length) {
+            throw new Error("No guides found.");
+        }
+
+        // Calculate a consistent guide for each calendar day.
+        const now = new Date();
+
+        const dateKey = now.getFullYear() * 10000
+            + (now.getMonth() + 1) * 100
+            + now.getDate();
+
+        const index = dateKey % guides.length;
+
+        const guide = guides[index];
+
+        if (!guide) {
+            throw new Error("Today's guide could not be selected.");
+        }
+
+        loading.remove();
+
+        const title = document.createElement("h3");
+        title.textContent = guide.title;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = guide.subtitle ||
+            "Explore today's featured guide.";
+
+        const button = document.createElement("a");
+        button.className = "button";
+        button.textContent = "Read Today's Guide";
+        button.href = "./read.html?id=" +
+            encodeURIComponent(guide.id);
+
+        dailyCard.appendChild(title);
+        dailyCard.appendChild(subtitle);
+        dailyCard.appendChild(button);
+
+    } catch (error) {
+
+        loading.textContent =
+            "Today's guide could not load. Please visit the Library instead.";
+
+        const fallback = document.createElement("a");
+        fallback.className = "button";
+        fallback.href = "./library.html";
+        fallback.textContent = "Visit the Library";
+
+        dailyCard.appendChild(fallback);
+    }
+}
+
+loadDailyGuide();
+</script>
 
 </body>
 </html>
