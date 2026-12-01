@@ -26,13 +26,13 @@ body {
 }
 
 header {
-    background: #18231b;
-    border-bottom: 2px solid var(--gold);
+    background: #18221a;
     padding: 15px 25px;
+    border-bottom: 2px solid var(--green);
 }
 
 .header-content {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
     display: flex;
     align-items: center;
@@ -41,146 +41,124 @@ header {
     gap: 15px;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
-
-.brand-text h1 {
-    margin: 0;
-    font-size: 23px;
-    color: var(--gold);
-}
-
-.brand-text p {
-    margin: 5px 0 0;
-    font-size: 12px;
-    color: var(--muted);
+.logo {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
 }
 
 nav {
     display: flex;
-    gap: 18px;
     flex-wrap: wrap;
+    gap: 20px;
 }
 
 nav a {
-    text-decoration: none;
     color: #e8f5e9;
+    text-decoration: none;
     font-weight: bold;
-    transition: color 0.2s;
 }
 
 nav a:hover {
     color: var(--green);
 }
 
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
 .hero {
     text-align: center;
-    margin-bottom: 30px;
+    padding: 60px 20px 35px;
 }
 
-.hero h2 {
+.hero h1 {
     color: var(--gold);
-    font-size: 36px;
+    font-size: 38px;
     margin-bottom: 15px;
 }
 
 .hero p {
     color: var(--muted);
-    line-height: 1.7;
     max-width: 700px;
     margin: auto;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 950px;
+    margin: 20px auto 60px;
+    padding: 20px;
 }
 
 .panel {
     background: var(--panel);
-    border: 1px solid #354438;
-    border-radius: 14px;
     padding: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    border: 1px solid #344239;
+    border-radius: 14px;
 }
 
-.panel h3 {
+.panel h2 {
     color: var(--green);
     margin-top: 0;
 }
 
-.form-container {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    background: white;
-}
-
-.form-container iframe {
-    display: block;
-    width: 100%;
-    height: 1400px;
-    border: none;
-}
-
-.info {
-    margin-top: 25px;
-    padding: 18px;
-    background: #18231b;
-    border-left: 4px solid var(--gold);
-    border-radius: 8px;
+.panel p {
     color: var(--muted);
     line-height: 1.7;
 }
 
+.form-wrapper {
+    margin-top: 25px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.form-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 1450px;
+    border: none;
+    background: white;
+}
+
 footer {
-    margin-top: 50px;
-    padding: 25px;
     text-align: center;
-    border-top: 1px solid #354438;
+    padding: 30px 20px;
+    background: #18221a;
+    border-top: 1px solid #344239;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
-footer a {
-    color: var(--green);
-    text-decoration: none;
-}
-
-footer a:hover {
-    color: var(--gold);
+footer p {
+    margin: 8px 0;
 }
 
 @media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
     .header-content {
-        flex-direction: column;
-        align-items: flex-start;
+        justify-content: center;
+        text-align: center;
     }
 
     nav {
-        gap: 12px;
+        justify-content: center;
     }
 
-    .hero h2 {
-        font-size: 28px;
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        padding: 12px;
     }
 
     .panel {
         padding: 15px;
     }
 
-    .form-container iframe {
-        height: 1600px;
+    .form-wrapper iframe {
+        height: 1650px;
     }
 }
 </style>
@@ -191,62 +169,57 @@ footer a:hover {
 <header>
     <div class="header-content">
 
-        <div class="brand">
-            <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png" alt="BlockQuest Guides Logo">
-
-            <div class="brand-text">
-                <h1>BlockQuest Guides</h1>
-                <p>Exploration. Survival. Discovery.</p>
-            </div>
-        </div>
+        <a href="./index.html">
+            <img
+                src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
+                alt="BlockQuest Guides Logo"
+                class="logo">
+        </a>
 
         <nav>
-            <a href="index.html">Home</a>
-            <a href="library.html">Library</a>
-            <a href="about.html">About</a>
-            <a href="suggest.html">Suggest a Guide</a>
+            <a href="./index.html">Home</a>
+            <a href="./library.html">Library</a>
+            <a href="./about.html">About</a>
+            <a href="./suggest.html">Suggest a Guide</a>
         </nav>
 
     </div>
 </header>
 
+<section class="hero">
+    <h1>Suggest a Guide</h1>
+
+    <p>
+        Have an idea for a Minecraft guide you'd like to see
+        added to BlockQuest Guides? Submit your suggestion
+        below and help grow our guide library!
+    </p>
+</section>
+
 <main class="container">
 
-    <section class="hero">
-        <h2>Suggest a Guide</h2>
+    <section class="panel">
+        <h2>Share Your Idea</h2>
 
         <p>
-            Have an idea for a Minecraft guide you'd love to see?
-            Help shape the BlockQuest Guides library by sharing
-            your ideas with us!
-        </p>
-    </section>
-
-    <section class="panel">
-
-        <h3>Share Your Idea</h3>
-
-        <p style="color:var(--muted); line-height:1.7;">
-            Fill out the form below to suggest a new guide.
-            Your ideas help us decide what guides to create next!
+            Whether it's building, survival, redstone,
+            exploration, or organizing your inventory,
+            we'd love to hear your ideas.
         </p>
 
-        <div class="form-container">
+        <p>
+            Fill out the form below to suggest a future guide.
+        </p>
+
+        <div class="form-wrapper">
 
             <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSezgRk2sKGlkec3vty5BTBFBtP-ruKuePZ8G59vhaJfHjpv_Q/viewform?usp=sharing&amp;ouid=111053704905593928756&amp;embedded=true"
-                title="Suggest a BlockQuest Guide"
-                loading="lazy">
-                Loading form...
+                src="https://docs.google.com/forms/d/e/1FAIpQLSezgRk2sKGlkec3vty5BTBFBtP-ruKuePZ8G59vhaJfHjpv_Q/viewform?embedded=true"
+                loading="lazy"
+                title="Suggest a BlockQuest Guide">
+                Loading…
             </iframe>
 
-        </div>
-
-        <div class="info">
-            <strong>Looking for inspiration?</strong><br>
-            You can suggest building tutorials, exploration tips,
-            survival strategies, inventory organization ideas,
-            redstone projects, or anything else related to Minecraft!
         </div>
 
     </section>
@@ -254,22 +227,13 @@ footer a:hover {
 </main>
 
 <footer>
-
+    <p><strong>BlockQuest Guides</strong></p>
+    <p>Exploration. Survival. Discovery.</p>
+    <p>© 2026 BlockQuest Guides</p>
     <p>
-        &copy; 2026 BlockQuest Guides.
-        An unofficial Minecraft fan project.
+        BlockQuest Guides is an unofficial Minecraft fan project
+        and is not affiliated with Mojang or Microsoft.
     </p>
-
-    <p>
-        Not affiliated with Mojang or Microsoft.
-    </p>
-
-    <p>
-        <a href="index.html">Home</a> |
-        <a href="library.html">Guide Library</a> |
-        <a href="about.html">About</a>
-    </p>
-
 </footer>
 
 </body>
