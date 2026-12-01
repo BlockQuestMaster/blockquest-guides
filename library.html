@@ -6,9 +6,7 @@
 <title>Guide Library | BlockQuest Guides</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   --green: #69c34a;
@@ -26,10 +24,7 @@ body {
   color: var(--text);
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+a { text-decoration: none; color: inherit; }
 
 header {
   background: #121a15;
@@ -79,9 +74,7 @@ nav a {
   transition: color .2s;
 }
 
-nav a:hover {
-  color: var(--green);
-}
+nav a:hover { color: var(--green); }
 
 main {
   width: 100%;
@@ -343,9 +336,7 @@ main {
   color: #142016;
 }
 
-.button-green:hover {
-  background: #8cdd6d;
-}
+.button-green:hover { background: #8cdd6d; }
 
 .button-dark {
   background: #39463c;
@@ -353,18 +344,14 @@ main {
   border: 1px solid #556456;
 }
 
-.button-dark:hover {
-  background: #4a594c;
-}
+.button-dark:hover { background: #4a594c; }
 
 .button-gold {
   background: var(--gold);
   color: #211b0d;
 }
 
-.button-gold:hover {
-  background: #f1cc79;
-}
+.button-gold:hover { background: #f1cc79; }
 
 .no-results {
   display: none;
@@ -388,9 +375,7 @@ main {
   text-align: center;
 }
 
-.feedback h2 {
-  margin-top: 0;
-}
+.feedback h2 { margin-top: 0; }
 
 .feedback p {
   color: var(--muted);
@@ -425,9 +410,7 @@ main {
   resize: vertical;
 }
 
-.feedback-form button {
-  margin-top: 12px;
-}
+.feedback-form button { margin-top: 12px; }
 
 .feedback-message {
   display: none;
@@ -448,9 +431,7 @@ footer {
   line-height: 1.7;
 }
 
-footer strong {
-  color: var(--gold);
-}
+footer strong { color: var(--gold); }
 
 /* MOBILE */
 
@@ -460,25 +441,15 @@ footer strong {
     text-align: center;
   }
 
-  .brand {
-    justify-content: center;
-  }
+  .brand { justify-content: center; }
 
-  nav {
-    justify-content: center;
-  }
+  nav { justify-content: center; }
 
-  main {
-    padding: 15px;
-  }
+  main { padding: 15px; }
 
-  .hero {
-    min-height: 350px;
-  }
+  .hero { min-height: 350px; }
 
-  .hero-content {
-    padding: 30px 22px;
-  }
+  .hero-content { padding: 30px 22px; }
 
   .hero-overlay {
     background: linear-gradient(
@@ -488,17 +459,11 @@ footer strong {
     );
   }
 
-  .featured {
-    padding: 22px;
-  }
+  .featured { padding: 22px; }
 
-  .page-intro h2 {
-    font-size: 29px;
-  }
+  .page-intro h2 { font-size: 29px; }
 
-  .category-heading h2 {
-    font-size: 23px;
-  }
+  .category-heading h2 { font-size: 23px; }
 }
 </style>
 </head>
@@ -507,8 +472,6 @@ footer strong {
 
 <header>
   <div class="brand">
-
-    <!-- CORRECTED LOGO IMAGE PATH -->
     <img
       src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
       alt="BlockQuest Guides Logo"
@@ -740,18 +703,21 @@ const categories = [
     name: "exploration",
     start: 1,
     end: 5,
+    displayStart: 1,
     container: "explorationGuides"
   },
   {
     name: "building",
     start: 6,
     end: 10,
+    displayStart: 1,
     container: "buildingGuides"
   },
   {
     name: "organization",
     start: 11,
     end: 12,
+    displayStart: 1,
     container: "organizationGuides"
   }
 ];
@@ -792,8 +758,13 @@ function escapeHTML(text) {
     .replaceAll("'", "&#039;");
 }
 
-function createGuideCard(guide) {
-  const id = normalizeId(guide.id);
+function createGuideCard(guide, displayedNumber) {
+
+  // ACTUAL ID is used for links and PDFs.
+  const actualId = normalizeId(guide.id);
+
+  // DISPLAY NUMBER is used only for the card's label.
+  const displayId = normalizeId(displayedNumber);
 
   const card = document.createElement("article");
 
@@ -801,7 +772,7 @@ function createGuideCard(guide) {
   card.dataset.search = getGuideText(guide);
 
   card.innerHTML = `
-    <span class="guide-number">GUIDE ${id}</span>
+    <span class="guide-number">GUIDE ${displayId}</span>
 
     <h3>${escapeHTML(guide.title || "Untitled Guide")}</h3>
 
@@ -810,12 +781,12 @@ function createGuideCard(guide) {
     <div class="card-actions">
 
       <a class="button button-green"
-         href="./read.html?id=${id}">
+         href="./read.html?id=${actualId}">
          Read Online
       </a>
 
       <a class="button button-dark"
-         href="./pdfs/guide-${id}.pdf"
+         href="./pdfs/guide-${actualId}.pdf"
          download>
          Download PDF
       </a>
@@ -827,25 +798,35 @@ function createGuideCard(guide) {
 }
 
 function displayGuides(guides) {
+
   categories.forEach(category => {
 
     const container = document.getElementById(category.container);
 
     container.innerHTML = "";
 
-    guides
+    const categoryGuides = guides
       .filter(guide => {
         const number = guideNumber(guide.id);
 
         return number >= category.start &&
                number <= category.end;
       })
-      .sort((a, b) => guideNumber(a.id) - guideNumber(b.id))
-      .forEach(guide => {
-        container.appendChild(createGuideCard(guide));
-      });
+      .sort((a, b) => guideNumber(a.id) - guideNumber(b.id));
+
+    categoryGuides.forEach((guide, index) => {
+
+      // Restart displayed numbering at 001 in each category.
+      const displayedNumber = category.displayStart + index;
+
+      container.appendChild(
+        createGuideCard(guide, displayedNumber)
+      );
+
+    });
 
   });
+
 }
 
 function setupFeatured(guides) {
