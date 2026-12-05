@@ -205,7 +205,20 @@ main {
 }
 
 .category-icon {
-  font-size: 28px;
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 64px;
+}
+
+.category-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  image-rendering: pixelated;
 }
 
 .category-heading p {
@@ -489,7 +502,15 @@ footer a {
 
     <section class="category" id="exploration">
       <div class="category-heading">
-        <span class="category-icon">🌍</span>
+        <span class="category-icon">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Pixel-art compass" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <circle cx="32" cy="32" r="27" fill="#171d20" stroke="#424b50" stroke-width="4"/>
+          <circle cx="32" cy="32" r="21" fill="#242d32" stroke="#aeb8bd" stroke-width="4"/>
+          <path d="M38 16 44 22 29 39 20 44 25 31Z" fill="#e23b32" stroke="#111619" stroke-width="2"/>
+          <path d="M20 44 29 39 25 31Z" fill="#f1f3f2" stroke="#111619" stroke-width="2"/>
+          <rect x="29" y="29" width="6" height="6" fill="#f4d36b" stroke="#111619" stroke-width="2"/>
+        </svg>
+        </span>
         <div>
           <h2>Exploration</h2>
           <p>Discover, travel, and prepare for the unknown.</p>
@@ -501,7 +522,16 @@ footer a {
 
     <section class="category" id="building">
       <div class="category-heading">
-        <span class="category-icon">🏗️</span>
+        <span class="category-icon">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Pixel-art brick block" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <path d="M8 22 32 8 56 22 32 36Z" fill="#d98568" stroke="#4b2b25" stroke-width="3"/>
+          <path d="M8 22 32 36 32 58 8 44Z" fill="#a94e3b" stroke="#4b2b25" stroke-width="3"/>
+          <path d="M32 36 56 22 56 44 32 58Z" fill="#813b2e" stroke="#4b2b25" stroke-width="3"/>
+          <path d="M20 15 25 18 17 23 12 20ZM37 12 43 16 35 21 30 18ZM49 20 54 23 46 28 41 25" fill="#efb09a"/>
+          <path d="M9 31 20 37 20 42 9 36ZM24 39 31 43 31 49 24 45M34 43 45 37 50 40 39 47M34 52 45 46 50 49 39 55" fill="#d98568"/>
+          <path d="M8 44 19 50 19 55 8 49M21 50 31 56" fill="none" stroke="#d98568" stroke-width="3"/>
+        </svg>
+        </span>
         <div>
           <h2>Building</h2>
           <p>Design, create, and bring your ideas to life.</p>
@@ -513,7 +543,17 @@ footer a {
 
     <section class="category" id="organization">
       <div class="category-heading">
-        <span class="category-icon">📦</span>
+        <span class="category-icon">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Pixel-art storage chest" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <path d="M9 22 32 9 55 22 32 35Z" fill="#d89a3e" stroke="#3c2a17" stroke-width="3"/>
+          <path d="M9 22 32 35 32 56 9 43Z" fill="#b9782b" stroke="#3c2a17" stroke-width="3"/>
+          <path d="M32 35 55 22 55 43 32 56Z" fill="#92561f" stroke="#3c2a17" stroke-width="3"/>
+          <path d="M9 22 32 35 55 22 55 29 32 42 9 29Z" fill="#4a3320"/>
+          <path d="M15 25 32 35 49 25 49 29 32 39 15 29Z" fill="#e9b85d"/>
+          <rect x="27" y="35" width="10" height="13" fill="#d6d8d5" stroke="#423b32" stroke-width="3"/>
+          <rect x="30" y="40" width="4" height="4" fill="#5b5d5b"/>
+        </svg>
+        </span>
         <div>
           <h2>Inventory Organization</h2>
           <p>Keep your resources and items organized.</p>
@@ -525,7 +565,18 @@ footer a {
 
     <section class="category" id="creative">
       <div class="category-heading">
-        <span class="category-icon">🎨</span>
+        <span class="category-icon">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Magical pixel-art grass block" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <path d="M10 24 32 11 54 24 32 37Z" fill="#65b936" stroke="#3b5526" stroke-width="3"/>
+          <path d="M10 24 32 37 32 56 10 43Z" fill="#8a552e" stroke="#3b3424" stroke-width="3"/>
+          <path d="M32 37 54 24 54 43 32 56Z" fill="#694126" stroke="#3b3424" stroke-width="3"/>
+          <path d="M10 24 32 37 54 24 54 31 32 44 10 31Z" fill="#4c922e"/>
+          <path d="M14 25 21 29 21 34 14 30M25 32 32 36 39 32 39 37 32 41 25 37" fill="#8bd34b"/>
+          <path d="M14 36 20 39 20 43 14 40M24 44 30 47 30 52 24 49M38 41 45 37 49 39 42 44M38 49 45 45 49 47 42 52" fill="#b77a43"/>
+          <path d="M7 11 11 15 7 19 3 15ZM52 7 56 11 52 15 48 11ZM57 34 61 38 57 42 53 38Z" fill="#c78aff" stroke="#7c39c9" stroke-width="2"/>
+          <path d="M32 1 35 7 32 10 29 7Z" fill="#f0aaff" stroke="#8b42d2" stroke-width="1"/>
+        </svg>
+        </span>
         <div>
           <h2>Creative Mode</h2>
           <p>Experiment, design, and bring imaginative worlds to life.</p>
