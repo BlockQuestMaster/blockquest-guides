@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shop | BlockQuest Guides</title>
+
+<meta name="description" content="Explore upcoming Minecraft guide products and downloadable resources from BlockQuest Guides.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f2f3ed;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    background: #0b100d;
+    border-bottom: 1px solid #344237;
+    padding: 18px 5%;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--green);
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 75px;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #293d2b 0%,
+            #111814 65%
+        );
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 6px;
+    transition: 0.2s;
+}
+
+.button-primary {
+    background: var(--green);
+    color: #101710;
+}
+
+.button-primary:hover {
+    background: #83d864;
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.button-secondary:hover {
+    background: var(--gold);
+    color: #111814;
+}
+
+section {
+    padding: 65px 5%;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #354338;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-icon {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.card p {
+    color: var(--muted);
+    flex-grow: 1;
+}
+
+.status {
+    display: inline-block;
+    align-self: flex-start;
+    background: #34372b;
+    color: var(--gold);
+    border: 1px solid #62552e;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.notice {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 25px;
+    border: 1px solid #4d633e;
+    background: #19251a;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.notice h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.notice p {
+    color: var(--muted);
+}
+
+.next-section {
+    background: #172019;
+    text-align: center;
+}
+
+.next-section p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+footer {
+    background: #0b100d;
+    border-top: 1px solid #344237;
+    padding: 35px 5%;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--green);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin: 8px 0;
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <a class="logo" href="./index.html">
+            BlockQuest <span>Guides</span>
+        </a>
+
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./library.html">Library</a>
+            <a href="./premium.html">Premium</a>
+            <a href="./shop.html" class="active">Shop</a>
+            <a href="./support.html">Support</a>
+            <a href="./about.html">About Us</a>
+            <a href="./suggest.html">Feedback</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                BlockQuest Guides Shop
+            </div>
+
+            <h1>
+                Find Your Next
+                <span>Adventure.</span>
+            </h1>
+
+            <p>
+                Explore upcoming downloadable guides and
+                helpful resources for your Minecraft worlds.
+                Our shop is being prepared for future releases.
+            </p>
+
+            <a class="button button-primary" href="./library.html">
+                Browse Free Guides
+            </a>
+
+            <a class="button button-secondary" href="./premium.html">
+                Explore Premium
+            </a>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Planned Shop Items</h2>
+                <p>
+                    These are some of the resources we hope
+                    to make available as BlockQuest Guides grows.
+                </p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">📘</div>
+                    <h3>Downloadable Guides</h3>
+                    <p>
+                        Easy-to-read Minecraft guides designed
+                        to help you prepare for adventures,
+                        organize your items, and improve your builds.
+                    </p>
+                    <span class="status">Coming Soon</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📦</div>
+                    <h3>Guide Bundles</h3>
+                    <p>
+                        Collections of related guides that
+                        bring several helpful topics together
+                        in one convenient package.
+                    </p>
+                    <span class="status">Coming Soon</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🧭</div>
+                    <h3>Adventure Resources</h3>
+                    <p>
+                        Future checklists and planning resources
+                        for players who want to make their
+                        Minecraft adventures more organized.
+                    </p>
+                    <span class="status">Coming Soon</span>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <h3>The Shop Is Not Open Yet</h3>
+                <p>
+                    No products can be purchased on this page
+                    right now. We're still preparing the shop
+                    and its future resources.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="next-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Keep Exploring</h2>
+            </div>
+
+            <p>
+                While the shop is being prepared, you can
+                read our free guides and discover new ideas
+                for your Minecraft world.
+            </p>
+
+            <a class="button button-primary" href="./library.html">
+                Visit the Guide Library
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./library.html">Library</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./support.html">Support</a>
+        <a href="./about.html">About Us</a>
+        <a href="./suggest.html">Feedback</a>
+    </div>
+
+    <p>
+        BlockQuest Guides is an unofficial fan-made project.
+        We are not affiliated with, endorsed by, or sponsored
+        by Mojang or Microsoft.
+    </p>
+
+    <p>
+        Minecraft is a trademark of Mojang Studios.
+    </p>
+
+    <p>
+        © 2026 BlockQuest Guides. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
