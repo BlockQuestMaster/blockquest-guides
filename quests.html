@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Board | BlockQuest Guides</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f2f3ed;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: #18221b;
+    padding: 22px 6%;
+    border-bottom: 2px solid var(--green);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--green);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+nav {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #263b29, #111814);
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: var(--gold);
+    margin: 0 0 12px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--green);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.difficulty {
+    display: inline-block;
+    color: var(--green);
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.notice {
+    margin-top: 45px;
+    padding: 28px;
+    background: var(--panel);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+}
+
+.notice h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.notice p {
+    color: var(--muted);
+}
+
+.actions {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #111814;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin: 7px;
+}
+
+.btn:hover {
+    background: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #18221b;
+    border-top: 1px solid #354438;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./discover.html">Explore</a>
+        <a href="./library.html">Library</a>
+        <a href="./about.html">About Us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Quest Board</h2>
+    <p>
+        Find new goals for your Minecraft worlds.
+        Take on challenges, explore new places,
+        and discover different ways to play.
+    </p>
+</section>
+
+<main>
+
+    <h2 class="section-title">Choose Your Next Quest</h2>
+    <p class="intro">
+        Every great adventure starts with a goal.
+        Explore these challenge ideas and make your
+        next Minecraft session an adventure.
+    </p>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Exploration Quests</h3>
+            <p>
+                Visit a biome you have never explored,
+                discover a new structure, or map an
+                unfamiliar area.
+            </p>
+            <span class="difficulty">EXPLORATION</span>
+        </div>
+
+        <div class="card">
+            <h3>Survival Goals</h3>
+            <p>
+                Organize your supplies, improve your base,
+                and prepare for your next journey.
+            </p>
+            <span class="difficulty">SURVIVAL</span>
+        </div>
+
+        <div class="card">
+            <h3>Building Challenges</h3>
+            <p>
+                Design a starter home, create a themed room,
+                or build something using a limited block palette.
+            </p>
+            <span class="difficulty">BUILDING</span>
+        </div>
+
+        <div class="card">
+            <h3>Redstone Challenges</h3>
+            <p>
+                Experiment with simple circuits and see
+                what useful mechanisms you can create.
+            </p>
+            <span class="difficulty">REDSTONE</span>
+        </div>
+
+        <div class="card">
+            <h3>Discovery Goals</h3>
+            <p>
+                Learn about unfamiliar mobs, collect
+                interesting items, and investigate
+                Minecraft structures.
+            </p>
+            <span class="difficulty">DISCOVERY</span>
+        </div>
+
+        <div class="card">
+            <h3>Creative Challenges</h3>
+            <p>
+                Create a themed landscape, design a
+                small village, or build a world around
+                a single idea.
+            </p>
+            <span class="difficulty">CREATIVE</span>
+        </div>
+
+    </section>
+
+    <section class="notice">
+        <h2>Your Adventure, Your Rules</h2>
+        <p>
+            These quests are ideas to help make your
+            Minecraft worlds more interesting. Change
+            the goals, create your own challenges,
+            and play at your own pace.
+        </p>
+    </section>
+
+    <div class="actions">
+        <a class="btn" href="./library.html">Browse All Guides</a>
+        <a class="btn" href="./discover.html">Back to Explore</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with Mojang or Microsoft.
+    </p>
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>© 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
