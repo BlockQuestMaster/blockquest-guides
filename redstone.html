@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redstone Laboratory | BlockQuest Guides</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f2f3ed;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: #18221b;
+    padding: 22px 6%;
+    border-bottom: 2px solid var(--green);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--green);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+nav {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #263b29, #111814);
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: var(--gold);
+    margin: 0 0 12px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--green);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.coming {
+    display: inline-block;
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.tips {
+    margin-top: 50px;
+    padding: 28px;
+    background: var(--panel);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+}
+
+.tips h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.tips li {
+    margin: 10px 0;
+    color: var(--muted);
+}
+
+.actions {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #111814;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin: 7px;
+}
+
+.btn:hover {
+    background: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #18221b;
+    border-top: 1px solid #354438;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./discover.html">Explore</a>
+        <a href="./library.html">Library</a>
+        <a href="./about.html">About Us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Redstone Laboratory</h2>
+    <p>
+        Discover the world of Minecraft redstone.
+        Learn about circuits, mechanisms, and clever creations
+        that bring your ideas to life.
+    </p>
+</section>
+
+<main>
+
+    <h2 class="section-title">Explore Redstone</h2>
+    <p class="intro">
+        Start with the basics and work your way toward more
+        advanced redstone knowledge.
+    </p>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Redstone Basics</h3>
+            <p>
+                Learn what redstone is, how it works,
+                and how to understand simple circuits.
+            </p>
+            <span class="coming">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Redstone Components</h3>
+            <p>
+                Discover the purpose of redstone dust,
+                repeaters, comparators, observers, and more.
+            </p>
+            <span class="coming">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Automatic Farms</h3>
+            <p>
+                Explore how redstone can help create
+                farms that handle some tasks automatically.
+            </p>
+            <span class="coming">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Doors & Hidden Entrances</h3>
+            <p>
+                Discover how redstone can power doors,
+                gates, and secret entrances.
+            </p>
+            <span class="coming">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Redstone Challenges</h3>
+            <p>
+                Test your understanding with puzzles
+                and creative redstone challenges.
+            </p>
+            <span class="coming">Coming Soon</span>
+        </div>
+
+        <div class="card">
+            <h3>Advanced Contraptions</h3>
+            <p>
+                Explore more complicated mechanisms
+                and ways to combine redstone components.
+            </p>
+            <span class="coming">Coming Soon</span>
+        </div>
+
+    </section>
+
+    <section class="tips">
+        <h2>Redstone Learning Tips</h2>
+        <ul>
+            <li>Start by understanding one component at a time.</li>
+            <li>Experiment with simple circuits in Creative Mode.</li>
+            <li>Learn how signals travel through redstone dust.</li>
+            <li>Build small projects before attempting larger ones.</li>
+            <li>Keep experimenting and learning from your designs.</li>
+        </ul>
+    </section>
+
+    <div class="actions">
+        <a class="btn" href="./library.html">Browse All Guides</a>
+        <a class="btn" href="./discover.html">Back to Explore</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with Mojang or Microsoft.
+    </p>
+    <p>
+        Minecraft is a trademark of Mojang AB.
+    </p>
+    <p>© 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
