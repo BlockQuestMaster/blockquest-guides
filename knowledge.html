@@ -6,9 +6,7 @@
 <title>Knowledge Vault | BlockQuest Guides</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --green: #69c34a;
@@ -54,9 +52,7 @@ nav a {
     font-weight: bold;
 }
 
-nav a:hover {
-    color: var(--gold);
-}
+nav a:hover { color: var(--gold); }
 
 .hero {
     text-align: center;
@@ -121,9 +117,7 @@ main {
     margin-top: 0;
 }
 
-.card p {
-    color: var(--muted);
-}
+.card p { color: var(--muted); }
 
 .status {
     display: inline-block;
@@ -131,6 +125,73 @@ main {
     font-weight: bold;
     font-size: 13px;
     margin-top: 8px;
+}
+
+.mob-section {
+    margin-top: 55px;
+}
+
+.mob-section > h2 {
+    text-align: center;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.mob-section > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.mob-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.mob-card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.mob-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.mob-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #17221a;
+    padding: 15px;
+}
+
+.mob-content {
+    padding: 20px;
+}
+
+.mob-content h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.mob-content p {
+    color: var(--muted);
+}
+
+.mob-content h4 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.mob-content ul {
+    color: var(--muted);
+    padding-left: 20px;
 }
 
 .feature-box {
@@ -146,14 +207,12 @@ main {
     margin-top: 0;
 }
 
-.feature-box p {
+.feature-box p,
+.feature-box li {
     color: var(--muted);
 }
 
-.feature-box li {
-    margin: 10px 0;
-    color: var(--muted);
-}
+.feature-box li { margin: 10px 0; }
 
 .actions {
     text-align: center;
@@ -171,9 +230,7 @@ main {
     margin: 7px;
 }
 
-.btn:hover {
-    background: var(--gold);
-}
+.btn:hover { background: var(--gold); }
 
 footer {
     text-align: center;
@@ -187,6 +244,11 @@ footer {
 footer a {
     color: var(--green);
     text-decoration: none;
+}
+
+@media (max-width: 750px) {
+    .mob-grid { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 32px; }
 }
 </style>
 </head>
@@ -215,6 +277,7 @@ footer a {
 <main>
 
     <h2 class="section-title">Explore Minecraft Knowledge</h2>
+
     <p class="intro">
         Build your Minecraft knowledge one discovery at a time.
         Explore different parts of the game below.
@@ -228,7 +291,7 @@ footer a {
                 Learn about friendly, neutral, and hostile mobs,
                 their behaviors, and where they can be found.
             </p>
-            <span class="status">Learning Section</span>
+            <span class="status">Featured Below</span>
         </div>
 
         <div class="card">
@@ -278,20 +341,152 @@ footer a {
 
     </section>
 
+    <section class="mob-section">
+
+        <h2>Minecraft Mob Encyclopedia</h2>
+
+        <p>
+            Meet three well-known Minecraft mobs
+            and discover what makes each one special.
+        </p>
+
+        <div class="mob-grid">
+
+            <!-- CREEPER -->
+
+            <div class="mob-card">
+
+                <img
+                    src="https://minecraft.wiki/images/Creeper_JE2_BE2.png"
+                    alt="Minecraft Creeper">
+
+                <div class="mob-content">
+
+                    <h3>Creeper</h3>
+
+                    <p>
+                        Creepers are hostile mobs known for
+                        sneaking up on players. They are
+                        recognizable by their green bodies
+                        and distinctive appearance.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Creepers are hostile mobs.</li>
+                        <li>They are known for their explosive behavior.</li>
+                        <li>They are afraid of cats and ocelots.</li>
+                        <li>They can drop gunpowder when defeated.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Creepers can spawn in dark areas
+                        throughout many Overworld biomes.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- ZOMBIE -->
+
+            <div class="mob-card">
+
+                <img
+                    src="https://minecraft.wiki/images/Zombie_JE3_BE2.png"
+                    alt="Minecraft Zombie">
+
+                <div class="mob-content">
+
+                    <h3>Zombie</h3>
+
+                    <p>
+                        Zombies are common hostile mobs
+                        that appear at night and in dark
+                        places. They move toward players
+                        and villagers.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Zombies burn in sunlight.</li>
+                        <li>Some zombies can pick up items.</li>
+                        <li>They can turn villagers into zombie villagers.</li>
+                        <li>They can drop rotten flesh.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Zombies commonly spawn in dark
+                        areas of the Overworld.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- VILLAGER -->
+
+            <div class="mob-card">
+
+                <img
+                    src="https://minecraft.wiki/images/Villager_Base.png"
+                    alt="Minecraft Villager">
+
+                <div class="mob-content">
+
+                    <h3>Villager</h3>
+
+                    <p>
+                        Villagers are peaceful mobs that
+                        live in villages. They can trade
+                        useful items with players.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Villagers have different professions.</li>
+                        <li>They can trade items for emeralds.</li>
+                        <li>They use workstations for their jobs.</li>
+                        <li>They can sleep in village beds.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Villagers naturally live in villages
+                        found throughout the Overworld.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
     <section class="feature-box">
+
         <h2>Become a Minecraft Expert</h2>
+
         <p>
             There is always something new to discover.
             Use the Knowledge Vault to learn more about
             the world around you.
         </p>
+
         <ul>
             <li>Explore different mob behaviors.</li>
             <li>Learn what different items are used for.</li>
             <li>Understand how Minecraft structures generate.</li>
             <li>Discover useful game mechanics.</li>
-            <li>Keep learning through exploration and experimentation.</li>
+            <li>Keep learning through exploration and discovery.</li>
         </ul>
+
     </section>
 
     <div class="actions">
