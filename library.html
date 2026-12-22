@@ -95,7 +95,7 @@ main {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid #4a5548;
+  border: 1px solid var(--gold);
   border-radius: 16px;
   margin-bottom: 35px;
   background: #263328;
@@ -136,10 +136,16 @@ main {
   width: 100%;
   padding: 18px 20px;
   border-radius: 10px;
-  border: 1px solid #566255;
+  border: 1px solid var(--gold);
   background: var(--panel);
   color: white;
   font-size: 16px;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(105, 195, 74, 0.22);
 }
 
 .search-container p {
@@ -152,7 +158,8 @@ main {
 
 .featured {
   background: linear-gradient(135deg, #29372b, #18221b);
-  border: 1px solid #52634d;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(224, 182, 91, 0.08);
   border-radius: 14px;
   padding: 30px;
   margin-bottom: 45px;
@@ -169,6 +176,7 @@ main {
 .featured h3 {
   font-size: 30px;
   margin: 12px 0;
+  color: var(--gold);
 }
 
 .featured p {
@@ -195,15 +203,15 @@ main {
   align-items: center;
   gap: 15px;
   margin-bottom: 22px;
-  border-bottom: 1px solid #3d4b3e;
+  border-bottom: 2px solid var(--gold);
   padding-bottom: 15px;
 }
 
 .category-heading h2 {
   font-size: 28px;
   margin: 0;
+  color: var(--gold);
 }
-
 
 .category-heading p {
   color: var(--muted);
@@ -218,7 +226,7 @@ main {
 
 .guide-card {
   background: var(--panel);
-  border: 1px solid #3d4b40;
+  border: 1px solid #465746;
   border-radius: 12px;
   padding: 22px;
   display: flex;
@@ -228,7 +236,8 @@ main {
 
 .guide-card:hover {
   transform: translateY(-4px);
-  border-color: var(--green);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(105, 195, 74, 0.12);
 }
 
 .guide-number {
@@ -241,6 +250,7 @@ main {
 .guide-card h3 {
   font-size: 20px;
   margin: 12px 0;
+  color: var(--gold);
 }
 
 .guide-card p {
@@ -263,18 +273,22 @@ main {
 
 .button-green {
   background: var(--green);
-  color: #142016;
+  color: #111814;
+}
+
+.button-green:hover {
+  background: #7bd65b;
 }
 
 .button-dark {
-  background: #39463c;
+  background: #263a2b;
   color: white;
-  border: 1px solid #556456;
+  border: 1px solid var(--gold);
 }
 
-.button-gold {
-  background: var(--gold);
-  color: #211b0d;
+.button-dark:hover {
+  border-color: var(--green);
+  background: #304735;
 }
 
 .no-results {
@@ -288,11 +302,10 @@ main {
   margin: 25px 0;
 }
 
-
 /* FOOTER */
 
 footer {
-  border-top: 1px solid #39463a;
+  border-top: 2px solid var(--gold);
   background: #121a15;
   text-align: center;
   padding: 30px 20px;
@@ -307,6 +320,11 @@ footer strong {
 
 footer a {
   color: var(--green);
+}
+
+nav a:hover,
+footer a:hover {
+  color: var(--gold);
 }
 
 /* MOBILE */
@@ -345,81 +363,6 @@ footer a {
     font-size: 23px;
   }
 }
-
-
-/* GREEN & GOLD THEME — MATCHES THE OTHER BLOCKQUEST PAGES */
-.page-intro h2,
-.category-heading h2,
-.featured h3,
-.guide-card h3 {
-  color: var(--gold);
-}
-
-.hero {
-  border-color: var(--gold);
-}
-
-.search-container input {
-  border-color: var(--gold);
-  transition: border-color .2s, box-shadow .2s;
-}
-
-.search-container input:focus {
-  outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(105, 195, 74, 0.22);
-}
-
-.featured {
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(224, 182, 91, 0.08);
-}
-
-.category-heading {
-  border-bottom: 2px solid var(--gold);
-}
-
-.guide-card {
-  border-color: #465746;
-}
-
-.guide-card:hover {
-  border-color: var(--gold);
-  box-shadow: 0 6px 18px rgba(105, 195, 74, 0.12);
-}
-
-.button-green {
-  background: var(--green);
-  color: #111814;
-}
-
-.button-green:hover {
-  background: #7bd65b;
-}
-
-.button-gold:hover {
-  background: #edc875;
-}
-
-.button-dark {
-  background: #263a2b;
-  border-color: var(--gold);
-}
-
-.button-dark:hover {
-  border-color: var(--green);
-  background: #304735;
-}
-
-footer {
-  border-top: 2px solid var(--gold);
-}
-
-nav a:hover,
-footer a:hover {
-  color: var(--gold);
-}
-
 </style>
 </head>
 
@@ -448,7 +391,7 @@ footer a:hover {
 
 <main>
 
-  <!-- NEW IMAGE-ONLY HERO BANNER -->
+  <!-- HERO BANNER -->
 
   <section class="hero">
     <img
@@ -499,10 +442,6 @@ footer a:hover {
       <a id="featuredRead" class="button button-green" href="#">
         Read Featured Guide
       </a>
-
-      <a id="featuredDownload" class="button button-dark" href="#" download>
-        Download PDF
-      </a>
     </div>
   </section>
 
@@ -513,7 +452,7 @@ footer a:hover {
     <section class="category" id="exploration">
       <div class="category-heading">
         <div>
-          <h2>Exploration</h2>
+          <h2>1. Exploration</h2>
           <p>Discover, travel, and prepare for the unknown.</p>
         </div>
       </div>
@@ -524,7 +463,7 @@ footer a:hover {
     <section class="category" id="building">
       <div class="category-heading">
         <div>
-          <h2>Building</h2>
+          <h2>2. Building</h2>
           <p>Design, create, and bring your ideas to life.</p>
         </div>
       </div>
@@ -535,7 +474,7 @@ footer a:hover {
     <section class="category" id="organization">
       <div class="category-heading">
         <div>
-          <h2>Inventory Organization</h2>
+          <h2>3. Inventory Organization</h2>
           <p>Keep your resources and items organized.</p>
         </div>
       </div>
@@ -546,7 +485,7 @@ footer a:hover {
     <section class="category" id="creative">
       <div class="category-heading">
         <div>
-          <h2>Creative Mode</h2>
+          <h2>4. Creative Mode</h2>
           <p>Experiment, design, and bring imaginative worlds to life.</p>
         </div>
       </div>
@@ -560,6 +499,7 @@ footer a:hover {
     <h3>No guides found.</h3>
     <p>Try another search term.</p>
   </div>
+
 </main>
 
 <footer>
@@ -591,12 +531,16 @@ let allGuides = [];
 
 /*
   Permanent guide IDs:
+
   Exploration: 001-005
   Building: 006-010
   Inventory Organization: 011-012
   Creative Mode: 013-015
 
-  Displayed numbers restart at 001 in each category.
+  Featured-only guide:
+  Archaeology & Ancient Discoveries: 016
+
+  Guide 016 does not appear in a regular category.
 */
 
 const categories = [
@@ -664,7 +608,7 @@ function escapeHTML(text) {
     .replaceAll("'", "&#039;");
 }
 
-/* VALIDATE GUIDE DATA */
+/* VALIDATE ALL 16 GUIDES */
 
 function validateGuides(guides) {
   if (!Array.isArray(guides)) {
@@ -672,7 +616,7 @@ function validateGuides(guides) {
   }
 
   const requiredIds = Array.from(
-    { length: 15 },
+    { length: 16 },
     (_, index) => String(index + 1).padStart(3, "0")
   );
 
@@ -712,9 +656,19 @@ function validateGuides(guides) {
     );
   }
 
-  if (guides.length !== 15) {
+  if (guides.length !== 16) {
     throw new Error(
-      "Expected 15 guides, but found " + guides.length + "."
+      "Expected 16 guides, but found " + guides.length + "."
+    );
+  }
+
+  const featured = guides.find(
+    guide => normalizeId(guide.id) === "016"
+  );
+
+  if (!featured || featured.category !== "Featured") {
+    throw new Error(
+      "Guide 016 must have the category Featured."
     );
   }
 
@@ -761,7 +715,7 @@ function createGuideCard(guide, displayedNumber) {
   return card;
 }
 
-/* DISPLAY CATEGORIES */
+/* DISPLAY THE FOUR REGULAR CATEGORIES */
 
 function displayGuides(guides) {
   categories.forEach(category => {
@@ -788,30 +742,18 @@ function displayGuides(guides) {
   });
 }
 
-/* FEATURED GUIDE */
+/* FEATURED GUIDE: ID 016 */
 
 function setupFeatured(guides) {
   const guide = guides.find(
-    g => normalizeId(g.id) === "006"
+    g => normalizeId(g.id) === "016"
   );
 
   if (!guide) {
-    document.getElementById("featuredTitle").textContent =
-      "Explore Our Guides";
-
-    document.getElementById("featuredSubtitle").textContent =
-      "Browse our complete collection of guides.";
-
-    document.getElementById("featuredRead").href =
-      "./library.html";
-
-    document.getElementById("featuredDownload").style.display =
-      "none";
-
-    return;
+    throw new Error(
+      "Featured Guide 016 could not be found in guides.json."
+    );
   }
-
-  const id = normalizeId(guide.id);
 
   document.getElementById("featuredTitle").textContent =
     guide.title || "Featured Guide";
@@ -820,10 +762,7 @@ function setupFeatured(guides) {
     guide.description || guide.subtitle || "Explore our featured guide.";
 
   document.getElementById("featuredRead").href =
-    "./read.html?id=" + id;
-
-  document.getElementById("featuredDownload").href =
-    "./pdfs/guide-" + id + ".pdf";
+    "./read.html?id=016";
 }
 
 /* SEARCH */
@@ -918,9 +857,12 @@ async function loadGuides() {
 
   } catch (error) {
     showLoadError(error.message);
+    document.getElementById("featuredTitle").textContent =
+      "Featured Guide could not load.";
+    document.getElementById("featuredSubtitle").textContent =
+      error.message;
   }
 }
-
 
 loadGuides();
 
