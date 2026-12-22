@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Vault | BlockQuest Guides</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f2f3ed;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: #18221b;
+    padding: 22px 6%;
+    border-bottom: 2px solid var(--green);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--green);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+nav {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #263b29, #111814);
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: var(--gold);
+    margin: 0 0 12px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--green);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.feature-box {
+    margin-top: 45px;
+    padding: 28px;
+    background: var(--panel);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+}
+
+.feature-box h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.feature-box p {
+    color: var(--muted);
+}
+
+.feature-box li {
+    margin: 10px 0;
+    color: var(--muted);
+}
+
+.actions {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #111814;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin: 7px;
+}
+
+.btn:hover {
+    background: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #18221b;
+    border-top: 1px solid #354438;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./discover.html">Explore</a>
+        <a href="./library.html">Library</a>
+        <a href="./about.html">About Us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Knowledge Vault</h2>
+    <p>
+        Discover the details behind Minecraft.
+        Learn about mobs, items, blocks, structures,
+        and the features that make every world unique.
+    </p>
+</section>
+
+<main>
+
+    <h2 class="section-title">Explore Minecraft Knowledge</h2>
+    <p class="intro">
+        Build your Minecraft knowledge one discovery at a time.
+        Explore different parts of the game below.
+    </p>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Mobs & Creatures</h3>
+            <p>
+                Learn about friendly, neutral, and hostile mobs,
+                their behaviors, and where they can be found.
+            </p>
+            <span class="status">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Items & Equipment</h3>
+            <p>
+                Discover tools, armor, weapons, food,
+                and other useful items.
+            </p>
+            <span class="status">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Blocks & Materials</h3>
+            <p>
+                Explore different block types, materials,
+                crafting uses, and building possibilities.
+            </p>
+            <span class="status">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Structures</h3>
+            <p>
+                Discover villages, temples, ruins,
+                strongholds, and other generated locations.
+            </p>
+            <span class="status">Learning Section</span>
+        </div>
+
+        <div class="card">
+            <h3>Game Mechanics</h3>
+            <p>
+                Understand crafting, enchanting, trading,
+                experience, and other game systems.
+            </p>
+            <span class="status">Coming Soon</span>
+        </div>
+
+        <div class="card">
+            <h3>Rare Discoveries</h3>
+            <p>
+                Learn about unusual items, hidden details,
+                and interesting things to find in Minecraft.
+            </p>
+            <span class="status">Coming Soon</span>
+        </div>
+
+    </section>
+
+    <section class="feature-box">
+        <h2>Become a Minecraft Expert</h2>
+        <p>
+            There is always something new to discover.
+            Use the Knowledge Vault to learn more about
+            the world around you.
+        </p>
+        <ul>
+            <li>Explore different mob behaviors.</li>
+            <li>Learn what different items are used for.</li>
+            <li>Understand how Minecraft structures generate.</li>
+            <li>Discover useful game mechanics.</li>
+            <li>Keep learning through exploration and experimentation.</li>
+        </ul>
+    </section>
+
+    <div class="actions">
+        <a class="btn" href="./library.html">Browse All Guides</a>
+        <a class="btn" href="./discover.html">Back to Explore</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with Mojang or Microsoft.
+    </p>
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>© 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
