@@ -3,17 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Explore BlockQuest</title>
+<title>Knowledge Vault | BlockQuest Guides</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 :root {
     --green: #69c34a;
     --gold: #e0b65b;
     --dark: #111814;
     --panel: #202923;
-    --text: #f1f5f2;
+    --text: #f2f3ed;
     --muted: #b9c1b9;
 }
 
@@ -26,131 +28,216 @@ body {
 }
 
 header {
-    background: #111814;
-    padding: 20px;
+    background: #18221b;
+    padding: 22px 6%;
+    border-bottom: 2px solid var(--green);
     text-align: center;
-    border-bottom: 3px solid var(--gold);
 }
 
 header h1 {
-    color: var(--gold);
+    color: var(--green);
     margin: 0;
     letter-spacing: 2px;
 }
 
 nav {
-    background: var(--panel);
-    padding: 15px;
-    text-align: center;
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
 }
 
 nav a {
     color: var(--text);
     text-decoration: none;
-    margin: 0 15px;
     font-weight: bold;
 }
 
-nav a:hover { color: var(--gold); }
+nav a:hover {
+    color: var(--gold);
+}
 
 .hero {
     text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #263d29, #17251b);
-    border-bottom: 2px solid var(--gold);
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #263b29, #111814);
 }
 
 .hero h2 {
-    color: var(--green);
-    font-size: 38px;
+    font-size: 42px;
+    color: var(--gold);
     margin: 0 0 12px;
 }
 
 .hero p {
-    color: var(--muted);
-    max-width: 650px;
+    max-width: 680px;
     margin: auto;
+    color: var(--muted);
     font-size: 18px;
 }
 
-.container {
-    max-width: 1050px;
-    width: 90%;
+main {
+    max-width: 1100px;
     margin: auto;
+    padding: 45px 20px;
 }
 
-section { padding: 40px 0; }
-
-section h2 {
-    color: var(--gold);
+.section-title {
     text-align: center;
+    color: var(--green);
+    font-size: 28px;
     margin-bottom: 12px;
 }
 
 .intro {
-    color: var(--muted);
     text-align: center;
+    color: var(--muted);
     max-width: 700px;
     margin: 0 auto 30px;
 }
 
-.destinations {
+.cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
 }
 
-.destination {
-    background: linear-gradient(145deg, #202923, #151e18);
-    border: 1px solid #526c39;
-    border-radius: 9px;
-    padding: 23px;
+.card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
 }
 
-.destination h3 {
-    color: var(--green);
-    margin: 0 0 8px;
-    font-size: 21px;
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
 }
 
-.destination p {
+.card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.card p {
     color: var(--muted);
-    margin: 0;
 }
 
-.button {
+.status {
     display: inline-block;
-    padding: 12px 23px;
-    background: linear-gradient(#f4ce70, #d99b28);
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.mob-section {
+    margin-top: 55px;
+}
+
+.mob-section > h2 {
+    text-align: center;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.mob-section > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.mob-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.mob-card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.mob-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.mob-content h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.mob-content p {
+    color: var(--muted);
+}
+
+.mob-content h4 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.mob-content ul {
+    color: var(--muted);
+    padding-left: 20px;
+}
+
+.feature-box {
+    margin-top: 45px;
+    padding: 28px;
+    background: var(--panel);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+}
+
+.feature-box h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.feature-box p,
+.feature-box li {
+    color: var(--muted);
+}
+
+.feature-box li {
+    margin: 10px 0;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
     color: #111814;
     text-decoration: none;
     font-weight: bold;
-    border: 2px solid #ffe08a;
-    border-radius: 6px;
-    margin-top: 15px;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin: 7px;
 }
 
-.button:hover { background: var(--gold); }
-
-.library-link {
-    text-align: center;
-    background: var(--panel);
-    border: 1px solid #526c39;
-    border-radius: 10px;
-    padding: 28px;
+.btn:hover {
+    background: var(--gold);
 }
-
-.library-link h3 { color: var(--green); }
-
-.library-link p { color: var(--muted); }
 
 footer {
-    background: var(--panel);
-    border-top: 2px solid var(--gold);
     text-align: center;
-    padding: 25px 15px;
-    margin-top: 35px;
+    padding: 28px 15px;
+    background: #18221b;
+    border-top: 1px solid #354438;
     color: var(--muted);
+    font-size: 13px;
 }
 
 footer a {
@@ -158,13 +245,13 @@ footer a {
     text-decoration: none;
 }
 
-@media (max-width: 650px) {
-    .destinations { grid-template-columns: 1fr; }
-    .hero h2 { font-size: 30px; }
+@media (max-width: 750px) {
+    .mob-grid {
+        grid-template-columns: 1fr;
+    }
 
-    nav a {
-        display: inline-block;
-        margin: 6px 9px;
+    .hero h2 {
+        font-size: 32px;
     }
 }
 </style>
@@ -174,118 +261,232 @@ footer a {
 
 <header>
     <h1>BLOCKQUEST GUIDES</h1>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./discover.html">Explore</a>
+        <a href="./library.html">Library</a>
+        <a href="./about.html">About Us</a>
+    </nav>
 </header>
 
-<nav>
-    <a href="./index.html">Home</a>
-    <a href="./library.html">Library</a>
-    <a href="./about.html">About Us</a>
-</nav>
+<section class="hero">
+    <h2>Knowledge Vault</h2>
 
-<div class="hero">
-    <h2>Explore BlockQuest</h2>
     <p>
-        Discover new ways to learn, explore, build,
-        and enjoy your Minecraft worlds.
+        Discover the details behind Minecraft.
+        Learn about mobs, items, blocks, structures,
+        and the features that make every world unique.
     </p>
-</div>
+</section>
 
-<main class="container">
+<main>
 
-<section>
-    <h2>Choose Your Adventure</h2>
+    <h2 class="section-title">Explore Minecraft Knowledge</h2>
 
     <p class="intro">
-        Welcome to the BlockQuest destinations.
-        Each area offers something different to discover.
+        Build your Minecraft knowledge one discovery at a time.
+        Explore different parts of the game below.
     </p>
 
-    <div class="destinations">
+    <section class="cards">
 
-        <div class="destination">
-            <h3>Exploration Center</h3>
+        <div class="card">
+            <h3>Mobs & Creatures</h3>
             <p>
-                Discover biomes, structures, hidden locations,
-                and tips for your next adventure.
+                Learn about friendly, neutral, and hostile mobs,
+                their behaviors, and where they can be found.
             </p>
-            <a class="button" href="./exploration.html">Explore</a>
+            <span class="status">Featured Below</span>
         </div>
 
-        <div class="destination">
-            <h3>Building Academy</h3>
+        <div class="card">
+            <h3>Items & Equipment</h3>
             <p>
-                Learn building techniques, design ideas,
-                decoration, and creative skills.
+                Discover tools, armor, weapons, food,
+                and other useful items.
             </p>
-            <a class="button" href="./building.html">Explore</a>
+            <span class="status">Learning Section</span>
         </div>
 
-        <div class="destination">
-            <h3>Redstone Laboratory</h3>
+        <div class="card">
+            <h3>Blocks & Materials</h3>
             <p>
-                Discover how redstone works and learn
-                about useful Minecraft contraptions.
+                Explore different block types, materials,
+                crafting uses, and building possibilities.
             </p>
-            <a class="button" href="./redstone.html">Explore</a>
+            <span class="status">Learning Section</span>
         </div>
 
-        <div class="destination">
-            <h3>Knowledge Vault</h3>
+        <div class="card">
+            <h3>Structures</h3>
             <p>
-                Learn about Minecraft mobs, items,
-                blocks, structures, and game features.
+                Discover villages, temples, ruins,
+                strongholds, and other generated locations.
             </p>
-            <a class="button" href="./knowledge.html">Explore</a>
+            <span class="status">Learning Section</span>
         </div>
 
-        <div class="destination">
-            <h3>Quest Board</h3>
+        <div class="card">
+            <h3>Game Mechanics</h3>
             <p>
-                Find fun challenges, exploration goals,
-                and new objectives for your worlds.
+                Understand crafting, enchanting, trading,
+                experience, and other game systems.
             </p>
-            <a class="button" href="./quests.html">Explore</a>
+            <span class="status">Coming Soon</span>
         </div>
 
-        <div class="destination">
-            <h3>Minecraft Updates</h3>
+        <div class="card">
+            <h3>Rare Discoveries</h3>
             <p>
-                Stay informed about new Minecraft features,
-                game drops, snapshots, and announcements.
+                Learn about unusual items, hidden details,
+                and interesting things to find in Minecraft.
             </p>
-            <a class="button" href="./updates.html">Explore</a>
+            <span class="status">Coming Soon</span>
         </div>
 
-    </div>
-</section>
+    </section>
 
-<section>
-    <div class="library-link">
-        <h3>Looking for Guides?</h3>
+    <section class="mob-section">
+
+        <h2>Minecraft Mob Encyclopedia</h2>
+
         <p>
-            Your original BlockQuest guide collection
-            is still available in the Library.
+            Meet three well-known Minecraft mobs
+            and discover what makes each one special.
         </p>
-        <a href="./library.html" class="button">
-            Visit the Library
-        </a>
+
+        <div class="mob-grid">
+
+            <div class="mob-card">
+                <div class="mob-content">
+
+                    <h3>Creeper</h3>
+
+                    <p>
+                        Creepers are hostile mobs known for
+                        sneaking up on players. They are
+                        recognizable by their green bodies
+                        and distinctive appearance.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Creepers are hostile mobs.</li>
+                        <li>They are known for their explosive behavior.</li>
+                        <li>They are afraid of cats and ocelots.</li>
+                        <li>They can drop gunpowder when defeated.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Creepers can spawn in dark areas
+                        throughout many Overworld biomes.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="mob-card">
+                <div class="mob-content">
+
+                    <h3>Zombie</h3>
+
+                    <p>
+                        Zombies are common hostile mobs
+                        that appear at night and in dark
+                        places. They move toward players
+                        and villagers.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Zombies burn in sunlight.</li>
+                        <li>Some zombies can pick up items.</li>
+                        <li>They can turn villagers into zombie villagers.</li>
+                        <li>They can drop rotten flesh.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Zombies commonly spawn in dark
+                        areas of the Overworld.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="mob-card">
+                <div class="mob-content">
+
+                    <h3>Unemployed Villager</h3>
+
+                    <p>
+                        An unemployed villager is a peaceful
+                        villager who has not claimed a job
+                        and does not have a profession.
+                    </p>
+
+                    <h4>Interesting Facts</h4>
+
+                    <ul>
+                        <li>Unemployed villagers do not have a job profession.</li>
+                        <li>They can claim an available workstation.</li>
+                        <li>They can become farmers, librarians, and other workers.</li>
+                        <li>They live in villages throughout the Overworld.</li>
+                    </ul>
+
+                    <h4>Where to Find Them</h4>
+
+                    <p>
+                        Unemployed villagers can be found
+                        in naturally generated villages.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="feature-box">
+
+        <h2>Become a Minecraft Expert</h2>
+
+        <p>
+            There is always something new to discover.
+            Use the Knowledge Vault to learn more about
+            the world around you.
+        </p>
+
+        <ul>
+            <li>Explore different mob behaviors.</li>
+            <li>Learn what different items are used for.</li>
+            <li>Understand how Minecraft structures generate.</li>
+            <li>Discover useful game mechanics.</li>
+            <li>Keep learning through exploration and discovery.</li>
+        </ul>
+
+    </section>
+
+    <div class="actions">
+        <a class="btn" href="./library.html">Browse All Guides</a>
+        <a class="btn" href="./discover.html">Back to Explore</a>
     </div>
-</section>
 
 </main>
 
 <footer>
-    <p><strong>BLOCKQUEST GUIDES</strong></p>
-    <p>Exploration. Survival. Discovery.</p>
-    <p>
-        <a href="./index.html">Home</a> |
-        <a href="./library.html">Library</a> |
-        <a href="./about.html">About Us</a>
-    </p>
     <p>
         BlockQuest Guides is an unofficial fan-made project
         and is not affiliated with Mojang or Microsoft.
     </p>
+
     <p>Minecraft is a trademark of Mojang AB.</p>
     <p>© 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
