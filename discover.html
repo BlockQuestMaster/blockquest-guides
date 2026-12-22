@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore BlockQuest</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f1f5f2;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: #111814;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+}
+
+header h1 {
+    color: var(--gold);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+nav {
+    background: var(--panel);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #263d29, #17251b);
+    border-bottom: 2px solid var(--gold);
+}
+
+.hero h2 {
+    color: var(--green);
+    font-size: 38px;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.container {
+    max-width: 1050px;
+    width: 90%;
+    margin: auto;
+}
+
+section {
+    padding: 40px 0;
+}
+
+section h2 {
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.intro {
+    color: var(--muted);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.destinations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.destination {
+    background: linear-gradient(145deg, #202923, #151e18);
+    border: 1px solid #526c39;
+    border-radius: 9px;
+    padding: 23px;
+}
+
+.destination h3 {
+    color: var(--green);
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.destination p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.status {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.library-link {
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #526c39;
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.library-link h3 {
+    color: var(--green);
+}
+
+.library-link p {
+    color: var(--muted);
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 23px;
+    background: linear-gradient(#f4ce70, #d99b28);
+    color: #111814;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #ffe08a;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.button:hover {
+    background: var(--gold);
+}
+
+footer {
+    background: var(--panel);
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 35px;
+    color: var(--muted);
+}
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    .destinations {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+</header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./library.html">Library</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
+<div class="hero">
+    <h2>Explore BlockQuest</h2>
+    <p>
+        Discover new ways to learn, explore, build,
+        and enjoy your Minecraft worlds.
+    </p>
+</div>
+
+<main class="container">
+
+<section>
+    <h2>Choose Your Adventure</h2>
+
+    <p class="intro">
+        Welcome to the BlockQuest destinations.
+        Each area will offer something different to discover.
+    </p>
+
+    <div class="destinations">
+
+        <div class="destination">
+            <h3>Exploration Center</h3>
+            <p>
+                Discover biomes, structures, hidden locations,
+                and tips for your next adventure.
+            </p>
+            <a class="button" href="./exploration.html">
+                Explore
+            </a>
+        </div>
+
+        <div class="destination">
+            <h3>Building Academy</h3>
+            <p>
+                Learn building techniques, design ideas,
+                decoration, and creative skills.
+            </p>
+            <span class="status">COMING SOON</span>
+        </div>
+
+        <div class="destination">
+            <h3>Redstone Laboratory</h3>
+            <p>
+                Discover how redstone works and learn
+                about useful Minecraft contraptions.
+            </p>
+            <span class="status">COMING SOON</span>
+        </div>
+
+        <div class="destination">
+            <h3>Knowledge Vault</h3>
+            <p>
+                Learn about Minecraft mobs, items,
+                blocks, structures, and game features.
+            </p>
+            <span class="status">COMING SOON</span>
+        </div>
+
+        <div class="destination">
+            <h3>Quest Board</h3>
+            <p>
+                Find fun challenges, exploration goals,
+                and new objectives for your worlds.
+            </p>
+            <span class="status">COMING SOON</span>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="library-link">
+        <h3>Looking for Guides?</h3>
+        <p>
+            Your original BlockQuest guide collection
+            is still available in the Library.
+        </p>
+        <a href="./library.html" class="button">
+            Visit the Library
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+    <p>Exploration. Survival. Discovery.</p>
+    <p>
+        <a href="./index.html">Home</a> |
+        <a href="./library.html">Library</a> |
+        <a href="./about.html">About Us</a>
+    </p>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with Mojang or Microsoft.
+    </p>
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>© 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
