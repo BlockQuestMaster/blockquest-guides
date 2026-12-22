@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Academy | BlockQuest Guides</title>
+<meta name="description" content="Explore Minecraft building ideas, techniques, and helpful tips at BlockQuest Guides.">
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f1f5f2;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+}
+
+header {
+    background: #111814;
+    padding: 15px 20px;
+    border-bottom: 3px solid var(--gold);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+nav {
+    background: var(--panel);
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #354239;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin: 0 14px;
+    font-weight: bold;
+}
+
+nav a:hover { color: var(--gold); }
+
+.hero {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #263c29, #111814);
+    border-bottom: 3px solid var(--gold);
+}
+
+.hero h2 {
+    color: var(--gold);
+    font-size: 38px;
+    margin: 0 0 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+section {
+    max-width: 1100px;
+    padding: 45px 20px;
+    margin: auto;
+}
+
+section h2 {
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #202923, #151e18);
+    border: 2px solid #526c39;
+    border-radius: 9px;
+    padding: 25px;
+    text-align: center;
+}
+
+.card h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.tips {
+    background: #151e18;
+    border-top: 2px solid #354239;
+    border-bottom: 2px solid #354239;
+    max-width: 100%;
+}
+
+.tips-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.tips li {
+    color: var(--muted);
+    line-height: 2;
+    padding-left: 5px;
+}
+
+.button {
+    display: inline-block;
+    background: linear-gradient(#f4ce70, #d99b28);
+    color: #111814;
+    padding: 13px 23px;
+    border: 2px solid #ffe08a;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.button:hover { background: var(--gold); }
+
+.center { text-align: center; }
+
+footer {
+    background: var(--panel);
+    border-top: 2px solid var(--gold);
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+footer strong { color: var(--gold); }
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px 8px;
+    }
+
+    .hero h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+</header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./discover.html">Explore</a>
+    <a href="./library.html">Library</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
+<div class="hero">
+    <h2>Building Academy</h2>
+    <p>
+        Welcome to the Building Academy! Discover useful
+        building techniques, creative ideas, and ways to
+        make your Minecraft world feel more complete.
+    </p>
+</div>
+
+<section>
+    <h2>Explore Building Topics</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Starter Houses</h3>
+            <p>
+                Learn how to plan and create a comfortable
+                first home for your Minecraft world.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Block Palettes</h3>
+            <p>
+                Discover how different blocks and colors
+                can work together in a build.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Roofs and Details</h3>
+            <p>
+                Explore roof shapes, windows, paths, and
+                small details that add character.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Decorating</h3>
+            <p>
+                Find ideas for making houses, rooms,
+                and outdoor areas more interesting.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="tips">
+    <div class="tips-content">
+        <h2>Building Tips</h2>
+
+        <ul>
+            <li>Start with a simple plan before placing blocks.</li>
+            <li>Choose a small group of blocks that look good together.</li>
+            <li>Add depth by using stairs, slabs, and different block shapes.</li>
+            <li>Try different roof designs instead of making every roof flat.</li>
+            <li>Add paths, plants, and lighting around your builds.</li>
+            <li>Take your time and experiment with different ideas.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="center">
+    <h2>Continue Learning</h2>
+    <p>
+        Want more detailed building instructions?
+        Visit the BlockQuest Guide Library.
+    </p>
+
+    <a href="./library.html" class="button">Browse Building Guides</a>
+    <br>
+    <a href="./discover.html" class="button">Back to Explore BlockQuest</a>
+</section>
+
+<footer>
+    <p><strong>BLOCKQUEST GUIDES</strong></p>
+    <p>Exploration. Survival. Discovery.</p>
+    <p>
+        BlockQuest Guides is an unofficial fan-made Minecraft
+        project and is not affiliated with Mojang or Microsoft.
+    </p>
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
