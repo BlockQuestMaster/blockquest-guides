@@ -555,5 +555,69 @@
         ]
       }
     ]
+  },
+  {
+    "id": "016",
+    "category": "Featured",
+    "title": "Archaeology & Ancient Discoveries",
+    "subtitle": "Discover suspicious blocks, uncover ancient objects, and explore Minecraft's archaeological sites.",
+    "description": "Learn how to find suspicious sand and suspicious gravel, use a brush, explore Trail Ruins, and collect pottery sherds to create decorated pots.",
+    "sections": [
+      {
+        "heading": "1. Understanding archaeology",
+        "items": [
+          "Archaeology lets you uncover hidden objects in certain blocks found at special locations.",
+          "The main blocks used in archaeology are suspicious sand and suspicious gravel.",
+          "These blocks look similar to ordinary sand and gravel, but have a different texture.",
+          "Be careful when exploring archaeological sites because suspicious blocks can be destroyed if handled incorrectly."
+        ]
+      },
+      {
+        "heading": "2. Finding suspicious sand and suspicious gravel",
+        "items": [
+          "Suspicious sand can be found in places such as desert pyramids, desert wells, and warm ocean ruins.",
+          "Suspicious gravel can be found in Trail Ruins and cold ocean ruins.",
+          "Look closely at the ground and walls around these structures.",
+          "Move carefully around suspicious blocks so you do not accidentally destroy them."
+        ]
+      },
+      {
+        "heading": "3. Using a brush",
+        "items": [
+          "A brush is the tool used to carefully uncover items from suspicious blocks.",
+          "Use the brush on a suspicious block and continue brushing until the hidden item is revealed.",
+          "The process takes time, so be patient.",
+          "A brush can be crafted using a feather, a copper ingot, and a stick."
+        ]
+      },
+      {
+        "heading": "4. Exploring Trail Ruins",
+        "items": [
+          "Trail Ruins are buried archaeological structures that can be found in several Overworld biomes.",
+          "Look for small sections of structures sticking out of the ground.",
+          "Carefully uncover the surrounding area to reveal more of the ruin.",
+          "Explore slowly and look for suspicious gravel that may contain hidden objects."
+        ]
+      },
+      {
+        "heading": "5. Pottery sherds and decorated pots",
+        "items": [
+          "Pottery sherds are special items that can be uncovered through archaeology.",
+          "Different pottery sherds have different patterns.",
+          "Combine pottery sherds with bricks to craft decorated pots.",
+          "You can use decorated pots as display pieces in your base or builds."
+        ]
+      },
+      {
+        "heading": "6. Archaeology tips",
+        "items": [
+          "Bring a brush before visiting archaeological sites.",
+          "Take your time when searching suspicious blocks.",
+          "Keep pottery sherds and other discoveries organized in storage.",
+          "Explore different structures because they can contain different discoveries.",
+          "Add decorated pots to museums, libraries, or ancient-themed builds."
+        ]
+      }
+    ]
   }
 ]
