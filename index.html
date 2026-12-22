@@ -8,9 +8,7 @@
 <meta name="description" content="Explore Minecraft guides for survival, exploration, building, organization, and discovery with BlockQuest Guides.">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --green: #69c34a;
@@ -27,8 +25,6 @@ body {
     background: var(--dark);
     color: var(--text);
 }
-
-/* HEADER */
 
 header {
     background: #111814;
@@ -58,8 +54,6 @@ header h1 {
     text-shadow: 2px 3px 4px #000;
 }
 
-/* NAVIGATION */
-
 nav {
     background: #202923;
     padding: 16px;
@@ -75,11 +69,7 @@ nav a {
     transition: 0.2s;
 }
 
-nav a:hover {
-    color: var(--gold);
-}
-
-/* TOP CASTLE HERO */
+nav a:hover { color: var(--gold); }
 
 .hero {
     min-height: 390px;
@@ -87,7 +77,6 @@ nav a:hover {
     align-items: center;
     justify-content: flex-start;
     padding: 55px 8%;
-
     background:
         linear-gradient(
             90deg,
@@ -96,15 +85,12 @@ nav a:hover {
             rgba(10, 18, 12, 0.12) 100%
         ),
         url("./home-hero.png.png");
-
     background-size: cover;
     background-position: center;
     border-bottom: 3px solid var(--gold);
 }
 
-.hero-content {
-    max-width: 600px;
-}
+.hero-content { max-width: 600px; }
 
 .hero h2 {
     font-size: 42px;
@@ -119,8 +105,6 @@ nav a:hover {
     color: var(--text);
     text-shadow: 2px 2px 4px #000;
 }
-
-/* BUTTONS */
 
 .button {
     display: inline-block;
@@ -141,8 +125,6 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
-/* SECTIONS */
-
 section {
     padding: 45px 20px;
     max-width: 1100px;
@@ -161,8 +143,6 @@ section h2 {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
-
-/* CARDS */
 
 .card {
     background: linear-gradient(145deg, #202923, #151e18);
@@ -189,15 +169,35 @@ section h2 {
     color: var(--muted);
 }
 
-/* GUIDE OF THE DAY */
+/* EXPLORATION CENTER */
 
-.daily-section {
-    padding: 50px 20px;
+.exploration-card {
+    max-width: 850px;
+    margin: 0 auto;
+    border: 2px solid var(--green);
+    background: linear-gradient(120deg, #202923, #17251b);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.25);
 }
 
-.daily-section h2 {
-    margin-bottom: 12px;
+.exploration-card h3 {
+    color: var(--green);
+    font-size: 25px;
+    margin: 0 0 10px;
 }
+
+.exploration-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.daily-section { padding: 50px 20px; }
+
+.daily-section h2 { margin-bottom: 12px; }
 
 .daily-intro {
     text-align: center;
@@ -238,15 +238,9 @@ section h2 {
     margin: auto;
 }
 
-.daily-card .button {
-    margin-top: 25px;
-}
+.daily-card .button { margin-top: 25px; }
 
-.daily-loading {
-    color: var(--muted);
-}
-
-/* FEATURED GUIDES */
+.daily-loading { color: var(--muted); }
 
 .featured {
     background: #151e18;
@@ -260,25 +254,19 @@ section h2 {
     margin: auto;
 }
 
-.featured > h2 {
-    margin-top: 0;
-}
-
-/* START YOUR NEXT ADVENTURE */
+.featured > h2 { margin-top: 0; }
 
 .adventure-section {
     max-width: 100%;
     text-align: center;
     padding: 75px 20px;
     margin: 0;
-
     background:
         linear-gradient(
             rgba(10, 18, 12, 0.48),
             rgba(10, 18, 12, 0.68)
         ),
         url("./adventure-banner.png");
-
     background-size: cover;
     background-position: center;
     border-top: 2px solid var(--gold);
@@ -301,8 +289,6 @@ section h2 {
     text-shadow: 2px 2px 4px #000;
 }
 
-/* FOOTER */
-
 footer {
     background: #202923;
     border-top: 2px solid var(--gold);
@@ -312,9 +298,7 @@ footer {
     color: var(--muted);
 }
 
-footer strong {
-    color: var(--gold);
-}
+footer strong { color: var(--gold); }
 
 footer a {
     color: var(--green);
@@ -331,11 +315,7 @@ footer p {
     margin: 8px 0;
 }
 
-/* SUPPORT BUTTON */
-
-.support-footer {
-    margin: 20px 0 12px;
-}
+.support-footer { margin: 20px 0 12px; }
 
 .support-button {
     display: inline-block;
@@ -356,10 +336,7 @@ footer p {
     transform: translateY(-2px);
 }
 
-/* MOBILE */
-
 @media (max-width: 600px) {
-
     header h1 {
         font-size: 21px;
         text-align: center;
@@ -382,34 +359,19 @@ footer p {
         background-position: 65% center;
     }
 
-    .hero h2 {
-        font-size: 30px;
-    }
+    .hero h2 { font-size: 30px; }
+    .hero p { font-size: 16px; }
+    section h2 { font-size: 25px; }
 
-    .hero p {
-        font-size: 16px;
-    }
-
-    section h2 {
-        font-size: 25px;
-    }
-
-    .daily-card {
-        padding: 25px 18px;
-    }
-
-    .daily-card h3 {
-        font-size: 24px;
-    }
+    .daily-card { padding: 25px 18px; }
+    .daily-card h3 { font-size: 24px; }
 
     .adventure-section {
         padding: 55px 20px;
         background-position: center;
     }
 
-    .adventure-section h2 {
-        font-size: 27px;
-    }
+    .adventure-section h2 { font-size: 27px; }
 }
 </style>
 </head>
@@ -418,13 +380,10 @@ footer p {
 
 <header>
     <div class="header-content">
-
         <img src="./a_bold_high_contrast_cinematic_minecraft_style_l%20(2).png"
              alt="BlockQuest Guides Logo"
              class="logo">
-
         <h1>BLOCKQUEST GUIDES</h1>
-
     </div>
 </header>
 
@@ -437,45 +396,27 @@ footer p {
     <a href="./support.html">Support</a>
 </nav>
 
-<!-- TOP CASTLE HERO -->
+<!-- HERO -->
 
 <div class="hero">
-
     <div class="hero-content">
-
         <h2>Welcome to BlockQuest Guides</h2>
-
         <p>
             Your ultimate destination for Minecraft exploration,
             building inspiration, survival knowledge, and organization.
             Whether you're a beginner or an experienced player,
             there's always something new to discover.
         </p>
-
-        <a href="./library.html" class="button">
-            Browse Our Guides
-        </a>
-
+        <a href="./library.html" class="button">Browse Our Guides</a>
     </div>
-
 </div>
 
 <!-- WHAT WE OFFER -->
 
 <section>
-
     <h2>What We Offer</h2>
 
     <div class="grid">
-
-        <div class="card">
-            <h3>Exploration</h3>
-            <p>
-                Discover tips for exploring the Minecraft world,
-                preparing for adventures, and finding new places.
-            </p>
-        </div>
-
         <div class="card">
             <h3>Building</h3>
             <p>
@@ -491,15 +432,29 @@ footer p {
                 and resources more efficiently.
             </p>
         </div>
-
     </div>
+</section>
 
+<!-- EXPLORATION CENTER -->
+
+<section>
+    <h2>Discover More</h2>
+
+    <div class="exploration-card">
+        <h3>Exploration Center</h3>
+        <p>
+            Discover biomes, structures, interesting locations,
+            and helpful tips for your next Minecraft adventure.
+        </p>
+        <a href="./exploration.html" class="button">
+            Visit Exploration Center
+        </a>
+    </div>
 </section>
 
 <!-- GUIDE OF THE DAY -->
 
 <section class="daily-section">
-
     <h2>Guide of the Day</h2>
 
     <p class="daily-intro">
@@ -507,27 +462,19 @@ footer p {
     </p>
 
     <div class="daily-card" id="daily-guide">
-
-        <div class="daily-label">
-            Daily Discovery
-        </div>
-
+        <div class="daily-label">Daily Discovery</div>
         <p class="daily-loading" id="daily-loading">
             Finding today's guide...
         </p>
-
     </div>
-
 </section>
 
 <!-- FEATURED GUIDES -->
 
 <section class="featured">
-
     <h2>Featured Guides</h2>
 
     <div class="grid">
-
         <div class="card">
             <h3>The Explorer's Guide</h3>
             <p>
@@ -551,34 +498,26 @@ footer p {
                 system for your world.
             </p>
         </div>
-
     </div>
 
     <div style="text-align:center;">
-        <a href="./library.html" class="button">
-            Explore All Guides
-        </a>
+        <a href="./library.html" class="button">Explore All Guides</a>
     </div>
-
 </section>
 
 <!-- SHOP AND SUPPORT -->
 
 <section class="featured">
-
     <h2>More from BlockQuest</h2>
 
     <div class="grid">
-
         <div class="card">
             <h3>BlockQuest Shop</h3>
             <p>
                 Browse upcoming original digital guide packs
                 and world-planning resources.
             </p>
-            <a href="./shop.html" class="button">
-                Visit the Shop
-            </a>
+            <a href="./shop.html" class="button">Visit the Shop</a>
         </div>
 
         <div class="card">
@@ -587,39 +526,27 @@ footer p {
                 Learn about ways to help support the continued
                 creation of free guides.
             </p>
-            <a href="./support.html" class="button">
-                Support the Site
-            </a>
+            <a href="./support.html" class="button">Support the Site</a>
         </div>
-
     </div>
-
 </section>
 
-<!-- START YOUR NEXT ADVENTURE -->
+<!-- ADVENTURE BANNER -->
 
 <section class="adventure-section">
-
     <h2>Start Your Next Adventure</h2>
-
     <p>
         Every great Minecraft world starts with an idea.
         Explore our guide library and make your next world
         even better.
     </p>
-
-    <a href="./library.html" class="button">
-        Enter the Guide Library
-    </a>
-
+    <a href="./library.html" class="button">Enter the Guide Library</a>
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-
     <p><strong>BLOCKQUEST GUIDES</strong></p>
-
     <p>Exploration. Survival. Discovery.</p>
 
     <p>
@@ -645,22 +572,17 @@ footer p {
         </a>
     </p>
 
-    <p>
-        &copy; 2026 BlockQuest Guides. All rights reserved.
-    </p>
-
+    <p>&copy; 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
 
 <!-- GUIDE OF THE DAY SCRIPT -->
 
 <script>
 async function loadDailyGuide() {
-
     const dailyCard = document.getElementById("daily-guide");
     const loading = document.getElementById("daily-loading");
 
     try {
-
         const response = await fetch("./guides.json");
 
         if (!response.ok) {
@@ -680,7 +602,6 @@ async function loadDailyGuide() {
             + now.getDate();
 
         const index = dateKey % guides.length;
-
         const guide = guides[index];
 
         if (!guide) {
@@ -707,7 +628,6 @@ async function loadDailyGuide() {
         dailyCard.appendChild(button);
 
     } catch (error) {
-
         loading.textContent =
             "Today's guide could not load. Please visit the Library instead.";
 
