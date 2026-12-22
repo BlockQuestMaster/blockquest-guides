@@ -6,7 +6,9 @@
 <title>Knowledge Vault | BlockQuest Guides</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 :root {
     --green: #69c34a;
@@ -52,7 +54,9 @@ nav a {
     font-weight: bold;
 }
 
-nav a:hover { color: var(--gold); }
+nav a:hover {
+    color: var(--gold);
+}
 
 .hero {
     text-align: center;
@@ -117,7 +121,9 @@ main {
     margin-top: 0;
 }
 
-.card p { color: var(--muted); }
+.card p {
+    color: var(--muted);
+}
 
 .status {
     display: inline-block;
@@ -147,6 +153,7 @@ main {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
+    align-items: stretch;
 }
 
 .mob-card {
@@ -164,10 +171,11 @@ main {
 
 .mob-card img {
     width: 100%;
-    height: 210px;
+    height: 220px;
     object-fit: contain;
     background: #17221a;
     padding: 15px;
+    display: block;
 }
 
 .mob-content {
@@ -212,7 +220,9 @@ main {
     color: var(--muted);
 }
 
-.feature-box li { margin: 10px 0; }
+.feature-box li {
+    margin: 10px 0;
+}
 
 .actions {
     text-align: center;
@@ -230,7 +240,9 @@ main {
     margin: 7px;
 }
 
-.btn:hover { background: var(--gold); }
+.btn:hover {
+    background: var(--gold);
+}
 
 footer {
     text-align: center;
@@ -247,8 +259,13 @@ footer a {
 }
 
 @media (max-width: 750px) {
-    .mob-grid { grid-template-columns: 1fr; }
-    .hero h2 { font-size: 32px; }
+    .mob-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
 }
 </style>
 </head>
@@ -257,6 +274,7 @@ footer a {
 
 <header>
     <h1>BLOCKQUEST GUIDES</h1>
+
     <nav>
         <a href="./index.html">Home</a>
         <a href="./discover.html">Explore</a>
@@ -267,6 +285,7 @@ footer a {
 
 <section class="hero">
     <h2>Knowledge Vault</h2>
+
     <p>
         Discover the details behind Minecraft.
         Learn about mobs, items, blocks, structures,
@@ -357,7 +376,7 @@ footer a {
             <div class="mob-card">
 
                 <img
-                    src="https://minecraft.wiki/images/Creeper_JE2_BE2.png"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Minecraft_Creeper_2.png"
                     alt="Minecraft Creeper">
 
                 <div class="mob-content">
@@ -395,7 +414,7 @@ footer a {
             <div class="mob-card">
 
                 <img
-                    src="https://minecraft.wiki/images/Zombie_JE3_BE2.png"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Minecraft_Zombie.png"
                     alt="Minecraft Zombie">
 
                 <div class="mob-content">
@@ -428,38 +447,38 @@ footer a {
                 </div>
             </div>
 
-            <!-- VILLAGER -->
+            <!-- UNEMPLOYED VILLAGER -->
 
             <div class="mob-card">
 
                 <img
                     src="https://minecraft.wiki/images/Villager_Base.png"
-                    alt="Minecraft Villager">
+                    alt="Minecraft Unemployed Villager">
 
                 <div class="mob-content">
 
-                    <h3>Villager</h3>
+                    <h3>Unemployed Villager</h3>
 
                     <p>
-                        Villagers are peaceful mobs that
-                        live in villages. They can trade
-                        useful items with players.
+                        An unemployed villager is a peaceful
+                        villager who has not claimed a job
+                        and does not have a profession.
                     </p>
 
                     <h4>Interesting Facts</h4>
 
                     <ul>
-                        <li>Villagers have different professions.</li>
-                        <li>They can trade items for emeralds.</li>
-                        <li>They use workstations for their jobs.</li>
-                        <li>They can sleep in village beds.</li>
+                        <li>Unemployed villagers do not have a job profession.</li>
+                        <li>They can claim an available workstation.</li>
+                        <li>They can become farmers, librarians, and other workers.</li>
+                        <li>They live in villages throughout the Overworld.</li>
                     </ul>
 
                     <h4>Where to Find Them</h4>
 
                     <p>
-                        Villagers naturally live in villages
-                        found throughout the Overworld.
+                        Unemployed villagers can be found
+                        in naturally generated villages.
                     </p>
 
                 </div>
@@ -501,6 +520,7 @@ footer a {
         BlockQuest Guides is an unofficial fan-made project
         and is not affiliated with Mojang or Microsoft.
     </p>
+
     <p>Minecraft is a trademark of Mojang AB.</p>
     <p>© 2026 BlockQuest Guides. All rights reserved.</p>
 </footer>
