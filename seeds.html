@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minecraft Seed Collection | BlockQuest Guides</title>
+
+<meta name="description" content="Discover interesting Minecraft world seeds for villages, islands, mountains, and exploration with BlockQuest Guides.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #69c34a;
+    --gold: #e0b65b;
+    --dark: #111814;
+    --panel: #202923;
+    --text: #f2f3ed;
+    --muted: #b9c1b9;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: #18221b;
+    padding: 22px 6%;
+    text-align: center;
+    border-bottom: 2px solid var(--green);
+}
+
+header h1 {
+    color: var(--green);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 14px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #263b29, #111814);
+}
+
+.hero h2 {
+    color: var(--gold);
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--green);
+    font-size: 29px;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 auto 30px;
+}
+
+.notice {
+    background: #263b29;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 35px;
+    color: var(--muted);
+}
+
+.notice strong {
+    color: var(--gold);
+}
+
+.seed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.seed-card {
+    background: var(--panel);
+    border: 1px solid #354438;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.seed-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.seed-card h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.seed-card p {
+    color: var(--muted);
+    flex-grow: 1;
+}
+
+.seed-type {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.seed-number {
+    background: #111814;
+    border: 1px solid #465448;
+    border-radius: 7px;
+    padding: 12px;
+    color: var(--gold);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+}
+
+.copy-button {
+    background: var(--gold);
+    color: #111814;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.copy-button:hover {
+    background: var(--green);
+}
+
+.copy-status {
+    color: var(--green);
+    font-size: 13px;
+    min-height: 20px;
+    margin-top: 8px;
+}
+
+.info-box {
+    background: var(--panel);
+    border-radius: 10px;
+    border-left: 4px solid var(--gold);
+    padding: 25px;
+    margin-top: 40px;
+}
+
+.info-box h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.info-box p,
+.info-box li {
+    color: var(--muted);
+}
+
+.source-link {
+    color: var(--green);
+}
+
+.back-button {
+    display: inline-block;
+    background: var(--gold);
+    color: #111814;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin-top: 25px;
+}
+
+.back-button:hover {
+    background: var(--green);
+}
+
+.actions {
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #18221b;
+    border-top: 1px solid #354438;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+@media (max-width: 850px) {
+    .seed-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .seed-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLOCKQUEST GUIDES</h1>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./discover.html">Explore</a>
+        <a href="./library.html">Library</a>
+        <a href="./about.html">About Us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Minecraft Seed Collection</h2>
+
+    <p>
+        Discover interesting Minecraft worlds!
+        Find villages, islands, mountains, and unusual
+        landscapes for your next adventure.
+    </p>
+</section>
+
+<main>
+
+    <h2 class="section-title">Featured World Seeds</h2>
+
+    <p class="intro">
+        Choose a world that sounds interesting, copy its
+        seed, and try it when creating a new Minecraft world.
+    </p>
+
+    <div class="notice">
+        <strong>Version information:</strong>
+        These featured seeds come from a collection for
+        Java Edition 1.21.11. The original source also lists
+        Bedrock terrain compatibility with version 1.21.131.
+        Structures may appear in different places between editions.
+        Always check your game version before starting a world.
+    </div>
+
+    <section class="seed-grid">
+
+        <div class="seed-card">
+            <span class="seed-type">Village & Mountains</span>
+            <h3>Village and Mountain</h3>
+
+            <p>
+                A village at the starting coordinates with
+                nearby mountain scenery. A nice option for
+                players who enjoy exploring and survival.
+            </p>
+
+            <div class="seed-number">
+                -7971652815422465784
+            </div>
+
+            <button class="copy-button"
+                onclick="copySeed('-7971652815422465784', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+        <div class="seed-card">
+            <span class="seed-type">Cherry Grove</span>
+            <h3>Small Cherry Grove Circle</h3>
+
+            <p>
+                A seed featuring a small cherry grove
+                formation close to the starting area.
+                Great for a scenic building location.
+            </p>
+
+            <div class="seed-number">964789859</div>
+
+            <button class="copy-button"
+                onclick="copySeed('964789859', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+        <div class="seed-card">
+            <span class="seed-type">Island Survival</span>
+            <h3>Village Island</h3>
+
+            <p>
+                Start near a village on an island.
+                Try building a base, gathering supplies,
+                and exploring the surrounding ocean.
+            </p>
+
+            <div class="seed-number">
+                -2621657933082943030
+            </div>
+
+            <button class="copy-button"
+                onclick="copySeed('-2621657933082943030', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+        <div class="seed-card">
+            <span class="seed-type">Floating Islands</span>
+            <h3>Floating Islands</h3>
+
+            <p>
+                An unusual world featuring floating
+                island terrain. A fun setting for
+                exploration and creative builds.
+            </p>
+
+            <div class="seed-number">
+                537898685627006537
+            </div>
+
+            <button class="copy-button"
+                onclick="copySeed('537898685627006537', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+        <div class="seed-card">
+            <span class="seed-type">Flower Forest</span>
+            <h3>Flower Forest Caldera</h3>
+
+            <p>
+                A flower forest landscape with a
+                caldera-style formation. A scenic
+                choice for a peaceful building project.
+            </p>
+
+            <div class="seed-number">
+                -4125578733648082909
+            </div>
+
+            <button class="copy-button"
+                onclick="copySeed('-4125578733648082909', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+        <div class="seed-card">
+            <span class="seed-type">River Adventure</span>
+            <h3>River Island</h3>
+
+            <p>
+                An island surrounded by river terrain.
+                Try using the waterways to explore
+                and plan your next base.
+            </p>
+
+            <div class="seed-number">
+                5890426837623898355
+            </div>
+
+            <button class="copy-button"
+                onclick="copySeed('5890426837623898355', this)">
+                Copy Seed
+            </button>
+            <div class="copy-status" aria-live="polite"></div>
+        </div>
+
+    </section>
+
+    <section class="info-box">
+        <h2>How to Use a Minecraft Seed</h2>
+
+        <ol>
+            <li>Choose a seed from the collection.</li>
+            <li>Click its Copy Seed button.</li>
+            <li>Open Minecraft and create a new world.</li>
+            <li>Find the world seed setting.</li>
+            <li>Paste the seed number into the seed field.</li>
+            <li>Create your world and start exploring!</li>
+        </ol>
+
+        <p>
+            <strong>Tip:</strong>
+            Try a new world first to check that the
+            terrain and structures match what you expect.
+        </p>
+    </section>
+
+    <section class="info-box">
+        <h2>Seed Collection Source</h2>
+
+        <p>
+            Featured seed information is based on a
+            January 2026 seed collection. Credit goes
+            to the original creator.
+        </p>
+
+        <p>
+            <a class="source-link"
+               href="https://akirby80.net/blog/top-15-minecraft-seeds-you-need-to-try-in-2026-1-21-11/"
+               target="_blank"
+               rel="noopener noreferrer">
+                View the original seed collection
+            </a>
+        </p>
+
+        <p>
+            BlockQuest Guides does not claim to have
+            personally tested these seeds.
+        </p>
+    </section>
+
+    <div class="actions">
+        <a class="back-button" href="./discover.html">
+            Back to Explore BlockQuest
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>
+        BlockQuest Guides is an unofficial fan-made project
+        and is not affiliated with Mojang or Microsoft.
+    </p>
+
+    <p>Minecraft is a trademark of Mojang AB.</p>
+    <p>© 2026 BlockQuest Guides. All rights reserved.</p>
+</footer>
+
+<script>
+async function copySeed(seed, button) {
+    const status = button.nextElementSibling;
+
+    try {
+        await navigator.clipboard.writeText(seed);
+        status.textContent = "Seed copied!";
+    } catch (error) {
+        status.textContent =
+            "Copy unavailable. Select and copy the number above.";
+    }
+}
+</script>
+
+</body>
+</html>
